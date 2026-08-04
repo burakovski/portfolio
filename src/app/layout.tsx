@@ -4,7 +4,7 @@ import { LocaleProvider } from "@/components/locale-provider";
 import { PageTransition } from "@/components/page-transition";
 import { SiteNav } from "@/components/site-nav";
 import { SmoothCursor } from "@/components/smooth-cursor";
-import { site } from "@/content/site";
+import { site, siteMeta } from "@/content/site";
 import "./globals.css";
 
 const display = Unbounded({
@@ -27,21 +27,22 @@ const body = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Siarhei Burakouski — Product Designer",
-  description:
-    "Senior Product Designer · B2B SaaS, FinTech, CRM, AI. E2E and 0→1 case studies.",
+  title: {
+    default: siteMeta.title,
+    template: `%s · ${site.name}`,
+  },
+  description: siteMeta.description,
   openGraph: {
-    title: "Siarhei Burakouski — Product Designer",
-    description:
-      "Senior Product Designer · B2B SaaS, FinTech, CRM, AI. E2E and 0→1 case studies.",
+    title: siteMeta.title,
+    description: siteMeta.description,
     url: site.url,
-    siteName: site.nameEn,
+    siteName: site.name,
     images: [
       {
         url: "/og.png",
         width: 2400,
         height: 1260,
-        alt: `${site.nameEn} — Product Designer · Mentor · Shipper`,
+        alt: siteMeta.title,
       },
     ],
     locale: "ru_RU",
@@ -49,9 +50,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Siarhei Burakouski — Product Designer",
-    description:
-      "Senior Product Designer · B2B SaaS, FinTech, CRM, AI. E2E and 0→1 case studies.",
+    title: siteMeta.title,
+    description: siteMeta.description,
     images: ["/og.png"],
   },
   icons: {

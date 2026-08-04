@@ -41,7 +41,7 @@ export function PhotoFrame({
         alt={alt}
         fill
         priority={priority}
-        sizes="(max-width: 900px) 90vw, 45vw"
+        sizes="(max-width: 899px) 62vw, 42vw"
         className={cn(
           fit === "contain" ? "object-contain" : "object-cover",
           objectPos,

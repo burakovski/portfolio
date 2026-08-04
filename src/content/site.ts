@@ -16,6 +16,13 @@ export const site = {
     "https://www.figma.com/design/YneDBlKoN6cielAvOmh16L/%F0%9F%8F%A0-Casa-Feliz-%C2%B7-UI-design?node-id=3387-56829",
 } as const;
 
+/** Title / OG / Twitter — share + default document meta */
+export const siteMeta = {
+  title: "Сергей Бураковский — Senior Product Designer",
+  description:
+    "30+ E2E и 0→1 кейсов в CRM, FinTech и SaaS — системный подход, AI и MCP-инструменты в работе. Кейсы внутри",
+} as const;
+
 /** Секции горизонтального скролла на главной — только они в header */
 export const homeNavItems = [
   { href: "/#hero", id: "hero", label: "Intro", labelEn: "Intro", roman: "I" },
