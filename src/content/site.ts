@@ -4,7 +4,7 @@ export const site = {
   name: "Сергей Бураковский",
   nameEn: "Siarhei Burakouski",
   role: "Product Designer · Senior",
-  url: "https://siarheiburakouski.com",
+  url: "https://siarheiburakouski.eskviz.com",
   telegram: "https://t.me/siarheiburakouski",
   email: "hello@eskviz.com",
   linkedin: "https://www.linkedin.com/in/siarheiburakouski",
