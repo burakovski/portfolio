@@ -144,11 +144,6 @@ export const caseDetails: Record<string, CaseDetail> = {
       "Производительность +5%+",
       "Кейс описан в статье на РБК для привлечения клиентов",
     ],
-    quote: {
-      text: "Sergey's work always stands out due to his unique approach to design and UX techniques... He flawlessly translated design concepts into a reliable and organized design library.",
-      author: "Kirill Neruchev",
-      role: "FullStack Team Lead",
-    },
   },
   onticogpt: {
     slug: "onticogpt",
@@ -177,6 +172,28 @@ export const caseDetails: Record<string, CaseDetail> = {
       "1500+ запросов, 500+ уникальных пользователей без платного маркетинга",
       "Retention 10.6% за 2 месяца",
       "40% пользователей проходят целевой сценарий",
+    ],
+  },
+  "my-lawyer": {
+    slug: "my-lawyer",
+    contribution: [
+      "0→1 архитектура и UX White Label кабинета клиента БФЛ",
+      "Сценарии статуса, чата, документов и платежей поверх Bitrix24",
+      "Дизайн-система и handoff под Android, iOS и PWA",
+    ],
+    problem: [
+      "Клиент месяцами не видит статус процедуры",
+      "Общение и файлы расползаются по мессенджерам",
+      "Менеджер не может вести дело только из CRM",
+    ],
+    goal: [
+      "Единая точка контакта для клиента без ломки процессов в Bitrix24",
+      "Понятные статусы, чат, документы и платежи в одном кабинете",
+    ],
+    results: [
+      "За 2 месяца продаж: 7 B2B-клиентов — юркомпаний",
+      "50+ скачиваний в Google Play",
+      "White Label продукт с интеграцией Bitrix24, Android / iOS / PWA",
     ],
   },
 };

@@ -1,8 +1,14 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { CaseShot } from "@/components/cases/case-shot";
 import { CaseTickRuler } from "@/components/cases/case-tick-ruler";
-import { eldoradoStory as s } from "@/content/cases/eldorado-story";
+import { useLocale } from "@/components/locale-provider";
+import { eldoradoBodyCopy } from "@/content/cases/case-body-copy";
+import { eldoradoStory } from "@/content/cases/eldorado-story";
+import { ui } from "@/content/ui";
+import { t } from "@/lib/i18n";
 
 type NavCase = { slug: string; title: string };
 
@@ -37,9 +43,15 @@ function SectionTitle({
   );
 }
 
-function FindingsList({ items }: { items: readonly string[] }) {
+function FindingsList({
+  items,
+  className = "mt-8 space-y-0",
+}: {
+  items: readonly string[];
+  className?: string;
+}) {
   return (
-    <ol className="mt-8 space-y-0">
+    <ol className={className}>
       {items.map((item, i) => (
         <li
           key={item}
@@ -57,6 +69,29 @@ function FindingsList({ items }: { items: readonly string[] }) {
         </li>
       ))}
     </ol>
+  );
+}
+
+function ResultsCards({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+      {items.map((item, i) => (
+        <li
+          key={item}
+          className="flex items-baseline gap-4 border border-line-dark border-l-4 border-l-accent bg-paper px-5 py-5 md:px-6 md:py-6"
+        >
+          <span
+            aria-hidden
+            className="shrink-0 font-display text-[1.05rem] font-extrabold tabular-nums leading-snug text-accent md:text-[1.1rem] md:leading-relaxed"
+          >
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <p className="font-sans text-base leading-snug font-medium text-ink md:text-[1.05rem] md:leading-relaxed">
+            {item}
+          </p>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -118,12 +153,21 @@ function IterColumns({
 }
 
 export function EldoradoCaseBody({ prev, next }: Props) {
+  const { locale } = useLocale();
+  const s = t(locale, eldoradoStory);
+  const copy = t(locale, eldoradoBodyCopy);
+  const u = ui[locale];
+
   return (
     <div className="bg-paper text-ink">
       {/* 01 · Исследование */}
       <section className="relative px-4 pt-20 pb-20 md:px-8 md:pt-28 md:pb-28 lg:px-10">
         <div className="md:max-w-[min(100%,42rem)]">
-          <SectionTitle eyebrow="01 · Исследование" title="Project" accent="overview" />
+          <SectionTitle
+            eyebrow={copy.sections.overview.eyebrow}
+            title={copy.sections.overview.title}
+            accent={copy.sections.overview.accent}
+          />
           <div className="mt-8 flex flex-wrap items-center gap-8">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -138,7 +182,7 @@ export function EldoradoCaseBody({ prev, next }: Props) {
           <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5">
             <div>
               <dt className="text-[0.7rem] font-semibold tracking-[0.12em] uppercase text-ink/40">
-                Период
+                {u.period}
               </dt>
               <dd className="mt-1 font-sans text-base leading-relaxed text-ink/75">
                 {s.period}
@@ -146,7 +190,7 @@ export function EldoradoCaseBody({ prev, next }: Props) {
             </div>
             <div>
               <dt className="text-[0.7rem] font-semibold tracking-[0.12em] uppercase text-ink/40">
-                Роль
+                {u.role}
               </dt>
               <dd className="mt-1 font-sans text-base leading-relaxed text-ink/75">
                 {s.role}
@@ -154,7 +198,7 @@ export function EldoradoCaseBody({ prev, next }: Props) {
             </div>
             <div>
               <dt className="text-[0.7rem] font-semibold tracking-[0.12em] uppercase text-ink/40">
-                Тип
+                {u.type}
               </dt>
               <dd className="mt-1 font-sans text-base leading-relaxed text-ink/75">
                 {s.workType}
@@ -162,10 +206,10 @@ export function EldoradoCaseBody({ prev, next }: Props) {
             </div>
             <div>
               <dt className="text-[0.7rem] font-semibold tracking-[0.12em] uppercase text-ink/40">
-                Платформа
+                {u.platform}
               </dt>
               <dd className="mt-1 font-sans text-base leading-relaxed text-ink/75">
-                Android · TSD
+                {copy.platformDisplay}
               </dd>
             </div>
           </dl>
@@ -179,7 +223,7 @@ export function EldoradoCaseBody({ prev, next }: Props) {
         <div className="mt-16 grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
             <h3 className="font-display text-xl font-extrabold uppercase tracking-tight">
-              Проблема
+              {u.problem}
             </h3>
             <div className="mt-5">
               <BulletList items={s.problem} />
@@ -187,7 +231,7 @@ export function EldoradoCaseBody({ prev, next }: Props) {
           </div>
           <div className="md:col-span-4">
             <h3 className="font-display text-xl font-extrabold uppercase tracking-tight">
-              Задача
+              {u.task}
             </h3>
             <div className="mt-5">
               <BulletList items={s.task} />
@@ -195,7 +239,7 @@ export function EldoradoCaseBody({ prev, next }: Props) {
           </div>
           <div className="md:col-span-4">
             <h3 className="font-display text-xl font-extrabold uppercase tracking-tight">
-              Платформа
+              {copy.headings.platform}
             </h3>
             <p className="mt-5 font-sans text-base leading-relaxed text-ink/75">
               {s.platformNote}
@@ -206,7 +250,11 @@ export function EldoradoCaseBody({ prev, next }: Props) {
 
       {/* Процесс */}
       <section className="relative border-y border-line-dark bg-paper-deep/50 px-4 pt-20 md:px-8 lg:px-10">
-        <SectionTitle eyebrow="Процесс" title="От discover" accent="до launch" />
+        <SectionTitle
+          eyebrow={copy.sections.process.eyebrow}
+          title={copy.sections.process.title}
+          accent={copy.sections.process.accent}
+        />
         <div
           data-case-tick-start
           className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
@@ -241,19 +289,23 @@ export function EldoradoCaseBody({ prev, next }: Props) {
 
       {/* 02 · Решение */}
       <section className="px-4 py-20 md:px-8 md:py-24 lg:px-10">
-        <SectionTitle eyebrow="02 · Решение" title="Гипотезы и" accent="метрики" />
+        <SectionTitle
+          eyebrow={copy.sections.solution.eyebrow}
+          title={copy.sections.solution.title}
+          accent={copy.sections.solution.accent}
+        />
         <p className="mt-8 max-w-3xl font-sans text-base leading-relaxed text-ink/75">
           {s.solutionLead}
         </p>
         <div className="mt-12 grid gap-12 md:grid-cols-2">
           <div>
             <h3 className="font-display text-xl font-extrabold uppercase tracking-tight">
-              Гипотезы
+              {u.hypotheses}
             </h3>
             <ol className="mt-5 space-y-4 font-sans text-base leading-relaxed text-ink/75">
               {s.hypotheses.map((h, i) => (
-                <li key={h} className="flex gap-3">
-                  <span className="font-display text-sm font-extrabold text-accent">
+                <li key={h} className="flex items-start gap-3">
+                  <span className="font-display text-sm font-extrabold text-accent leading-relaxed">
                     {i + 1}.
                   </span>
                   <span>{h}</span>
@@ -263,12 +315,12 @@ export function EldoradoCaseBody({ prev, next }: Props) {
           </div>
           <div>
             <h3 className="font-display text-xl font-extrabold uppercase tracking-tight">
-              Метрики успеха
+              {u.successMetrics}
             </h3>
             <ol className="mt-5 space-y-3 font-sans text-base leading-relaxed text-ink/75">
               {s.successMetrics.map((m, i) => (
-                <li key={m} className="flex gap-3">
-                  <span className="font-display text-sm font-extrabold text-accent">
+                <li key={m} className="flex items-start gap-3">
+                  <span className="font-display text-sm font-extrabold text-accent leading-relaxed">
                     {i + 1}.
                   </span>
                   <span>{m}</span>
@@ -282,9 +334,9 @@ export function EldoradoCaseBody({ prev, next }: Props) {
       {/* 03 · Исследования */}
       <section className="border-t border-line-dark px-4 py-20 md:px-8 md:py-24 lg:px-10">
         <SectionTitle
-          eyebrow="03 · Исследования"
-          title="Исследования и"
-          accent="аналитика"
+          eyebrow={copy.sections.research.eyebrow}
+          title={copy.sections.research.title}
+          accent={copy.sections.research.accent}
         />
         <div className="mt-8 max-w-3xl space-y-4 font-sans text-base leading-relaxed text-ink/75">
           <p>{s.research.lead}</p>
@@ -293,13 +345,6 @@ export function EldoradoCaseBody({ prev, next }: Props) {
         </div>
       </section>
 
-      <CaseShot
-        src={s.media.researchWide}
-        alt="Аудит предыдущего приложения Eldorado"
-        mode="bleed"
-        cursor="scroll"
-      />
-
       <section className="px-4 py-16 md:px-8 lg:px-10">
         <div className="grid items-start gap-10 lg:grid-cols-12">
           <div className="max-w-3xl space-y-4 font-sans text-base leading-relaxed text-ink/75 lg:col-span-6">
@@ -307,10 +352,10 @@ export function EldoradoCaseBody({ prev, next }: Props) {
             <p>{s.research.insightsIntro}</p>
             <BulletList items={s.research.insights} />
           </div>
-          <figure className="overflow-hidden bg-ink lg:col-span-6">
+          <figure className="overflow-hidden bg-paper lg:col-span-6">
             <Image
               src={s.media.researchAudit}
-              alt="Проблемы навигации в старом приложении"
+              alt={copy.alts.researchAudit}
               width={1200}
               height={1600}
               className="h-auto w-full"
@@ -322,15 +367,19 @@ export function EldoradoCaseBody({ prev, next }: Props) {
 
       {/* 04 · Итерации intro */}
       <section className="border-t border-line-dark px-4 py-16 md:px-8 lg:px-10">
-        <SectionTitle eyebrow="04 · Итерации" title="Дизайн" accent="итерации" />
+        <SectionTitle
+          eyebrow={copy.sections.iterations.eyebrow}
+          title={copy.sections.iterations.title}
+          accent={copy.sections.iterations.accent}
+        />
         <p className="mt-6 max-w-2xl font-sans text-base leading-relaxed text-ink/75">
           {s.iterationsIntro}
         </p>
       </section>
 
       <CaseShot
-        src={s.media.brandMock}
-        alt="Визуальная концепция приложения Eldorado"
+        src={s.media.researchWide}
+        alt={copy.alts.researchWide}
         mode="bleed"
         cursor="scroll"
       />
@@ -354,8 +403,14 @@ export function EldoradoCaseBody({ prev, next }: Props) {
 
         <div className="bg-ink py-12 md:py-16">
           <CaseShot
+            src={s.media.brandMock}
+            alt={copy.alts.brandMock}
+            mode="bleed"
+            cursor="scroll"
+          />
+          <CaseShot
             src={s.media.iter1Devices}
-            alt="Подбор и раскладка на устройствах"
+            alt={copy.alts.iter1Devices}
             mode="inset"
             cursor="magnify"
           />
@@ -365,9 +420,9 @@ export function EldoradoCaseBody({ prev, next }: Props) {
       {/* 05 · Юзабилити */}
       <section className="border-t border-line-dark px-4 py-20 md:px-8 md:py-24 lg:px-10">
         <SectionTitle
-          eyebrow="05 · Тестирование"
-          title="Юзабилити и"
-          accent="гипотезы"
+          eyebrow={copy.sections.usability.eyebrow}
+          title={copy.sections.usability.title}
+          accent={copy.sections.usability.accent}
         />
         <div className="mt-8 max-w-3xl space-y-4 font-sans text-base leading-relaxed text-ink/75">
           <p>{s.usability.lead}</p>
@@ -378,14 +433,7 @@ export function EldoradoCaseBody({ prev, next }: Props) {
 
       <CaseShot
         src={s.media.usabilityPhone}
-        alt="Прототип для юзабилити-тестирования"
-        mode="bleed"
-        cursor="scroll"
-      />
-
-      <CaseShot
-        src={s.media.afterUsability}
-        alt="Экраны после юзабилити"
+        alt={copy.alts.usabilityPhone}
         mode="bleed"
         cursor="scroll"
       />
@@ -398,12 +446,26 @@ export function EldoradoCaseBody({ prev, next }: Props) {
         <p className="mt-4 max-w-3xl font-sans text-base leading-relaxed text-ink/75">
           {s.conclusions.lead}
         </p>
-        <FindingsList items={s.conclusions.items} />
+        <div className="mt-8 grid items-start gap-10 min-[1201px]:grid-cols-12">
+          <div className="min-[1201px]:col-span-6">
+            <FindingsList items={s.conclusions.items} className="space-y-0" />
+          </div>
+          <figure className="overflow-hidden bg-paper min-[1201px]:col-span-6">
+            <Image
+              src={s.media.afterUsability}
+              alt={copy.alts.afterUsability}
+              width={1920}
+              height={1200}
+              className="h-auto w-full"
+              sizes="(min-width: 1201px) 50vw, 100vw"
+            />
+          </figure>
+        </div>
       </section>
 
       <CaseShot
         src={s.media.conclusions}
-        alt="Итерации интерфейса после юзабилити"
+        alt={copy.alts.conclusions}
         mode="bleed"
         cursor="scroll"
       />
@@ -425,7 +487,7 @@ export function EldoradoCaseBody({ prev, next }: Props) {
         </div>
         <CaseShot
           src={s.media.iter2}
-          alt="Поиск, профиль и домашний экран"
+          alt={copy.alts.iter2}
           mode="bleed"
           cursor="scroll"
         />
@@ -448,18 +510,11 @@ export function EldoradoCaseBody({ prev, next }: Props) {
         </div>
         <CaseShot
           src={s.media.iter3}
-          alt="Сценарии выдачи заказов"
+          alt={copy.alts.iter3}
           mode="bleed"
           cursor="scroll"
         />
       </div>
-
-      <CaseShot
-        src={s.media.delivery}
-        alt="Выдача заказов в приложении"
-        mode="bleed"
-        cursor="magnify"
-      />
 
       {/* Screen flow */}
       <section className="border-t border-line-dark px-4 py-16 md:px-8 lg:px-10">
@@ -470,19 +525,20 @@ export function EldoradoCaseBody({ prev, next }: Props) {
           {s.screenflow.lead}
         </p>
       </section>
+
       <CaseShot
-        src={s.media.screenflow}
-        alt="Screen flow сложных сценариев"
+        src={s.media.delivery}
+        alt={copy.alts.delivery}
         mode="bleed"
-        cursor="scroll"
+        cursor="magnify"
       />
 
       {/* 06 · Launch */}
       <section className="border-t border-line-dark px-4 py-20 md:px-8 md:py-24 lg:px-10">
         <SectionTitle
-          eyebrow="06 · Запуск"
-          title="Тестирование и"
-          accent="запуск"
+          eyebrow={copy.sections.launch.eyebrow}
+          title={copy.sections.launch.title}
+          accent={copy.sections.launch.accent}
         />
         <div className="mt-8 max-w-3xl space-y-4 font-sans text-base leading-relaxed text-ink/75">
           <p>{s.launch.lead}</p>
@@ -492,17 +548,28 @@ export function EldoradoCaseBody({ prev, next }: Props) {
       </section>
 
       <CaseShot
-        src={s.media.finale}
-        alt="Финальные экраны приложения Eldorado"
+        src={s.media.screenflow}
+        alt={copy.alts.screenflow}
         mode="bleed"
         cursor="scroll"
       />
 
       {/* Results */}
       <section className="px-4 py-20 md:px-8 md:py-28 lg:px-10">
-        <SectionTitle eyebrow="Результаты" title="Ключевые" accent="итоги" />
-        <FindingsList items={s.results} />
+        <SectionTitle
+          eyebrow={copy.sections.results.eyebrow}
+          title={copy.sections.results.title}
+          accent={copy.sections.results.accent}
+        />
+        <ResultsCards items={s.results} />
       </section>
+
+      <CaseShot
+        src={s.media.finale}
+        alt={copy.alts.finale}
+        mode="bleed"
+        cursor="scroll"
+      />
 
       <footer className="case-force-ink border-t border-line">
         <div className="px-4 pt-24 pb-14 md:px-8 md:pt-28 md:pb-16 lg:px-10">
@@ -517,27 +584,27 @@ export function EldoradoCaseBody({ prev, next }: Props) {
               {s.client} · {s.period}
             </p>
             <p className="mt-6 max-w-3xl font-display text-[clamp(1.6rem,4vw,3rem)] font-extrabold uppercase leading-[1.1] tracking-tight text-snow md:mt-8">
-              Остались <span className="accent">вопросы?</span>
+              {u.ctaQuestions}{" "}
+              <span className="accent">{u.ctaQuestionsAccent}</span>
             </p>
             <p className="mt-4 max-w-md font-sans text-base leading-relaxed text-snow/55 md:mt-5">
-              Разберём, как устроен продукт изнутри, или обсудим похожий кейс
-              для вашей команды.
+              {u.ctaBody}
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-5 md:mt-12 md:gap-6">
               <Link href="/#contact" className="btn-cta inline-flex">
-                Написать
+                {u.write}
               </Link>
               <Link
                 href="/#cases"
                 className="inline-flex items-center px-5 py-3 text-[0.7rem] font-bold tracking-[0.16em] uppercase text-snow/70 transition-colors hover:text-accent"
               >
-                Все кейсы
+                {u.allCases}
               </Link>
             </div>
           </div>
 
           <nav
-            aria-label="Соседние кейсы"
+            aria-label={u.neighborCases}
             className="mt-20 grid gap-4 border-t border-line pt-12 md:mt-24 md:grid-cols-2 md:pt-14"
           >
             <Link
@@ -545,7 +612,7 @@ export function EldoradoCaseBody({ prev, next }: Props) {
               className="group border border-line p-5 transition-colors hover:border-accent"
             >
               <p className="text-[0.62rem] tracking-[0.16em] uppercase text-snow/40">
-                ← Предыдущий
+                {u.prevCase}
               </p>
               <p className="mt-1 font-display text-xl font-extrabold uppercase text-snow transition-colors group-hover:text-accent">
                 {prev.title}
@@ -556,7 +623,7 @@ export function EldoradoCaseBody({ prev, next }: Props) {
               className="group border border-line p-5 transition-colors hover:border-accent md:text-right"
             >
               <p className="text-[0.62rem] tracking-[0.16em] uppercase text-snow/40">
-                Следующий →
+                {u.nextCase}
               </p>
               <p className="mt-1 font-display text-xl font-extrabold uppercase text-snow transition-colors group-hover:text-accent">
                 {next.title}
@@ -566,11 +633,11 @@ export function EldoradoCaseBody({ prev, next }: Props) {
 
           <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-line pt-10 text-[0.62rem] font-semibold tracking-[0.14em] uppercase text-snow/35 sm:flex-row">
             <Link href="/" className="transition-colors hover:text-snow">
-              Главная
+              {u.home}
             </Link>
-            <p>Eldorado</p>
+            <p>{copy.footerBrand}</p>
             <Link href="/#contact" className="transition-colors hover:text-snow">
-              Контакт
+              {u.contactLabel}
             </Link>
           </div>
         </div>

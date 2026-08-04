@@ -1,9 +1,22 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { CaseShot } from "@/components/cases/case-shot";
 import { CaseTickRuler } from "@/components/cases/case-tick-ruler";
-import { onticoStory as s } from "@/content/cases/onticogpt-story";
+import { useLocale } from "@/components/locale-provider";
+import { onticoBodyCopy } from "@/content/cases/case-body-copy";
+import { onticoStory } from "@/content/cases/onticogpt-story";
+import { ui } from "@/content/ui";
+import { t } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 type NavCase = { slug: string; title: string };
 
@@ -45,6 +58,7 @@ function DecisionCard({
   result,
   sections,
   overlap = false,
+  labels,
 }: {
   title: string;
   problem?: string;
@@ -58,13 +72,14 @@ function DecisionCard({
   }[];
   /** Текст наезжает на медиа: градиент под контентом */
   overlap?: boolean;
+  labels: { problem: string; solution: string; result: string };
 }) {
   const blocks =
     sections ??
     ([
-      { label: "Проблема", paragraphs: [problem!] },
-      { label: "Решение", paragraphs: [solution!] },
-      { label: "Результат", paragraphs: [result!] },
+      { label: labels.problem, paragraphs: [problem!] },
+      { label: labels.solution, paragraphs: [solution!] },
+      { label: labels.result, paragraphs: [result!] },
     ] as const);
 
   return (
@@ -94,7 +109,7 @@ function DecisionCard({
               {block.paragraphs.map((p) => (
                 <p key={p}>{p}</p>
               ))}
-              {block.bullets?.length ? (
+              {"bullets" in block && block.bullets?.length ? (
                 <ul className="space-y-0">
                   {block.bullets.map((b) => (
                     <li key={b}>· {b}</li>
@@ -112,12 +127,32 @@ function DecisionCard({
   );
 }
 
-function CaseVideo({ src, caption }: { src: string; caption?: string }) {
+function CaseVideo({
+  src,
+  caption,
+  videoRef,
+  stacked,
+}: {
+  src: string;
+  caption?: string;
+  videoRef?: RefObject<HTMLVideoElement | null>;
+  /** Full-width above card — keep frame, no side crop from tall cells */
+  stacked?: boolean;
+}) {
   return (
-    <figure className="flex h-full w-full flex-col">
+    <figure
+      className={
+        stacked ? "w-full bg-ink" : "flex h-full w-full flex-col bg-ink"
+      }
+    >
       <video
+        ref={videoRef}
         src={src}
-        className="h-full w-full object-cover"
+        className={
+          stacked
+            ? "aspect-video h-auto w-full object-cover"
+            : "h-full w-full object-cover"
+        }
         autoPlay
         muted
         loop
@@ -130,6 +165,80 @@ function CaseVideo({ src, caption }: { src: string; caption?: string }) {
         </figcaption>
       ) : null}
     </figure>
+  );
+}
+
+/**
+ * 2-col + object-cover crops landscape video on the sides when the cell is tall.
+ * If that would happen — stack video above the decision card.
+ */
+function VideoDecisionSplit({
+  src,
+  "aria-label": ariaLabel,
+  children,
+}: {
+  src: string;
+  "aria-label"?: string;
+  children: ReactNode;
+}) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [stack, setStack] = useState(true);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const video = videoRef.current;
+    if (!section || !video) return;
+
+    const MIN_H = 36 * 16; // md:min-h-[36rem]
+
+    const update = () => {
+      const vw = video.videoWidth;
+      const vh = video.videoHeight;
+      if (!vw || !vh) {
+        setStack(true);
+        return;
+      }
+      const videoAr = vw / vh;
+      const twoCol = window.matchMedia("(min-width: 768px)").matches;
+      if (!twoCol) {
+        setStack(true);
+        return;
+      }
+      const colW = section.clientWidth / 2;
+      // Cover crops left/right when cell aspect < video aspect
+      const cellAr = colW / MIN_H;
+      setStack(cellAr < videoAr);
+    };
+
+    update();
+    video.addEventListener("loadedmetadata", update);
+    const ro = new ResizeObserver(update);
+    ro.observe(section);
+    window.addEventListener("resize", update);
+    return () => {
+      video.removeEventListener("loadedmetadata", update);
+      ro.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      aria-label={ariaLabel}
+      className={cn(
+        "case-force-ink grid",
+        stack
+          ? "grid-cols-1"
+          : "md:min-h-[36rem] md:grid-cols-2 md:items-stretch",
+      )}
+    >
+      <div className={stack ? "w-full" : "min-h-[16rem] md:min-h-0"}>
+        <CaseVideo src={src} videoRef={videoRef} stacked={stack} />
+      </div>
+      {children}
+    </section>
   );
 }
 
@@ -196,15 +305,20 @@ function MediaPad({
 
 /** Кейс Ontico — порядок и раскладка кадров как в old-portfolio PDF. */
 export function OnticoCaseBody({ prev, next }: Props) {
+  const { locale } = useLocale();
+  const s = t(locale, onticoStory);
+  const copy = t(locale, onticoBodyCopy);
+  const u = ui[locale];
+
   return (
     <div className="bg-paper text-ink">
       {/* 01 · Текст до первой картинки (после hero) */}
       <section className="relative px-4 pt-20 pb-20 md:px-8 md:pt-28 md:pb-28 lg:px-10">
         <div className="md:max-w-[min(100%,42rem)]">
           <SectionTitle
-            eyebrow="01 · Исследование"
-            title="Project"
-            accent="overview"
+            eyebrow={copy.sections.overview.eyebrow}
+            title={copy.sections.overview.title}
+            accent={copy.sections.overview.accent}
           />
           <div className="mt-8 flex flex-wrap items-center gap-8">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -226,7 +340,7 @@ export function OnticoCaseBody({ prev, next }: Props) {
           <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5">
             <div>
               <dt className="text-[0.7rem] font-semibold tracking-[0.12em] uppercase text-ink/40">
-                Период
+                {u.period}
               </dt>
               <dd className="mt-1 font-sans text-base leading-relaxed text-ink/75">
                 {s.period}
@@ -234,7 +348,7 @@ export function OnticoCaseBody({ prev, next }: Props) {
             </div>
             <div>
               <dt className="text-[0.7rem] font-semibold tracking-[0.12em] uppercase text-ink/40">
-                Роль
+                {u.role}
               </dt>
               <dd className="mt-1 font-sans text-base leading-relaxed text-ink/75">
                 {s.role}
@@ -242,7 +356,7 @@ export function OnticoCaseBody({ prev, next }: Props) {
             </div>
             <div>
               <dt className="text-[0.7rem] font-semibold tracking-[0.12em] uppercase text-ink/40">
-                Тип
+                {u.type}
               </dt>
               <dd className="mt-1 font-sans text-base leading-relaxed text-ink/75">
                 {s.workType}
@@ -250,7 +364,7 @@ export function OnticoCaseBody({ prev, next }: Props) {
             </div>
             <div>
               <dt className="text-[0.7rem] font-semibold tracking-[0.12em] uppercase text-ink/40">
-                Платформа
+                {u.platform}
               </dt>
               <dd className="mt-1 font-sans text-base leading-relaxed text-ink/75">
                 {s.platform}
@@ -280,7 +394,7 @@ export function OnticoCaseBody({ prev, next }: Props) {
         <div className="mt-16 grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
             <h3 className="font-display text-xl font-extrabold uppercase tracking-tight">
-              Проблема
+              {u.problem}
             </h3>
             <ul className="mt-5 space-y-0 font-sans text-base leading-relaxed text-ink/75">
               {s.problem.map((item) => (
@@ -295,7 +409,7 @@ export function OnticoCaseBody({ prev, next }: Props) {
           </div>
           <div className="md:col-span-4">
             <h3 className="font-display text-xl font-extrabold uppercase tracking-tight">
-              Задача
+              {u.task}
             </h3>
             <p className="mt-5 font-sans text-base leading-relaxed text-ink/75">
               {s.taskLead}
@@ -313,7 +427,7 @@ export function OnticoCaseBody({ prev, next }: Props) {
           </div>
           <div className="md:col-span-4">
             <h3 className="font-display text-xl font-extrabold uppercase tracking-tight">
-              Ограничения
+              {u.constraints}
             </h3>
             <ul className="mt-5 space-y-0 font-sans text-base leading-relaxed text-ink/75">
               {s.limits.map((item) => (
@@ -331,7 +445,11 @@ export function OnticoCaseBody({ prev, next }: Props) {
 
       {/* Процесс */}
       <section className="relative border-y border-line-dark bg-paper-deep/50 px-4 pt-20 md:px-8 lg:px-10">
-        <SectionTitle eyebrow="Процесс" title="От discover" accent="до launch" />
+        <SectionTitle
+          eyebrow={copy.sections.process.eyebrow}
+          title={copy.sections.process.title}
+          accent={copy.sections.process.accent}
+        />
         <div
           data-case-tick-start
           className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
@@ -369,18 +487,16 @@ export function OnticoCaseBody({ prev, next }: Props) {
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
             <SectionTitle
-              eyebrow="02 · Решение"
-              title="Не ещё один"
-              accent="AI-чат"
+              eyebrow={copy.sections.solution.eyebrow}
+              title={copy.sections.solution.title}
+              accent={copy.sections.solution.accent}
             />
             <p className="mt-8 max-w-3xl font-sans text-base leading-relaxed text-ink/75">
-              Вместо «очередного AI-чата» OnticoGPT спроектирован как рабочий
-              инструмент для принятия инженерных решений, где интерфейс — ключ к
-              доверию.
+              {copy.solutionLead}
             </p>
 
             <h3 className="mt-10 font-display text-xl font-extrabold uppercase tracking-tight">
-              Гипотезы
+              {u.hypotheses}
             </h3>
             <div className="mt-5 space-y-4">
               {s.hypotheses.map((h, i) => (
@@ -404,7 +520,7 @@ export function OnticoCaseBody({ prev, next }: Props) {
             <div className="overflow-hidden bg-ink shadow-[0_20px_60px_rgba(5,5,5,0.25)]">
               <Image
                 src={s.media.meme}
-                alt="Сравнение Google, YouTube, ChatGPT и OnticoGPT"
+                alt={copy.alts.meme}
                 width={1920}
                 height={1200}
                 className="h-auto w-full"
@@ -415,7 +531,7 @@ export function OnticoCaseBody({ prev, next }: Props) {
         </div>
 
         <h3 className="mt-16 font-display text-xl font-extrabold uppercase tracking-tight">
-          Метрики успеха
+          {u.successMetrics}
         </h3>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {s.successMetrics.map((m) => (
@@ -433,13 +549,13 @@ export function OnticoCaseBody({ prev, next }: Props) {
           ))}
         </div>
         <p className="mt-6 font-sans text-base leading-relaxed text-ink/75">
-          Аудитория: {s.audience}
+          {copy.audiencePrefix}{s.audience}
         </p>
       </section>
 
       <CaseShot
         src={s.media.brand}
-        alt="OnticoGPT — продукт для инженеров"
+        alt={copy.alts.brand}
         mode="bleed"
         cursor="scroll"
       />
@@ -447,15 +563,15 @@ export function OnticoCaseBody({ prev, next }: Props) {
       {/* 03 · Research → flow inset */}
       <section className="px-4 py-20 md:px-8 lg:px-10">
         <SectionTitle
-          eyebrow="03 · Исследования"
-          title="Ограничения"
-          accent="до старта"
+          eyebrow={copy.sections.research.eyebrow}
+          title={copy.sections.research.title}
+          accent={copy.sections.research.accent}
         />
         <div className="mt-12 grid gap-10 md:grid-cols-12">
           <div className="space-y-8 md:col-span-5">
             <div>
               <h3 className="font-display text-sm font-extrabold tracking-[0.12em] uppercase text-accent">
-                Продуктовые
+                {copy.constraints.product}
               </h3>
               <ul className="mt-3 space-y-0 font-sans text-base leading-relaxed text-ink/75">
                 {s.constraints.product.map((x) => (
@@ -465,7 +581,7 @@ export function OnticoCaseBody({ prev, next }: Props) {
             </div>
             <div>
               <h3 className="font-display text-sm font-extrabold tracking-[0.12em] uppercase text-accent">
-                Контекст запуска
+                {copy.constraints.launch}
               </h3>
               <ul className="mt-3 space-y-0 font-sans text-base leading-relaxed text-ink/75">
                 {s.constraints.launch.map((x) => (
@@ -475,7 +591,7 @@ export function OnticoCaseBody({ prev, next }: Props) {
             </div>
             <div>
               <h3 className="font-display text-sm font-extrabold tracking-[0.12em] uppercase text-accent">
-                Точка старта
+                {copy.constraints.start}
               </h3>
               <p className="mt-3 font-sans text-base leading-relaxed text-ink/75">
                 {s.constraints.start}
@@ -483,7 +599,7 @@ export function OnticoCaseBody({ prev, next }: Props) {
             </div>
             <div>
               <h3 className="font-display text-sm font-extrabold tracking-[0.12em] uppercase text-accent">
-                Объём
+                {copy.constraints.volume}
               </h3>
               <ul className="mt-3 space-y-0 font-sans text-base leading-relaxed text-ink/75">
                 {s.constraints.volume.map((x) => (
@@ -498,9 +614,9 @@ export function OnticoCaseBody({ prev, next }: Props) {
       <div className="bg-ink py-12 md:py-16">
         <CaseShot
           src={s.media.flow}
-          alt="User flow OnticoGPT"
+          alt={copy.alts.flow}
           mode="inset"
-          caption="Сценарий: retrieval → generating → done · источники · фидбек"
+          caption={copy.flowCaption}
           cursor="magnify"
         />
       </div>
@@ -508,17 +624,15 @@ export function OnticoCaseBody({ prev, next }: Props) {
       {/* 04 · Pre-UI → legacy UI */}
       <section className="border-y border-line-dark bg-paper-deep/40 px-4 py-20 md:px-8 lg:px-10">
         <SectionTitle
-          eyebrow="04 · Pre-UI"
-          title="Юзабилити до"
-          accent="интерфейса"
+          eyebrow={copy.sections.preUi.eyebrow}
+          title={copy.sections.preUi.title}
+          accent={copy.sections.preUi.accent}
         />
         <p className="mt-6 max-w-3xl text-[0.7rem] font-semibold tracking-[0.12em] uppercase text-ink/40">
-          На pre-UI версии продукта
+          {copy.preUi.contextLabel}
         </p>
         <p className="mt-3 max-w-3xl font-sans text-base leading-relaxed text-ink/75">
-          До проектирования интерфейса у нас уже был работающий RAG-чат — без
-          навигации, без дизайна, просто текстовый ввод, на котором было
-          запущено тестирование
+          {copy.preUi.intro}
         </p>
 
         <div className="mt-12 space-y-4">
@@ -529,7 +643,7 @@ export function OnticoCaseBody({ prev, next }: Props) {
             >
               <div className="md:col-span-4">
                 <p className="text-[0.7rem] font-semibold tracking-[0.12em] uppercase text-ink/40">
-                  Гипотеза
+                  {copy.preUi.hypothesisLabel}
                 </p>
                 <p className="mt-2 font-sans text-base leading-relaxed text-ink/75">
                   {row.hypothesis}
@@ -537,7 +651,7 @@ export function OnticoCaseBody({ prev, next }: Props) {
               </div>
               <div className="md:col-span-2">
                 <p className="text-[0.7rem] font-semibold tracking-[0.12em] uppercase text-ink/40">
-                  Вывод
+                  {copy.preUi.resultLabel}
                 </p>
                 <p className="mt-2 font-sans text-base font-extrabold leading-relaxed text-accent">
                   {row.result}
@@ -545,7 +659,7 @@ export function OnticoCaseBody({ prev, next }: Props) {
               </div>
               <div className="md:col-span-6">
                 <p className="text-[0.7rem] font-semibold tracking-[0.12em] uppercase text-ink/40">
-                  Инсайт
+                  {copy.preUi.insightLabel}
                 </p>
                 <p className="mt-2 font-sans text-base leading-relaxed text-ink/75">
                   {row.insight}
@@ -557,13 +671,10 @@ export function OnticoCaseBody({ prev, next }: Props) {
 
         <div className="mt-14 max-w-3xl">
           <h3 className="font-display text-[clamp(1.25rem,2.5vw,1.75rem)] font-extrabold uppercase leading-[1.05] tracking-tight text-ink">
-            Приоритезация по MoSCoW
+            {copy.moscow.title}
           </h3>
           <p className="mt-4 font-sans text-base leading-relaxed text-ink/75">
-            После тестирования на pre-UI версии и интервью с экспертами
-            накопился большой список фич и задач. Вместе с product manager мы
-            приоритизировали их по MoSCoW — чтобы определить скоуп MVP и не уйти
-            в бесконечную доработку до запуска
+            {copy.moscow.intro}
           </p>
         </div>
 
@@ -596,12 +707,12 @@ export function OnticoCaseBody({ prev, next }: Props) {
       {/* 05 · Итерации */}
       <section className="px-4 py-20 md:px-8 md:py-24 lg:px-10">
         <SectionTitle
-          eyebrow="05 · Итерации"
-          title="Данные → диагноз →"
-          accent="решение"
+          eyebrow={copy.sections.iterations.eyebrow}
+          title={copy.sections.iterations.title}
+          accent={copy.sections.iterations.accent}
         />
         <p className="mt-6 max-w-2xl font-sans text-base leading-relaxed text-ink/75">
-          Сначала всё, что влияет на доверие к ответу, затем — на удержание
+          {copy.iterationsLead}
         </p>
       </section>
 
@@ -609,10 +720,10 @@ export function OnticoCaseBody({ prev, next }: Props) {
       <div className="border-t border-line-dark">
         <div className="px-4 py-12 md:px-8 lg:px-10">
           <p className="text-[0.65rem] font-bold tracking-[0.16em] uppercase text-accent">
-            Итерация 1
+            {copy.iteration1.label}
           </p>
           <h3 className="mt-2 font-display text-[clamp(1.4rem,3vw,2.2rem)] font-extrabold uppercase tracking-tight">
-            Навигация и чат
+            {copy.iteration1.title}
           </h3>
           <p className="mt-3 max-w-2xl font-sans text-base leading-relaxed text-ink/75">
             {s.iterations[0]!.goal}
@@ -621,46 +732,46 @@ export function OnticoCaseBody({ prev, next }: Props) {
 
         <CaseShot
           src={s.media.phoneWelcome}
-          alt="Mobile welcome OnticoGPT"
+          alt={copy.alts.phoneWelcome}
           mode="bleed"
           cursor="scroll"
         />
 
         <section
-          aria-label="Навигация"
+          aria-label={copy.aria.navigation}
           className="case-force-ink grid overflow-hidden md:min-h-[40rem] md:grid-cols-[2fr_3fr] md:items-stretch"
         >
           <div className="relative z-10 md:w-[120%]">
-            <DecisionCard {...s.iterations[0]!.decisions[0]!} overlap />
+            <DecisionCard {...s.iterations[0]!.decisions[0]!} overlap labels={copy.decisionLabels} />
           </div>
           <MediaPad>
             <CaseShot
               src={s.media.navSystem}
-              alt="Навигация личного кабинета"
+              alt={copy.alts.navSystem}
               mode="bleed"
             />
           </MediaPad>
         </section>
 
-        <section
-          aria-label="Дизайн чата"
-          className="case-force-ink grid md:min-h-[36rem] md:grid-cols-2 md:items-stretch"
+        <VideoDecisionSplit
+          aria-label={copy.aria.chatDesign}
+          src={s.media.chatStates}
         >
-          <div className="min-h-[16rem] md:min-h-0">
-            <CaseVideo src={s.media.chatStates} />
-          </div>
-          <DecisionCard {...s.iterations[0]!.decisions[1]!} />
-        </section>
+          <DecisionCard
+            {...s.iterations[0]!.decisions[1]!}
+            labels={copy.decisionLabels}
+          />
+        </VideoDecisionSplit>
 
         <section
-          aria-label="Обратная связь"
+          aria-label={copy.aria.feedback}
           className="case-force-ink grid md:min-h-[36rem] md:grid-cols-2 md:items-stretch"
         >
-          <DecisionCard {...s.iterations[0]!.decisions[2]!} />
+          <DecisionCard {...s.iterations[0]!.decisions[2]!} labels={copy.decisionLabels} />
           <MediaPad pad={false} fade>
             <CaseShot
               src={s.media.feedbackUi}
-              alt="Форма оценки ответа"
+              alt={copy.alts.feedbackUi}
               mode="bleed"
             />
           </MediaPad>
@@ -668,12 +779,10 @@ export function OnticoCaseBody({ prev, next }: Props) {
 
         <div className="px-4 py-12 md:px-8 lg:px-10">
           <h3 className="font-display text-[clamp(1.25rem,2.5vw,1.75rem)] font-extrabold uppercase leading-[1.05] tracking-tight text-accent">
-            Ключевые выводы после итерации #1
+            {copy.iteration1.findingsTitle}
           </h3>
           <p className="mt-4 max-w-3xl font-sans text-base leading-relaxed text-ink/75">
-            Первая итерация тестировалась внутри команды и на конференции
-            TeamLead Conf 2025. Результаты показали что продукт работает — но
-            удерживает не всех
+            {copy.iteration1.findingsLead}
           </p>
           <FindingsList items={s.iterations[0]!.findings} />
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -698,17 +807,17 @@ export function OnticoCaseBody({ prev, next }: Props) {
       <div className="border-t border-line-dark">
         <CaseShot
           src={s.media.conf}
-          alt="TeamLead Conf 2025"
+          alt={copy.alts.conf}
           mode="bleed"
           cursor="scroll"
         />
 
         <div className="px-4 py-12 md:px-8 lg:px-10">
           <p className="text-[0.65rem] font-bold tracking-[0.16em] uppercase text-accent">
-            Итерация 2
+            {copy.iteration2.label}
           </p>
           <h3 className="mt-2 font-display text-[clamp(1.4rem,3vw,2.2rem)] font-extrabold uppercase tracking-tight">
-            Онбординг, источники, навигация по знаниям
+            {copy.iteration2.title}
           </h3>
           <p className="mt-3 max-w-2xl font-sans text-base leading-relaxed text-ink/75">
             {s.iterations[1]!.goal}
@@ -717,17 +826,17 @@ export function OnticoCaseBody({ prev, next }: Props) {
 
         <CaseShot
           src={s.media.devices}
-          alt="Сценарии OnticoGPT на устройствах"
+          alt={copy.alts.devices}
           mode="bleed"
           cursor="scroll"
         />
 
         <div className="case-force-ink grid md:grid-cols-2 md:items-stretch">
-          <DecisionCard {...s.iterations[1]!.decisions[0]!} />
+          <DecisionCard {...s.iterations[1]!.decisions[0]!} labels={copy.decisionLabels} />
           <MediaPad pad={false}>
             <CaseShot
               src={s.media.onboarding}
-              alt="Product Tour онбординг"
+              alt={copy.alts.onboarding}
               mode="bleed"
             />
           </MediaPad>
@@ -737,19 +846,19 @@ export function OnticoCaseBody({ prev, next }: Props) {
           <MediaPad pad={false}>
             <CaseShot
               src={s.media.sources}
-              alt="Side panel источников"
+              alt={copy.alts.sources}
               mode="bleed"
             />
           </MediaPad>
-          <DecisionCard {...s.iterations[1]!.decisions[1]!} />
+          <DecisionCard {...s.iterations[1]!.decisions[1]!} labels={copy.decisionLabels} />
         </div>
 
         <div className="case-force-ink grid md:grid-cols-2 md:items-stretch">
-          <DecisionCard {...s.iterations[1]!.decisions[2]!} />
+          <DecisionCard {...s.iterations[1]!.decisions[2]!} labels={copy.decisionLabels} />
           <MediaPad pad={false}>
             <CaseShot
               src={s.media.filters}
-              alt="Фильтры в строке запроса"
+              alt={copy.alts.filters}
               mode="bleed"
             />
           </MediaPad>
@@ -757,12 +866,10 @@ export function OnticoCaseBody({ prev, next }: Props) {
 
         <div className="px-4 py-12 md:px-8 lg:px-10">
           <h3 className="font-display text-[clamp(1.25rem,2.5vw,1.75rem)] font-extrabold uppercase leading-[1.05] tracking-tight text-accent">
-            Ключевые выводы
+            {copy.iteration2.findingsTitle}
           </h3>
           <p className="mt-4 max-w-3xl font-sans text-base leading-relaxed text-ink/75">
-            Вторая итерация запущена — сбор метрик в процессе. Первые наблюдения
-            показывают рост глубины использования: пользователи возвращаются к
-            истории чатов и используют фильтры для уточнения запросов.
+            {copy.iteration2.findingsLead}
           </p>
           <FindingsList items={s.iterations[1]!.findings} />
         </div>
@@ -770,17 +877,21 @@ export function OnticoCaseBody({ prev, next }: Props) {
 
       <CaseShot
         src={s.media.feedback}
-        alt="Оценка ответа OnticoGPT"
+        alt={copy.alts.feedback}
         mode="bleed"
         cursor="scroll"
       />
 
       <section className="px-4 py-20 md:px-8 md:py-28 lg:px-10">
-        <SectionTitle eyebrow="Результаты" title="Что" accent="получили" />
+        <SectionTitle
+          eyebrow={copy.sections.results.eyebrow}
+          title={copy.sections.results.title}
+          accent={copy.sections.results.accent}
+        />
         <FindingsList items={s.results} />
 
         <h3 className="mt-16 font-display text-xl font-extrabold uppercase tracking-tight">
-          Чему научил проект
+          {u.learned}
         </h3>
         <ul className="mt-6 space-y-0">
           {s.learnings.map((l) => (
@@ -807,27 +918,27 @@ export function OnticoCaseBody({ prev, next }: Props) {
               {s.client} · {s.period}
             </p>
             <p className="mt-6 max-w-3xl font-display text-[clamp(1.6rem,4vw,3rem)] font-extrabold uppercase leading-[1.1] tracking-tight text-snow md:mt-8">
-              Остались <span className="accent">вопросы?</span>
+              {u.ctaQuestions}{" "}
+              <span className="accent">{u.ctaQuestionsAccent}</span>
             </p>
             <p className="mt-4 max-w-md font-sans text-base leading-relaxed text-snow/55 md:mt-5">
-              Разберём, как устроен продукт изнутри, или обсудим похожий кейс
-              для вашей команды.
+              {u.ctaBody}
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-5 md:mt-12 md:gap-6">
               <Link href="/#contact" className="btn-cta inline-flex">
-                Написать
+                {u.write}
               </Link>
               <Link
                 href="/#cases"
                 className="inline-flex items-center px-5 py-3 text-[0.7rem] font-bold tracking-[0.16em] uppercase text-snow/70 transition-colors hover:text-accent"
               >
-                Все кейсы
+                {u.allCases}
               </Link>
             </div>
           </div>
 
           <nav
-            aria-label="Соседние кейсы"
+            aria-label={u.neighborCases}
             className="mt-20 grid gap-4 border-t border-line pt-12 md:mt-24 md:grid-cols-2 md:pt-14"
           >
             <Link
@@ -835,7 +946,7 @@ export function OnticoCaseBody({ prev, next }: Props) {
               className="group border border-line p-5 transition-colors hover:border-accent"
             >
               <p className="text-[0.62rem] tracking-[0.16em] uppercase text-snow/40">
-                ← Предыдущий
+                {u.prevCase}
               </p>
               <p className="mt-1 font-display text-xl font-extrabold uppercase text-snow transition-colors group-hover:text-accent">
                 {prev.title}
@@ -846,7 +957,7 @@ export function OnticoCaseBody({ prev, next }: Props) {
               className="group border border-line p-5 transition-colors hover:border-accent md:text-right"
             >
               <p className="text-[0.62rem] tracking-[0.16em] uppercase text-snow/40">
-                Следующий →
+                {u.nextCase}
               </p>
               <p className="mt-1 font-display text-xl font-extrabold uppercase text-snow transition-colors group-hover:text-accent">
                 {next.title}
@@ -856,11 +967,11 @@ export function OnticoCaseBody({ prev, next }: Props) {
 
           <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-line pt-10 text-[0.62rem] font-semibold tracking-[0.14em] uppercase text-snow/35 sm:flex-row">
             <Link href="/" className="transition-colors hover:text-snow">
-              Главная
+              {u.home}
             </Link>
-            <p>OnticoGPT</p>
+            <p>{copy.footerBrand}</p>
             <Link href="/#contact" className="transition-colors hover:text-snow">
-              Контакт
+              {u.contactLabel}
             </Link>
           </div>
         </div>

@@ -2,26 +2,31 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { useLocale } from "@/components/locale-provider";
 import { experience, type ExperienceProject } from "@/content/experience";
+import { ui } from "@/content/ui";
+import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export function ExperienceTimeline() {
+  const { locale } = useLocale();
+  const jobs = t(locale, experience);
+  const u = ui[locale];
   const [lit, setLit] = useState(1);
 
   const total = useMemo(
     () =>
-      experience.reduce((n, job) => {
+      jobs.reduce((n, job) => {
         if (job.projects.length > 0) return n + job.projects.length;
-        // Роли без проектов — одна «линия» на intro
         return n + (job.intro ? 1 : 0);
       }, 0),
-    [],
+    [jobs],
   );
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setLit(total);
-      return;
+      const id = window.setTimeout(() => setLit(total), 0);
+      return () => window.clearTimeout(id);
     }
 
     let raf = 0;
@@ -62,28 +67,41 @@ export function ExperienceTimeline() {
       });
     };
 
-    sync();
+    const boot = window.setTimeout(() => sync(), 0);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      window.clearTimeout(boot);
       if (raf) cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
   }, [total]);
 
-  let itemIndex = 0;
-
-  return (
-    <div className="mt-12 border-t border-line">
-      {experience.map((job) => {
+  const jobMeta = useMemo(
+    () =>
+      jobs.map((job, i) => {
         const showIntro =
           Boolean(job.intro) &&
           (job.projects.length === 0 || job.projects.length > 1);
-        const litSlots =
-          job.projects.length > 0 ? job.projects.length : showIntro ? 1 : 0;
-        const start = itemIndex;
-        itemIndex += litSlots;
+        const start = jobs.slice(0, i).reduce((sum, j) => {
+          const intro =
+            Boolean(j.intro) &&
+            (j.projects.length === 0 || j.projects.length > 1);
+          return (
+            sum +
+            (j.projects.length > 0 ? j.projects.length : intro ? 1 : 0)
+          );
+        }, 0);
+        return { start, showIntro };
+      }),
+    [jobs],
+  );
+
+  return (
+    <div className="mt-12 border-t border-line">
+      {jobs.map((job, i) => {
+        const { start, showIntro } = jobMeta[i];
 
         return (
           <article
@@ -125,6 +143,7 @@ export function ExperienceTimeline() {
                       project={project}
                       index={start + j}
                       active={start + j < lit}
+                      caseLink={u.caseLink}
                     />
                   ))}
                 </ul>
@@ -147,10 +166,12 @@ function ProjectCard({
   project,
   index,
   active,
+  caseLink,
 }: {
   project: ExperienceProject;
   index: number;
   active: boolean;
+  caseLink: string;
 }) {
   return (
     <li
@@ -184,7 +205,7 @@ function ProjectCard({
           href={project.link}
           className="mt-2 inline-block text-[0.65rem] font-bold tracking-[0.14em] uppercase text-accent underline underline-offset-4"
         >
-          Кейс →
+          {caseLink}
         </Link>
       ) : null}
     </li>

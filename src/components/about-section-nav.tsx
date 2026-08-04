@@ -1,14 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import { useLocale } from "@/components/locale-provider";
+import { ui } from "@/content/ui";
 import { cn } from "@/lib/utils";
 
-const sections = [
-  { id: "experience", label: "Опыт", href: "/experience" },
-  { id: "education", label: "Образование", href: "/education" },
-  { id: "stack", label: "Стек", href: "/stack" },
-  { id: "skills", label: "Навыки", href: "/skills" },
-] as const;
-
-type SectionId = (typeof sections)[number]["id"];
+type SectionId = "experience" | "education" | "stack" | "skills";
 
 export function AboutSectionNav({
   current,
@@ -17,6 +14,16 @@ export function AboutSectionNav({
   current: SectionId;
   tone?: "dark" | "light";
 }) {
+  const { locale } = useLocale();
+  const u = ui[locale];
+
+  const sections = [
+    { id: "experience" as const, label: u.aboutNav.experience, href: "/experience" },
+    { id: "education" as const, label: u.aboutNav.education, href: "/education" },
+    { id: "stack" as const, label: u.aboutNav.stack, href: "/stack" },
+    { id: "skills" as const, label: u.aboutNav.skills, href: "/skills" },
+  ];
+
   const index = sections.findIndex((s) => s.id === current);
   const next = index >= 0 ? sections[index + 1] : undefined;
   const ghost =
@@ -25,7 +32,7 @@ export function AboutSectionNav({
   return (
     <div className="mt-10 flex flex-wrap gap-4">
       <Link href="/about" className={cn("btn-ghost", tone === "light" && "text-ink")}>
-        ← Обо мне
+        {u.aboutNav.back}
       </Link>
       {next ? (
         <Link href={next.href} className={ghost}>

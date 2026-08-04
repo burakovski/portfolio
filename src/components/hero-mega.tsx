@@ -1,7 +1,9 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { hero } from "@/content/site";
+import { useLocale } from "@/components/locale-provider";
+import { hero, site } from "@/content/site";
+import { t } from "@/lib/i18n";
 
 /** фото = mega × 1.4 (desktop) */
 const PHOTO_SCALE = 1.4;
@@ -36,7 +38,26 @@ function syncPhotoToMega(section: HTMLElement, list: HTMLElement) {
   section.style.setProperty("--hero-photo-w", `${Math.round(photoW)}px`);
 
   const wrap = section.querySelector<HTMLElement>("[data-hero-photo]");
-  if (wrap) wrap.dataset.ready = "1";
+  if (wrap) {
+    wrap.dataset.ready = "1";
+    if (mobile) {
+      // Top-align photo with left text block (eyebrow + mega)
+      const text = wrap.parentElement?.querySelector<HTMLElement>(
+        "[data-hero-text]",
+      );
+      const parent = wrap.offsetParent as HTMLElement | null;
+      const anchor = text ?? list;
+      if (parent) {
+        const top =
+          anchor.getBoundingClientRect().top - parent.getBoundingClientRect().top;
+        wrap.style.top = `${Math.max(0, Math.round(top))}px`;
+        wrap.style.transform = "none";
+      }
+    } else {
+      wrap.style.top = "";
+      wrap.style.transform = "";
+    }
+  }
 
   const meet = section.querySelector<HTMLElement>("[data-hero-meet]");
   const product = list.querySelector<HTMLElement>("[data-mega-product]");
@@ -131,11 +152,18 @@ export function HeroMega() {
     };
   }, []);
 
+  const { locale } = useLocale();
+  const h = t(locale, hero);
+
   return (
     <div
       ref={rootRef}
+      data-hero-text
       className="pointer-events-none relative z-10 w-full max-w-full min-[900px]:w-max"
     >
+      <h1 className="sr-only">
+        {site.nameEn} — Product Designer
+      </h1>
       <p className="eyebrow mb-6">I · Intro</p>
       <ul
         ref={listRef}
@@ -158,8 +186,8 @@ export function HeroMega() {
             DESIGNER
           </span>
           <div className="hero-copy space-y-2 font-sans text-[16px] font-semibold leading-snug normal-case tracking-normal">
-            <p className="text-pretty text-snow/75">{hero.lead}</p>
-            <p className="text-pretty text-snow/90">{hero.mission}</p>
+            <p className="text-pretty text-snow/75">{h.lead}</p>
+            <p className="text-pretty text-snow/90">{h.mission}</p>
           </div>
           <span
             data-mega-word

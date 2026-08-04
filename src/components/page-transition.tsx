@@ -42,17 +42,21 @@ export function PageTransition({ children }: { children: ReactNode }) {
     // Cover → case: don't fade out showcase text; just overlay case page on top.
     const isCover = !reduce && takeCaseCoverEnter(pathname);
     if (reduce) {
-      setMode("normal");
-      setFade(false);
-      setNext(null);
-      setCurrent(latestChildren.current);
+      queueMicrotask(() => {
+        setMode("normal");
+        setFade(false);
+        setNext(null);
+        setCurrent(latestChildren.current);
+      });
       setTimeout(() => window.scrollTo(0, 0), 0);
       return;
     }
 
-    setMode(isCover ? "cover" : "normal");
-    setFade(false);
-    setNext(latestChildren.current);
+    queueMicrotask(() => {
+      setMode(isCover ? "cover" : "normal");
+      setFade(false);
+      setNext(latestChildren.current);
+    });
 
     // Ensure new route paints at top of the stack.
     window.scrollTo(0, 0);

@@ -2,20 +2,26 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocale } from "@/components/locale-provider";
 import { processExamples, processPhases } from "@/content/process";
+import { ui } from "@/content/ui";
+import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export function ProcessPanel() {
+  const { locale } = useLocale();
+  const phases = t(locale, processPhases);
+  const examples = t(locale, processExamples);
+  const u = ui[locale];
+
   const sectionRef = useRef<HTMLElement>(null);
   const lineRef = useRef<HTMLSpanElement>(null);
   const [lit, setLit] = useState(0);
 
   const totalItems = useMemo(
-    () => processPhases.reduce((n, p) => n + p.activities.length, 0),
-    [],
+    () => phases.reduce((n, p) => n + p.activities.length, 0),
+    [phases],
   );
-
-  const artifactsReady = lit >= totalItems;
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -34,9 +40,11 @@ export function ProcessPanel() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       section.dataset.processLit = String(totalItems);
       section.dataset.processLine = "1";
-      setLit(totalItems);
-      applyLine(1);
-      return;
+      const id = window.setTimeout(() => {
+        setLit(totalItems);
+        applyLine(1);
+      }, 0);
+      return () => window.clearTimeout(id);
     }
 
     const syncFromDom = () => {
@@ -54,16 +62,26 @@ export function ProcessPanel() {
       applyLine(detail?.line ?? Number(section.dataset.processLine || 0));
     };
 
-    syncFromDom();
+    const boot = window.setTimeout(() => syncFromDom(), 0);
     section.addEventListener("processlit", onLit);
     section.addEventListener("processline", onLine);
     return () => {
+      window.clearTimeout(boot);
       section.removeEventListener("processlit", onLit);
       section.removeEventListener("processline", onLine);
     };
   }, [totalItems]);
 
-  let itemIndex = 0;
+  const phaseRanges = useMemo(
+    () =>
+      phases.map((phase, i) => {
+        const start = phases
+          .slice(0, i)
+          .reduce((sum, p) => sum + p.activities.length, 0);
+        return { start, end: start + phase.activities.length };
+      }),
+    [phases],
+  );
 
   return (
     <section
@@ -74,23 +92,19 @@ export function ProcessPanel() {
       data-process-lit={lit}
     >
       <div className="relative z-[2] grid min-h-dvh grid-cols-1 gap-10 px-4 py-24 md:grid-cols-12 md:px-8 lg:px-10">
-        <div className="md:col-span-4">
-          <p className="eyebrow mb-3">III · Процесс</p>
-          <h2 className="mega text-[clamp(2.2rem,5vw,4.2rem)]">
-            Мой <span className="accent">процесс</span>
+        <div className="min-w-0 md:col-span-4">
+          <p className="eyebrow mb-3">{u.processEyebrow}</p>
+          <h2 className="mega max-w-full text-[clamp(1.75rem,9vw,4.2rem)]">
+            {u.processTitle} <span className="accent">{u.processAccent}</span>
           </h2>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-snow/70">
-            Разбираю сложную задачу на управляемые шаги — от гипотезы до метрик
-            после релиза. Ниже — фазы процесса и примеры, как это выглядело на
-            реальных проектах
+            {u.processLead}
           </p>
         </div>
 
         <div className="grid gap-3 md:col-span-8 md:grid-cols-2">
-          {processPhases.map((phase, i) => {
-            const start = itemIndex;
-            const end = start + phase.activities.length;
-            itemIndex = end;
+          {phases.map((phase, i) => {
+            const { start, end } = phaseRanges[i];
             const complete = lit >= end;
 
             return (
@@ -104,7 +118,7 @@ export function ProcessPanel() {
                 )}
               >
                 <h3 className="font-display text-lg font-extrabold uppercase tracking-tight text-accent md:text-xl">
-                  0{i + 1} · {phase.label} / {phase.labelRu}
+                  0{i + 1} · {phase.label} / {phase.labelLocal}
                 </h3>
                 <ul className="mt-4 space-y-0">
                   {phase.activities.map((a, j) => {
@@ -128,14 +142,9 @@ export function ProcessPanel() {
         </div>
 
         <div className="md:col-span-12">
-          <p
-            className={cn(
-              "mb-4 text-[0.65rem] font-semibold tracking-[0.18em] uppercase transition-colors duration-300 ease-out",
-              artifactsReady ? "text-accent" : "text-mute",
-            )}
-          >
+          <p className="mb-4 text-[0.65rem] font-semibold tracking-[0.18em] uppercase text-accent">
             <span className="relative inline-block pb-1.5">
-              Артефакты работы
+              {u.artifacts}
               <span
                 ref={lineRef}
                 aria-hidden
@@ -145,7 +154,7 @@ export function ProcessPanel() {
             </span>
           </p>
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-            {processExamples.map((ex) => {
+            {examples.map((ex) => {
               const external = ex.href.startsWith("http");
               const key = `${ex.tag}-${ex.title}`;
               if (external) {
@@ -181,7 +190,7 @@ export function ProcessPanel() {
 function ExampleBody({
   ex,
 }: {
-  ex: (typeof processExamples)[number];
+  ex: { tag: string; title: string; description: string };
 }) {
   return (
     <>

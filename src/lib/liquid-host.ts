@@ -11,6 +11,8 @@ export type LiquidHost = HTMLElement & {
 const CURSOR_LG = Math.round(96 * 2.2);
 export const LIQUID_RADIUS = (CURSOR_LG / 2) * 1.5;
 export const LIQUID_STRENGTH = 100;
+/** Same as hero/social — the old `w >= 1200 → 0.18` made cases liquid feel dead on desktop. */
+const LIQUID_RESOLUTION = 0.35;
 
 const FILTER_PAD = "25%";
 
@@ -33,9 +35,6 @@ function setFilterAttached(el: LiquidHost, on: boolean) {
 
 /** Permanent liquid на одном слое. В покое filter снят — без левого шва. */
 export function mountPermanentLiquid(el: LiquidHost) {
-  const w = el.getBoundingClientRect().width || window.innerWidth;
-  const resolution = w >= 1200 ? 0.18 : 0.35;
-
   const effect = new LiquidDistort(el, {
     radius: LIQUID_RADIUS,
     strength: 0,
@@ -47,7 +46,7 @@ export function mountPermanentLiquid(el: LiquidHost) {
     follow: 0.96,
     decay: 0,
     velocityBoost: 0,
-    resolution,
+    resolution: LIQUID_RESOLUTION,
     tail: 0,
   });
 
@@ -74,14 +73,13 @@ export function setHostsLiquid(
   radius: number,
 ) {
   for (const node of nodes) {
-    const w = node.getBoundingClientRect().width;
     const on = strength > 2;
     node.dataset.liquidOn = on ? "1" : "0";
     setFilterAttached(node, on);
     node.__liquidDistort?.setOptions({
       strength: on ? strength : 0,
       radius,
-      resolution: w >= 1200 ? 0.18 : 0.35,
+      resolution: LIQUID_RESOLUTION,
     });
   }
 }

@@ -180,6 +180,9 @@ export function HorizontalScroll({ children }: { children: React.ReactNode }) {
           p.classList.remove("panel--fit");
           p.scrollTop = 0;
         }
+        // Guarantee document scroll after leaving desktop lock
+        document.documentElement.classList.remove("hscroll-lock");
+        document.body.classList.remove("hscroll-lock");
         return;
       }
       syncAll();
@@ -277,7 +280,7 @@ export function HorizontalScroll({ children }: { children: React.ReactNode }) {
       if (panel.id !== "process" || total <= 0) return false;
 
       let lit = processLit(panel);
-      let line = processLine(panel);
+      const line = processLine(panel);
 
       if (delta > 0 && lit < total) {
         processAcc += delta;

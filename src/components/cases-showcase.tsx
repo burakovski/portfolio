@@ -5,11 +5,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { armCaseCoverEnter } from "@/lib/case-enter";
-import { showcaseCases } from "@/content/showcase-cases";
+import { getShowcaseCases } from "@/content/showcase-cases";
+import { useLocale } from "@/components/locale-provider";
+import { ui } from "@/content/ui";
 import {
   mountPermanentLiquid,
   type LiquidHost,
 } from "@/lib/liquid-host";
+import { useHideLogoOnTitleOverlap } from "@/lib/use-hide-logo-on-title-overlap";
 
 /** vh scroll fuel per project */
 const UNIT_VH = 220;
@@ -32,8 +35,7 @@ function easeInOutCubic(t: number) {
 
 function readProgress(panel: HTMLElement): number {
   if (window.matchMedia(MOBILE_MQ).matches) {
-    const max = panel.offsetHeight - window.innerHeight;
-    if (max <= 0) return 0;
+    const max = Math.max(1, panel.offsetHeight - window.innerHeight);
     return clamp(-panel.getBoundingClientRect().top / max);
   }
   const max = panel.scrollHeight - panel.clientHeight;
@@ -92,6 +94,9 @@ const EXIT_FADE_MS = 1100;
  * Волна между кейсами — авто-анимация на стыке сегментов прогресса.
  */
 export function CasesShowcase() {
+  const { locale } = useLocale();
+  const showcaseCases = getShowcaseCases(locale);
+  const u = ui[locale];
   const [phase, setPhase] = useState<Phase>({
     index: 0,
     underIndex: Math.min(1, showcaseCases.length - 1),
@@ -113,6 +118,7 @@ export function CasesShowcase() {
   const waveFrom = useRef(0);
   const waveTo = useRef(Math.min(1, showcaseCases.length - 1));
   const peelHoldUntil = useRef(0);
+  const navigatingRef = useRef(false);
   const reduceMotion = useMemo(
     () =>
       typeof window !== "undefined" &&
@@ -138,8 +144,11 @@ export function CasesShowcase() {
     const blocked =
       phase.waving || phase.peel > 0.02 || phase.expand < 0.99;
     if (blocked || reduceMotion) {
-      setChromeReady(!blocked && reduceMotion);
-      return;
+      const id = window.setTimeout(
+        () => setChromeReady(!blocked && reduceMotion),
+        0,
+      );
+      return () => window.clearTimeout(id);
     }
     const id = window.setTimeout(() => setChromeReady(true), 40);
     return () => window.clearTimeout(id);
@@ -164,7 +173,10 @@ export function CasesShowcase() {
     };
 
     const tick = (now: number) => {
-      if (navigatingRef.current) return;
+      if (navigatingRef.current) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
       const target = readProgress(panel);
       displayProgress.current +=
         (target - displayProgress.current) * PROGRESS_LERP;
@@ -173,7 +185,14 @@ export function CasesShowcase() {
       }
 
       const p = displayProgress.current;
-      paintFills(p);
+      // Нижние полоски: только «развёрнутый» просмотр кейсов —
+      // без intro-expand первого и shrink последнего.
+      const pBarsStart = INTRO_EXPAND_END / count;
+      const pBarsEnd = (count - 1 + LAST_ZOOM_END) / count;
+      const pBars = clamp(
+        (p - pBarsStart) / Math.max(1e-6, pBarsEnd - pBarsStart),
+      );
+      paintFills(pBars);
 
       // Intro: сначала поднимаем тексты, потом expand карточки, потом zoom 1.2→1.0
       const u = p * count;
@@ -314,6 +333,15 @@ export function CasesShowcase() {
 
   const current = showcaseCases[phase.index]!;
   const under = showcaseCases[phase.underIndex]!;
+  const coverTitleRef = useRef<HTMLHeadingElement>(null);
+  const coverLogoRef = useRef<HTMLImageElement>(null);
+  const hideCoverLogo = useHideLogoOnTitleOverlap(coverTitleRef, coverLogoRef, [
+    current.slug,
+    current.coverTitle,
+    current.logo,
+    current.logoClassName,
+    chromeReady,
+  ]);
 
   const expand = phase.expand;
   const introLift = phase.introLift;
@@ -330,8 +358,6 @@ export function CasesShowcase() {
   // Тексты: центр экрана → top-24
   const introTop = `calc(${(1 - introLift) * 50}% + ${introLift * 6}rem)`;
   const introTy = `${(1 - introLift) * -50}%`;
-
-  const navigatingRef = useRef(false);
 
   const openCase = (slug: string) => {
     navigatingRef.current = true;
@@ -364,25 +390,27 @@ export function CasesShowcase() {
 
   return (
     <>
-      <div className="cases-showcase pointer-events-none sticky top-0 z-[2] flex h-dvh w-full flex-col">
+      {/* Parent height = scroll fuel; sticky stage pins for expand/wave */}
+      <div
+        className="relative w-full"
+        style={{ height: `${count * UNIT_VH}vh` }}
+      >
+        <div className="cases-showcase pointer-events-none sticky top-0 z-[2] flex h-dvh w-full flex-col">
         <div className="relative min-h-0 flex-1">
           <div
-            className="absolute left-4 z-10 max-w-md md:left-8 lg:left-10"
+            className="absolute left-4 z-10 max-w-[min(100%,24rem)] pr-4 md:left-8 md:max-w-md lg:left-10"
             style={{
               top: introTop,
               transform: `translateY(${introTy})`,
               opacity: clamp(1 - expand * 2.2),
             }}
           >
-            <p className="eyebrow mb-3">II · Кейсы</p>
-            <h2 className="mega text-[clamp(2.2rem,5vw,4.2rem)]">
-              Мои <span className="accent">кейсы</span>
+            <p className="eyebrow mb-3">{u.casesEyebrow}</p>
+            <h2 className="mega max-w-full text-[clamp(1.75rem,9vw,4.2rem)]">
+              {u.casesTitle} <span className="accent">{u.casesTitleAccent}</span>
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-snow/70">
-              За 5 лет прошёл путь от идеи до релиза в самых разных форматах:
-              mobile-first веб-сервисы, кроссплатформенные мобильные приложения,
-              мини-аппы для Telegram, сайты на vibe coding. Ниже — кейсы с
-              разбором: задача, процесс, результат
+              {u.casesLead}
             </p>
           </div>
 
@@ -402,7 +430,7 @@ export function CasesShowcase() {
             <Link
               href={`/cases/${current.slug}`}
               className="absolute inset-0 z-[5]"
-              aria-label={`Смотреть кейс ${current.title}`}
+              aria-label={`${u.viewCase} ${current.title}`}
               onClick={onCoverClick}
             />
 
@@ -507,6 +535,7 @@ export function CasesShowcase() {
               </p>
 
               <h3
+                ref={coverTitleRef}
                 className="cases-showcase__cover-title cases-showcase__chrome-rise absolute bottom-5 left-4 max-w-[70%] font-display font-extrabold uppercase leading-[0.85] tracking-tight md:bottom-8 md:left-8 lg:left-10"
                 data-ready={chromeReady ? "1" : "0"}
               >
@@ -524,13 +553,13 @@ export function CasesShowcase() {
                   {current.summary}
                 </p>
                 <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 text-[0.62rem] font-semibold tracking-[0.14em] uppercase">
-                  <dt className="text-snow/45">Клиент</dt>
+                  <dt className="text-snow/45">{u.client}</dt>
                   <dd>{current.client}</dd>
-                  <dt className="text-snow/45">Роль</dt>
+                  <dt className="text-snow/45">{u.role}</dt>
                   <dd>{current.role}</dd>
-                  <dt className="text-snow/45">Тип</dt>
+                  <dt className="text-snow/45">{u.type}</dt>
                   <dd>{current.categoryLabel}</dd>
-                  <dt className="text-snow/45">Сфера</dt>
+                  <dt className="text-snow/45">{u.domain}</dt>
                   <dd>{current.domain}</dd>
                 </dl>
               </div>
@@ -547,11 +576,14 @@ export function CasesShowcase() {
                 </p>
               </div>
 
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
+                ref={coverLogoRef}
                 src={current.logo}
                 alt=""
                 data-ready={chromeReady ? "1" : "0"}
-                className={`cases-showcase__chrome-rise absolute right-5 bottom-5 w-auto md:right-8 md:bottom-8 lg:right-10 ${current.logoClassName}`}
+                aria-hidden={hideCoverLogo}
+                className={`cases-showcase__chrome-rise absolute right-5 bottom-5 w-auto md:right-8 md:bottom-8 lg:right-10 ${current.logoClassName}${hideCoverLogo ? " invisible" : ""}`}
               />
             </div>
           </div>
@@ -574,13 +606,8 @@ export function CasesShowcase() {
             </div>
           ))}
         </div>
+        </div>
       </div>
-
-      <div
-        aria-hidden
-        className="pointer-events-none w-full"
-        style={{ height: `${count * UNIT_VH}vh` }}
-      />
 
       <svg width="0" height="0" className="absolute" aria-hidden>
         <defs>

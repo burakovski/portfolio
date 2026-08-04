@@ -3,10 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { useLocale } from "@/components/locale-provider";
+import { ui } from "@/content/ui";
 import {
   mountPermanentLiquid,
   type LiquidHost,
 } from "@/lib/liquid-host";
+import { useHideLogoOnTitleOverlap } from "@/lib/use-hide-logo-on-title-overlap";
 
 import { CASE_ENTER_KEY, clearCaseCoverEnter } from "@/lib/case-enter";
 
@@ -52,8 +55,18 @@ export function CaseHero({
   enterFromCover = false,
   resultBrief,
 }: Props) {
+  const { locale } = useLocale();
+  const u = ui[locale];
   const mediaRef = useRef<HTMLDivElement>(null);
   const chromeRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const logoRef = useRef<HTMLImageElement>(null);
+  const hideLogo = useHideLogoOnTitleOverlap(titleRef, logoRef, [
+    slug,
+    coverTitle,
+    logo,
+    logoClassName,
+  ]);
 
   useEffect(() => {
     if (!enterFromCover) return;
@@ -120,15 +133,20 @@ export function CaseHero({
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{ transform: "translateZ(0)" }}
       >
-        <h1 className="cases-showcase__cover-title absolute bottom-5 left-4 max-w-[70%] font-display font-extrabold uppercase leading-[0.85] tracking-tight md:bottom-8 md:left-8 lg:left-10">
+        <h1
+          ref={titleRef}
+          className="cases-showcase__cover-title absolute bottom-5 left-4 max-w-[70%] font-display font-extrabold uppercase leading-[0.85] tracking-tight md:bottom-8 md:left-8 lg:left-10"
+        >
           {coverTitle}
         </h1>
         {logo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
+            ref={logoRef}
             src={logo}
             alt=""
-            className={`absolute right-5 bottom-5 w-auto md:right-8 md:bottom-8 lg:right-10 ${logoClassName}`}
+            aria-hidden={hideLogo}
+            className={`absolute right-5 bottom-5 w-auto md:right-8 md:bottom-8 lg:right-10 ${logoClassName}${hideLogo ? " invisible" : ""}`}
           />
         ) : null}
       </div>
@@ -139,15 +157,15 @@ export function CaseHero({
             ? "case-hero__crumbs case-hero__crumbs--in absolute top-24 right-5 left-5 z-20 md:top-28 md:right-8 md:left-8 lg:right-10 lg:left-10"
             : "case-hero__crumbs absolute top-24 right-5 left-5 z-20 md:top-28 md:right-8 md:left-8 lg:right-10 lg:left-10"
         }
-        aria-label="Хлебные крошки"
+        aria-label={u.breadcrumbs}
       >
         <p className="eyebrow">
           <Link href="/" className="crumb-link">
-            Главная
+            {u.home}
           </Link>
           {" · "}
           <Link href="/#cases" className="crumb-link">
-            Кейсы
+            {u.cases}
           </Link>
           {" · "}
           <span className="text-snow/55">{coverTitle}</span>
@@ -164,13 +182,13 @@ export function CaseHero({
             {summary}
           </p>
           <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 text-[0.62rem] font-semibold tracking-[0.14em] uppercase">
-            <dt className="text-snow/45">Клиент</dt>
+            <dt className="text-snow/45">{u.client}</dt>
             <dd>{client}</dd>
-            <dt className="text-snow/45">Роль</dt>
+            <dt className="text-snow/45">{u.role}</dt>
             <dd>{role}</dd>
-            <dt className="text-snow/45">Тип</dt>
+            <dt className="text-snow/45">{u.type}</dt>
             <dd>{categoryLabel}</dd>
-            <dt className="text-snow/45">Сфера</dt>
+            <dt className="text-snow/45">{u.domain}</dt>
             <dd>{domain}</dd>
           </dl>
 

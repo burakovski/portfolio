@@ -10,6 +10,8 @@
   --line-dark: rgba(5, 5, 5, 0.12);
   --accent: #ff4d00;
   --accent-soft: #ff6a33;
+  /* On cream/paper surfaces #ff4d00 fails AA (~2.9:1); darker for body/UI text */
+  --accent-on-paper: #b33700;
   --bg: var(--ink);
   --fg: var(--snow);
 }
@@ -153,8 +155,9 @@ a {
     max-width: 100%;
     height: auto;
     min-height: auto;
-    overflow-x: clip;
-    overflow-y: visible;
+    /* clip+visible → y=auto scrollport; breaks sticky & can trap scroll */
+    overflow: visible;
+    overscroll-behavior: auto;
   }
 
   /* Hero всегда ровно высота экрана — !important против .panel { height:auto } */
@@ -191,28 +194,51 @@ a {
 }
 
 @media (max-width: 899px) {
+  /* overflow-x:clip + overflow-y:visible → y computes to auto (scroll trap). Keep visible. */
   .hscroll {
     display: flex;
     flex-direction: column;
     width: 100%;
     max-width: 100%;
     height: auto;
-    overflow-x: clip;
-    overflow-y: visible;
+    min-height: 0;
+    overflow: visible;
     gap: 0;
   }
 
+  /*
+   * Sticky cases need the viewport as scrollport.
+   * overflow-y:auto on html+body nests scroll containers and kills position:sticky
+   * → no expand/wave, just static covers. Clip x only; let the viewport scroll y.
+   */
   html,
   body {
+    height: auto !important;
+    min-height: 100%;
     overflow-x: clip;
+    overflow-y: visible !important;
+    overscroll-behavior: auto;
   }
 
   html.hscroll-lock,
   body.hscroll-lock {
-    height: auto;
+    height: auto !important;
     overflow-x: clip;
-    overflow-y: auto;
+    overflow-y: visible !important;
     overscroll-behavior: auto;
+  }
+
+  .page-transition,
+  .page-transition__current {
+    height: auto;
+    overflow: visible;
+  }
+
+  /* Beat Tailwind h-dvh / overflow-hidden on <main> */
+  main {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
   }
 }
 
@@ -222,6 +248,17 @@ a {
   letter-spacing: -0.04em;
   line-height: 0.88;
   text-transform: uppercase;
+}
+
+@media (max-width: 899px) {
+  .mega {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    hyphens: manual;
+    /* Prefer fitting the viewport over a hard min that clips long RU/EN words */
+    box-sizing: border-box;
+  }
 }
 
 .hero-mega-type {
@@ -353,11 +390,11 @@ a {
 
 @media (max-width: 899px) {
   [data-hero-photo] {
-    /* размеры из JS (--hero-photo-*), без жёсткого 160px */
+    /* размеры из JS (--hero-photo-*); top выставляет syncPhotoToMega под текст */
     max-width: 58vw;
-    top: 50%;
+    top: 0;
     bottom: auto;
-    transform: translateY(-50%);
+    transform: none;
   }
 
   [data-hero-meet] {
@@ -410,6 +447,27 @@ a {
 
 .accent {
   color: var(--accent);
+}
+
+.bg-paper .accent,
+.bg-paper .text-accent,
+.bg-paper .eyebrow,
+.bg-paper a.text-accent,
+.bg-paper .link-accent {
+  color: var(--accent-on-paper);
+}
+
+.bg-paper .border-accent {
+  border-color: var(--accent-on-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.bg-paper :focus-visible {
+  outline-color: var(--accent-on-paper);
 }
 
 .eyebrow {
@@ -548,6 +606,20 @@ a {
     max-height: none !important;
     overflow: visible !important;
   }
+
+  /* Mega headlines must not be clipped by panel overflow */
+  #achievements.panel,
+  #contact.panel,
+  #process.panel,
+  #social.panel {
+    overflow: visible !important;
+  }
+
+  .cases-showcase {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+  }
 }
 
 .cases-showcase__cover-title {
@@ -560,10 +632,10 @@ a {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(5, 5, 5, 0.08) 18%,
-    rgba(5, 5, 5, 0.35) 42%,
-    rgba(5, 5, 5, 0.62) 68%,
-    rgba(5, 5, 5, 0.82) 100%
+    rgba(5, 5, 5, 0.12) 14%,
+    rgba(5, 5, 5, 0.42) 36%,
+    rgba(5, 5, 5, 0.72) 62%,
+    rgba(5, 5, 5, 0.9) 100%
   );
 }
 

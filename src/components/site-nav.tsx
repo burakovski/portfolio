@@ -3,7 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { homeNavItems, site } from "@/content/site";
+import { homeNavItems, navChrome, site } from "@/content/site";
+import { LocaleSwitcher } from "@/components/locale-switcher";
+import { CvDownloadLink } from "@/components/cv-download-link";
+import { useLocale } from "@/components/locale-provider";
 import { getPanelStride } from "@/lib/panel-stride";
 import { gotoPortfolioPanel } from "@/lib/goto-panel";
 import { cn } from "@/lib/utils";
@@ -28,6 +31,8 @@ export function SiteNav() {
   const navRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
   const home = pathname === "/";
+  const { locale } = useLocale();
+  const chrome = navChrome[locale];
 
   useEffect(() => {
     if (!home) {
@@ -113,10 +118,16 @@ export function SiteNav() {
         <Link
           href="/"
           onClick={close}
-          className="font-display text-sm font-extrabold tracking-[0.18em] uppercase text-snow"
+          className="inline-flex items-center gap-1.5 font-display text-sm font-extrabold tracking-[0.18em] uppercase text-snow"
         >
           {site.nameEn.split(" ")[0]}
-          <span className="text-accent">.</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo/mark-accent.svg"
+            alt=""
+            aria-hidden
+            className="h-4 w-auto translate-y-[-0.05em]"
+          />
         </Link>
 
         <nav
@@ -149,7 +160,7 @@ export function SiteNav() {
                   >
                     {item.roman}
                   </span>
-                  {item.label}
+                  {locale === "en" ? item.labelEn : item.label}
                 </Link>
               );
             })}
@@ -168,18 +179,13 @@ export function SiteNav() {
         </nav>
 
         <div className="flex items-center gap-4">
-          <a
-            href={site.cvRu}
-            download
-            className="hidden text-[0.65rem] font-bold tracking-[0.18em] uppercase text-snow transition-colors hover:text-accent sm:inline"
-          >
-            Скачать CV
-          </a>
+          <LocaleSwitcher className="hidden sm:inline-flex" />
+          <CvDownloadLink className="hidden text-[0.65rem] font-bold tracking-[0.18em] uppercase text-snow transition-colors hover:text-accent sm:inline" />
           <Link
             href="/about"
             className="hidden text-[0.65rem] font-bold tracking-[0.18em] uppercase text-snow transition-colors hover:text-accent sm:inline"
           >
-            Обо мне
+            {chrome.about}
           </Link>
           <a
             href={site.telegram}
@@ -196,7 +202,7 @@ export function SiteNav() {
             aria-expanded={open}
             aria-controls="mobile-menu"
           >
-            {open ? "Close" : "Menu"}
+            {open ? chrome.close : chrome.menu}
           </button>
         </div>
       </div>
@@ -236,7 +242,7 @@ export function SiteNav() {
                   }}
                 >
                   <span className="mr-2 text-accent/80">{item.roman}.</span>
-                  {item.label}
+                  {locale === "en" ? item.labelEn : item.label}
                 </Link>
               ))}
           </nav>
@@ -248,20 +254,17 @@ export function SiteNav() {
             )}
             style={{ transitionDelay: open ? "220ms" : "0ms" }}
           >
-            <a
-              href={site.cvRu}
-              download
+            <LocaleSwitcher size="menu" />
+            <CvDownloadLink
               onClick={close}
               className="font-display text-xl font-extrabold uppercase tracking-tight text-snow"
-            >
-              Скачать CV
-            </a>
+            />
             <Link
               href="/about"
               onClick={close}
               className="font-display text-xl font-extrabold uppercase tracking-tight text-snow"
             >
-              Обо мне
+              {chrome.about}
             </Link>
             <a
               href={site.telegram}

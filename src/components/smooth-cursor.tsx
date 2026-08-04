@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useLocale } from "@/components/locale-provider";
+import { ui } from "@/content/ui";
 import {
   LIQUID_RADIUS,
   LIQUID_STRENGTH,
@@ -45,6 +47,12 @@ function hitDeep(selector: string, x: number, y: number): HTMLElement | null {
 export function SmoothCursor() {
   const ref = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
+  const { locale } = useLocale();
+  const localeRef = useRef(locale);
+
+  useEffect(() => {
+    localeRef.current = locale;
+  }, [locale]);
 
   useEffect(() => {
     if (window.matchMedia("(pointer: coarse)").matches) return;
@@ -274,7 +282,7 @@ export function SmoothCursor() {
         magnifying ? 0 : Math.max(0, (t - 0.4) / 0.6),
       );
       if (kind === "contact") {
-        label.textContent = "связаться со мной";
+        label.textContent = ui[localeRef.current].cursorContact;
         label.style.fontSize = "0.52rem";
         label.style.letterSpacing = "0.12em";
         label.style.maxWidth = "5.5rem";
@@ -282,7 +290,7 @@ export function SmoothCursor() {
         label.style.lineHeight = "1.25";
         label.style.whiteSpace = "normal";
       } else if (kind === "scroll") {
-        label.textContent = "скроль вниз";
+        label.textContent = ui[localeRef.current].cursorScroll;
         label.style.fontSize = "0.52rem";
         label.style.letterSpacing = "0.14em";
         label.style.maxWidth = "5rem";

@@ -1,6 +1,7 @@
-/** Контент и медиа кейса Эльдорадо (Figma 6214:7230) */
+/** Localized case story: eldorado-story */
+import type { DeepStringify, Localized } from "@/lib/i18n";
 
-export const eldoradoStory = {
+const eldoradoStoryRu = {
   slug: "eldorado",
   title: "Эльдорадо",
   subtitle: "Подбор и выдача товаров",
@@ -253,26 +254,312 @@ export const eldoradoStory = {
   },
 
   results: [
-    "Среднее время комплектации заказа снизилось на 15% в течение трёх месяцев после запуска",
-    "Доля исполненных заказов через мобильное приложение выросла с 15% до 35%",
-    "Доля заказов, собираемых через мобильное устройство, увеличилась с 2% до 21%",
+    "Среднее время комплектации −15% за 3 месяца после запуска",
+    "Выдача через app: 15% → 35%",
+    "Подбор через app: 2% → 21%",
+    "Запуск в 230+ магазинах сети",
   ],
 
   media: {
-    hero: "/cases/eldorado/01-eldorado.png",
-    researchAudit: "/cases/eldorado/02-eldorado-2.png",
-    researchWide: "/cases/eldorado/03-eldorado.png",
-    brandMock: "/cases/eldorado/04-eldorado.png",
-    iter1Devices: "/cases/eldorado/05-eldorado.png",
-    usabilityPhone: "/cases/eldorado/06-eldorado.png",
-    afterUsability: "/cases/eldorado/07-eldorado.png",
-    conclusions: "/cases/eldorado/08-eldorado.png",
-    iter2: "/cases/eldorado/09-eldorado.png",
-    iter3: "/cases/eldorado/10-eldorado.png",
-    delivery: "/cases/eldorado/11-eldorado.png",
-    screenflow: "/cases/eldorado/12-eldorado.png",
-    finale: "/cases/eldorado/13-eldorado.png",
+    hero: "/cases/eldorado/01-eldorado.webp",
+    researchAudit: "/cases/eldorado/02-eldorado-2.webp",
+    researchWide: "/cases/eldorado/03-eldorado.webp",
+    brandMock: "/cases/eldorado/04-eldorado.webp",
+    iter1Devices: "/cases/eldorado/05-eldorado.webp",
+    usabilityPhone: "/cases/eldorado/06-eldorado.webp",
+    afterUsability: "/cases/eldorado/07-eldorado.webp",
+    conclusions: "/cases/eldorado/08-eldorado.webp",
+    iter2: "/cases/eldorado/09-eldorado.webp",
+    iter3: "/cases/eldorado/10-eldorado.webp",
+    delivery: "/cases/eldorado/11-eldorado.webp",
+    screenflow: "/cases/eldorado/12-eldorado.webp",
+    finale: "/cases/eldorado/13-eldorado.webp",
     logo: "/cases/eldorado/dt-eldorado.svg",
     fav: "/cases/eldorado/fav-eldorado.svg",
   },
 } as const;
+
+const eldoradoStoryEn = {
+  slug: "eldorado",
+  title: "Eldorado",
+  subtitle: "Picking and order handoff",
+  client: "Eldorado",
+  period: "April 2023 — September 2023",
+  role: "Product designer",
+  workType: "Redesign · Mobile Android",
+  platform:
+    "Android mobile app compatible with physical TSD devices with button controls",
+
+  heroResult: {
+    title: "Results at a glance",
+    lead: "Seller app redesign. Two months after release — across 230+ of 500 stores:",
+    items: [
+      "Average picking time −15% three months after launch",
+      "Handoff via app: 15% → 35%",
+      "Picking via app: 2% → 21%",
+    ],
+  },
+
+  overview: {
+    lead: "Eldorado is one of the largest electronics and home appliance retailers, with infrastructure:",
+    bullets: [
+      "500+ physical stores",
+      "2,000+ floor staff",
+      "20,000+ items picked and handed to customers daily",
+    ],
+  },
+
+  problem: [
+    "No address-based storage, making items hard to locate",
+    "Order handoff depended on a single POS terminal often busy with sales",
+    "Picking was done manually from printed lists available only on desktop computers",
+  ],
+
+  task: [
+    "Speed up picking for online orders",
+    "Improve order handoff process",
+    "Simplify warehouse workflows across the store network",
+  ],
+
+  platformNote:
+    "Android mobile app compatible with physical TSD devices with button controls",
+
+  process: [
+    {
+      id: "discover",
+      label: "Discover",
+      labelRu: "Research",
+      activities: [
+        "Business analysis",
+        "Existing product assessment",
+        "Competitive analysis",
+        "Stakeholder interviews",
+        "Current user flow review",
+        "Onboarding brief",
+        "Context study",
+      ],
+    },
+    {
+      id: "define",
+      label: "Define & Ideate",
+      labelRu: "Analysis & ideas",
+      activities: [
+        "Feature map",
+        "User flows and IA",
+        "References and design direction",
+        "Hypothesis prioritization",
+        "Picking and handoff scenarios",
+        "TSD adaptation",
+        "Business alignment",
+        "Iteration scope",
+      ],
+    },
+    {
+      id: "design",
+      label: "Design",
+      labelRu: "Design",
+      activities: [
+        "UI kit from scratch",
+        "Hi-fi prototypes",
+        "Navigation and home",
+        "Picking scenarios",
+        "Handoff scenarios",
+        "Scanning states",
+      ],
+    },
+    {
+      id: "test",
+      label: "Test & Launch",
+      labelRu: "Test & launch",
+      activities: [
+        "Maze usability testing",
+        "Second think-aloud round",
+        "Emulator and device review",
+        "Jira fixes with BA and PO",
+        "Scan sound feedback",
+        "Rollout to 230+ stores",
+      ],
+    },
+  ],
+
+  solutionLead:
+    "Based on insights from the business analyst and interviews with key stakeholders, we formulated a set of hypotheses and defined clear success metrics to track the impact of shipped solutions",
+
+  hypotheses: [
+    "Adding item-based picking will speed up order picking by 10%, as staff can locate items faster",
+    "Handoff for legal entities and shop-to-shop will cut average handoff time by 5%, because the process becomes more structured and easier for staff",
+  ],
+
+  successMetrics: [
+    "Average order picking speed",
+    "Average shop-to-shop handoff speed",
+    "Average legal-entity handoff speed",
+    "Share of handoffs via mobile app",
+    "Share of order picking via mobile app",
+  ],
+
+  research: {
+    lead: "The redesign started with a heuristic evaluation of the previous Eldorado mobile app.",
+    auditIntro: "The audit surfaced several usability issues:",
+    audit: [
+      "Hamburger menu in the top-left corner reduced accessibility",
+      "Bottom navigation changed dynamically across sections, breaking common UX patterns",
+      "Inconsistent visual hierarchy and outdated UI style",
+    ],
+    interviews:
+      "To understand user needs more deeply, I ran qualitative interviews with key stakeholders, analysts, and senior sales staff.",
+    insightsIntro: "Key insights:",
+    insights: [
+      "Work devices aren't tied to a single employee—fast login is required",
+      "Most stores lack address storage, so finding items took longer",
+      "Warehouse stock visibility was critical for accurate order assembly",
+      "For pickup orders, readiness status mattered more than order number",
+    ],
+  },
+
+  iterationsIntro:
+    "For UI development we followed the client's brand guidelines and gathered visual references to align on the visual concept",
+
+  iterations: [
+    {
+      title: "Iteration #1",
+      subtitle:
+        "Order picking redesign and new pick-and-putaway feature",
+      goalLead: "Goal:",
+      goal: "Simplify and speed up item assembly, and improve outdated app navigation.",
+      goalExtra:
+        "Order assembly was one of the key pain points in the previous app. I focused on two directions:",
+      columns: [
+        {
+          title: "1 Navigation changes",
+          bullets: [
+            "Top-left hamburger menu made switching sections harder",
+            "Bottom navigation changed by section, breaking familiar logic",
+          ],
+        },
+        {
+          title: "2 Order assembly UI redesign",
+          paragraphs: [
+            "Simplified the interface and made it more intuitive, adding quick search and item filtering",
+          ],
+        },
+        {
+          title: "+ New pick-and-putaway feature",
+          paragraphs: [
+            "Added visual warehouse location for items and optimized search via mobile devices.",
+            "At this stage I also accounted for staff working with button-controlled TSD devices",
+          ],
+        },
+      ],
+    },
+    {
+      title: "Iteration #2",
+      subtitle:
+        "Order and request search, profile screen, and home screen",
+      goalLead: "Goal:",
+      goal: "Simplify order and request search and create a more personalized, convenient interface for staff",
+      columns: [
+        {
+          title: "Order and request search",
+          paragraphs: [
+            "Built a new search system to quickly find orders and requests",
+          ],
+        },
+        {
+          title: "Profile and home screen",
+          paragraphs: [
+            "Designed a personalized interface: home screen shows current tasks and up-to-date status information",
+          ],
+        },
+      ],
+    },
+    {
+      title: "Iteration #3",
+      subtitle: "Order handoff optimization",
+      goalLead: "Goal:",
+      goal: "Speed up handoff—including for legal entities and shop-to-shop—and make scanning reliable on the floor",
+      columns: [
+        {
+          title: "Handoff UI optimizations",
+          paragraphs: [
+            "Created an intuitive handoff interface with simplified order delivery",
+          ],
+        },
+        {
+          title: "New handoff scenario design and rollout",
+          paragraphs: ["Handoff for shop-to-shop orders and B2B clients"],
+        },
+      ],
+    },
+  ],
+
+  usability: {
+    lead: "After prioritizing ideas I built user flows and created hi-fi prototypes for usability testing.",
+    stagesIntro: "Testing stages:",
+    stages: [
+      "Formulated product hypotheses",
+      "Created hi-fi prototype in Figma",
+      "Aligned testing methodology with business stakeholders",
+      "Ran remote usability testing via Maze",
+    ],
+  },
+
+  conclusions: {
+    title: "Key findings and iterations",
+    lead: "Usability testing results highlighted several improvement areas:",
+    items: [
+      "Remove extra screens to simplify the user path",
+      "Add visual feedback (highlight) on swipe to reveal the item list",
+      "Swap CTAs on the product screen—original variants didn't match user expectations",
+      "Replace icon-only mode toggle with a labeled button for clarity",
+      "Run a second usability round after changes to confirm improvements",
+    ],
+  },
+
+  screenflow: {
+    title: "Screen Flow",
+    lead: "For complex scenarios I developed screen maps used by the whole team",
+  },
+
+  launch: {
+    lead: "During release I ran design review in Android Studio emulator and on real devices running Android 11 and 13 to verify compatibility across screens and device types.",
+    duringIntro: "During testing:",
+    during: [
+      "Discrepancies were found and logged in Jira for fixes",
+      "All improvements were discussed with the business analyst and product owner",
+      "One significant UX improvement was sound feedback on barcode scan—improving warehouse staff workflow",
+    ],
+  },
+
+  results: [
+    "Average picking time −15% three months after launch",
+    "Handoff via app: 15% → 35%",
+    "Picking via app: 2% → 21%",
+    "Rollout to 230+ stores in the network",
+  ],
+
+  media: {
+    hero: "/cases/eldorado/01-eldorado.webp",
+    researchAudit: "/cases/eldorado/02-eldorado-2.webp",
+    researchWide: "/cases/eldorado/03-eldorado.webp",
+    brandMock: "/cases/eldorado/04-eldorado.webp",
+    iter1Devices: "/cases/eldorado/05-eldorado.webp",
+    usabilityPhone: "/cases/eldorado/06-eldorado.webp",
+    afterUsability: "/cases/eldorado/07-eldorado.webp",
+    conclusions: "/cases/eldorado/08-eldorado.webp",
+    iter2: "/cases/eldorado/09-eldorado.webp",
+    iter3: "/cases/eldorado/10-eldorado.webp",
+    delivery: "/cases/eldorado/11-eldorado.webp",
+    screenflow: "/cases/eldorado/12-eldorado.webp",
+    finale: "/cases/eldorado/13-eldorado.webp",
+    logo: "/cases/eldorado/dt-eldorado.svg",
+    fav: "/cases/eldorado/fav-eldorado.svg",
+  },
+} as const;
+
+export type EldoradoStory = DeepStringify<typeof eldoradoStoryRu>;
+
+export const eldoradoStory: Localized<EldoradoStory> = {
+  ru: eldoradoStoryRu,
+  en: eldoradoStoryEn,
+};
