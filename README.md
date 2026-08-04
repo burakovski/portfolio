@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# portfolio
 
-## Getting Started
+Персональный сайт-портфолио Сергея Бураковского (Product Designer · Senior).
 
-First, run the development server:
+## Локальный запуск
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+[http://localhost:3002](http://localhost:3002) — закладка: **Portfolio — local**.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Структура
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/` — горизонтальный скролл (desktop): Intro → Cases → Process → Achievements → Social → CTA
+- `/cases/[slug]` — кейсы (Eldorado, Floks, OnticoGPT, Lesruk DS, FTR, KIT, Alaman)
+- `/education` · `/stack` · `/skills`
 
-## Learn More
+Контент: `src/content/`. Стиль: Won J You (ink / cream / `#FF4D00`, Unbounded + Manrope).
 
-To learn more about Next.js, take a look at the following resources:
+## Материалы
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- CV: `public/cv/`
+- Старое портфолио PDF: `public/old-portfolio/`
+- LinkedIn export: `public/social/`
+- Плейсхолдеры фото (стиль для замены): `public/media/placeholders/`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Источники копирайта
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- https://siarheiburakouski.figma.site/
+- https://siarheiburakouski.super.site/
+- CV RU/EN + Avito PDF + LinkedIn Experience

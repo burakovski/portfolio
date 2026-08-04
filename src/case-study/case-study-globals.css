@@ -1,0 +1,51 @@
+/* Подключи в globals.css сайта: @import ".../templates/portfolio-case-study/styles/case-study-globals.css"; */
+
+:root {
+  --case-max-width: 72rem;
+  --case-margin: clamp(1.5rem, 5vw, 7.5rem);
+  --case-block-padding: clamp(3rem, 6vw, 5rem);
+  --case-gap-large: clamp(4rem, 8vw, 7.5rem);
+  --case-gap-gutter: clamp(1.5rem, 4vw, 4rem);
+  --case-gap-small: 1.5rem;
+  --phase-purple: rgba(139, 92, 246, 0.2);
+  --phase-purple-text: #c4b5fd;
+  --phase-green: rgba(34, 197, 94, 0.18);
+  --phase-green-text: #86efac;
+  --phase-blue: rgba(59, 130, 246, 0.18);
+  --phase-blue-text: #93c5fd;
+  --phase-mint: rgba(52, 211, 153, 0.18);
+  --phase-mint-text: #6ee7b7;
+  --icon-purple: #8b5cf6;
+  --icon-green: #22c55e;
+  --icon-orange: #f97316;
+  --icon-blue: #3b82f6;
+  --icon-mint: #34d399;
+  --icon-teal: #14b8a6;
+  --tag-purple-bg: rgba(139, 92, 246, 0.22);
+  --tag-purple-text: #ddd6fe;
+  --tag-sky-bg: rgba(56, 189, 248, 0.2);
+  --tag-sky-text: #bae6fd;
+  --tag-orange-bg: rgba(249, 115, 22, 0.2);
+  --tag-orange-text: #fed7aa;
+  --tag-blue-bg: rgba(59, 130, 246, 0.2);
+  --tag-blue-text: #bfdbfe;
+  --tag-green-bg: rgba(34, 197, 94, 0.2);
+  --tag-green-text: #bbf7d0;
+  --tag-red-bg: rgba(239, 68, 68, 0.2);
+  --tag-red-text: #fecaca;
+  --tag-violet-bg: rgba(167, 139, 250, 0.2);
+  --tag-violet-text: #e9d5ff;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --phase-purple: #ede9fe;
+    --phase-purple-text: #5b21b6;
+    --phase-green: #dcfce7;
+    --phase-green-text: #166534;
+    --phase-blue: #dbeafe;
+    --phase-blue-text: #1e40af;
+    --phase-mint: #d1fae5;
+    --phase-mint-text: #065f46;
+  }
+}

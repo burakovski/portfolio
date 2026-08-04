@@ -1,0 +1,12 @@
+<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6211_2379)">
+<path d="M120 120V60L180 0H240V60L180 120H120Z" fill="#09FA64"/>
+<path d="M120 180V120H60L120 60L60 0H0V120H60L0 180V240H60L120 180Z" fill="#09FA64"/>
+<path d="M120 180L180 240H240V120H180L120 180Z" fill="#09FA64"/>
+</g>
+<defs>
+<clipPath id="clip0_6211_2379">
+<rect width="240" height="240" fill="white"/>
+</clipPath>
+</defs>
+</svg>
