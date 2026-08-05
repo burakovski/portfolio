@@ -100,9 +100,9 @@ export function SiteNav() {
   const close = () => setOpen(false);
 
   const goHomeSection = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
+    close();
     if (!home) return;
     e.preventDefault();
-    close();
     window.history.pushState(null, "", `/#${id}`);
     gotoPortfolioPanel(id);
   };
@@ -217,7 +217,7 @@ export function SiteNav() {
           "transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
           open
             ? "pointer-events-auto translate-y-0 opacity-100"
-            : "pointer-events-none -translate-y-2 opacity-0",
+            : "pointer-events-none [&_*]:pointer-events-none -translate-y-2 opacity-0",
         )}
         aria-hidden={!open}
         {...(!open ? { inert: true as const } : {})}
@@ -227,8 +227,7 @@ export function SiteNav() {
             className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto"
             aria-label="Mobile"
           >
-            {home &&
-              homeNavItems.map((item, i) => (
+            {homeNavItems.map((item, i) => (
                 <Link
                   key={item.href}
                   href={item.href}
@@ -238,7 +237,7 @@ export function SiteNav() {
                     open
                       ? "translate-y-0 opacity-100"
                       : "translate-y-3 opacity-0",
-                    activeId === item.id ? "text-accent" : "text-snow",
+                    home && activeId === item.id ? "text-accent" : "text-snow",
                   )}
                   style={{
                     transitionDelay: open ? `${80 + i * 40}ms` : "0ms",

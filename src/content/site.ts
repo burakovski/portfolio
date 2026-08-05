@@ -6,7 +6,7 @@ export const site = {
   role: "Product Designer · Senior",
   url: "https://siarheiburakouski.eskviz.com",
   telegram: "https://t.me/siarheiburakouski",
-  email: "hello@eskviz.com",
+  email: "siarheiburakouski@eskviz.com",
   linkedin: "https://www.linkedin.com/in/siarheiburakouski",
   behance: "https://www.behance.net/burakovskidf84",
   dribbble: "https://dribbble.com/siarheiburakouski",
@@ -153,33 +153,32 @@ export const hero: Localized<HeroCopy> = {
   },
 };
 
-type ImpactLine = { text: string; accent: boolean };
+type ImpactPart = { text: string; accent: boolean };
+type ImpactWord = { parts: readonly ImpactPart[] };
 
-export const impactStatement: Localized<{ lines: readonly ImpactLine[] }> = {
+export const impactStatement: Localized<{ words: readonly ImpactWord[] }> = {
   ru: {
-    lines: [
-      { text: "БОЛЕЕ", accent: false },
-      { text: "30", accent: true },
-      { text: "ПРОЕКТОВ", accent: false },
-      { text: "В РЕЛИЗЕ", accent: true },
-      { text: "В", accent: false },
-      { text: "CRM", accent: true },
-      { text: "FINTECH", accent: false },
-      { text: "&", accent: false },
-      { text: "SAAS", accent: true },
+    words: [
+      { parts: [{ text: "БОЛЕЕ", accent: false }] },
+      { parts: [{ text: "30", accent: true }] },
+      { parts: [{ text: "ПРОЕКТОВ", accent: false }] },
+      { parts: [{ text: "ВРЕЛИЗЕ", accent: true }] },
+      { parts: [{ text: "В", accent: false }, { text: "CRM", accent: true }] },
+      { parts: [{ text: "FINTECH", accent: false }] },
+      { parts: [{ text: "&", accent: false }] },
+      { parts: [{ text: "SAAS", accent: true }] },
     ],
   },
   en: {
-    lines: [
-      { text: "MORE THAN", accent: false },
-      { text: "30", accent: true },
-      { text: "PROJECTS", accent: false },
-      { text: "SHIPPED", accent: true },
-      { text: "IN", accent: false },
-      { text: "CRM", accent: true },
-      { text: "FINTECH", accent: false },
-      { text: "&", accent: false },
-      { text: "SAAS", accent: true },
+    words: [
+      { parts: [{ text: "MORE", accent: false }, { text: "THAN", accent: false }] },
+      { parts: [{ text: "30", accent: true }] },
+      { parts: [{ text: "PROJECTS", accent: false }] },
+      { parts: [{ text: "SHIPPED", accent: true }] },
+      { parts: [{ text: "IN", accent: false }, { text: "CRM", accent: true }] },
+      { parts: [{ text: "FINTECH", accent: false }] },
+      { parts: [{ text: "&", accent: false }] },
+      { parts: [{ text: "SAAS", accent: true }] },
     ],
   },
 };

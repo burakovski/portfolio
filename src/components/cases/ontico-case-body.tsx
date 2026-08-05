@@ -17,6 +17,7 @@ import { onticoStory } from "@/content/cases/onticogpt-story";
 import { ui } from "@/content/ui";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { HrAccessGate } from "@/components/access/hr-access-gate";
 
 type NavCase = { slug: string; title: string };
 
@@ -483,75 +484,77 @@ export function OnticoCaseBody({ prev, next }: Props) {
       </section>
 
       {/* 02 · Решение + мем справа */}
-      <section className="px-4 py-20 md:px-8 md:py-24 lg:px-10">
-        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-6">
-            <SectionTitle
-              eyebrow={copy.sections.solution.eyebrow}
-              title={copy.sections.solution.title}
-              accent={copy.sections.solution.accent}
-            />
-            <p className="mt-8 max-w-3xl font-sans text-base leading-relaxed text-ink/75">
-              {copy.solutionLead}
-            </p>
-
-            <h3 className="mt-10 font-display text-xl font-extrabold uppercase tracking-tight">
-              {u.hypotheses}
-            </h3>
-            <div className="mt-5 space-y-4">
-              {s.hypotheses.map((h, i) => (
-                <article
-                  key={h.believe}
-                  className="border border-line-dark bg-paper p-5"
-                >
-                  <p className="font-display text-sm font-extrabold text-accent">
-                    H{i + 1}
-                  </p>
-                  <div className="mt-3 space-y-2 font-sans text-base leading-relaxed text-ink/75">
-                    <p>{h.believe}</p>
-                    <p>{h.effect}</p>
-                    <p>{h.outcome}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-          <figure className="lg:col-span-6 lg:sticky lg:top-28">
-            <div className="overflow-hidden bg-ink shadow-[0_20px_60px_rgba(5,5,5,0.25)]">
-              <Image
-                src={s.media.meme}
-                alt={copy.alts.meme}
-                width={1920}
-                height={1200}
-                className="h-auto w-full"
-                sizes="(min-width: 1024px) 50vw, 100vw"
+      <HrAccessGate>
+        {/* 02 · Решение + мем справа */}
+        <section className="px-4 py-20 md:px-8 md:py-24 lg:px-10">
+          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-6">
+              <SectionTitle
+                eyebrow={copy.sections.solution.eyebrow}
+                title={copy.sections.solution.title}
+                accent={copy.sections.solution.accent}
               />
-            </div>
-          </figure>
-        </div>
+              <p className="mt-8 max-w-3xl font-sans text-base leading-relaxed text-ink/75">
+                {copy.solutionLead}
+              </p>
 
-        <h3 className="mt-16 font-display text-xl font-extrabold uppercase tracking-tight">
-          {u.successMetrics}
-        </h3>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {s.successMetrics.map((m) => (
-            <div
-              key={m.label}
-              className="border border-line-dark bg-paper px-5 py-6"
-            >
-              <p className="text-[0.7rem] font-semibold tracking-[0.12em] uppercase text-ink/40">
-                {m.label}
-              </p>
-              <p className="mt-2 font-display text-2xl font-extrabold text-accent">
-                {m.value}
-              </p>
+              <h3 className="mt-10 font-display text-xl font-extrabold uppercase tracking-tight">
+                {u.hypotheses}
+              </h3>
+              <div className="mt-5 space-y-4">
+                {s.hypotheses.map((h, i) => (
+                  <article
+                    key={h.believe}
+                    className="border border-line-dark bg-paper p-5"
+                  >
+                    <p className="font-display text-sm font-extrabold text-accent">
+                      H{i + 1}
+                    </p>
+                    <div className="mt-3 space-y-2 font-sans text-base leading-relaxed text-ink/75">
+                      <p>{h.believe}</p>
+                      <p>{h.effect}</p>
+                      <p>{h.outcome}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
-          ))}
-        </div>
-        <p className="mt-6 font-sans text-base leading-relaxed text-ink/75">
-          {copy.audiencePrefix}{s.audience}
-        </p>
-      </section>
+            <figure className="lg:col-span-6 lg:sticky lg:top-28">
+              <div className="overflow-hidden bg-ink shadow-[0_20px_60px_rgba(5,5,5,0.25)]">
+                <Image
+                  src={s.media.meme}
+                  alt={copy.alts.meme}
+                  width={1920}
+                  height={1200}
+                  className="h-auto w-full"
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                />
+              </div>
+            </figure>
+          </div>
+
+          <h3 className="mt-16 font-display text-xl font-extrabold uppercase tracking-tight">
+            {u.successMetrics}
+          </h3>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {s.successMetrics.map((m) => (
+              <div
+                key={m.label}
+                className="border border-line-dark bg-paper px-5 py-6"
+              >
+                <p className="text-[0.7rem] font-semibold tracking-[0.12em] uppercase text-ink/40">
+                  {m.label}
+                </p>
+                <p className="mt-2 font-display text-2xl font-extrabold text-accent">
+                  {m.value}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 font-sans text-base leading-relaxed text-ink/75">
+            {copy.audiencePrefix}{s.audience}
+          </p>
+        </section>
 
       <CaseShot
         src={s.media.brand}
@@ -904,6 +907,8 @@ export function OnticoCaseBody({ prev, next }: Props) {
           ))}
         </ul>
       </section>
+
+      </HrAccessGate>
 
       <footer className="case-force-ink border-t border-line">
         <div className="px-4 pt-24 pb-14 md:px-8 md:pt-28 md:pb-16 lg:px-10">

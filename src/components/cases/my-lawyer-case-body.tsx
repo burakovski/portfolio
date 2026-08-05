@@ -8,6 +8,7 @@ import { myLawyerBodyCopy } from "@/content/cases/case-body-copy";
 import { myLawyerStory } from "@/content/cases/my-lawyer-story";
 import { ui } from "@/content/ui";
 import { t } from "@/lib/i18n";
+import { HrAccessGate } from "@/components/access/hr-access-gate";
 
 type NavCase = { slug: string; title: string };
 
@@ -314,7 +315,8 @@ export function MyLawyerCaseBody({ prev, next }: Props) {
         <CaseTickRuler className="mt-16" />
       </section>
 
-      <section className="px-4 py-20 md:px-8 md:py-24 lg:px-10">
+      <HrAccessGate>
+        <section className="px-4 py-20 md:px-8 md:py-24 lg:px-10">
         <SectionTitle
           eyebrow={copy.sections.context.eyebrow}
           title={s.context.title}
@@ -332,7 +334,7 @@ export function MyLawyerCaseBody({ prev, next }: Props) {
             {s.context.goal}
           </p>
         </div>
-      </section>
+        </section>
 
       <CaseShot
         src={s.media.context}
@@ -484,6 +486,8 @@ export function MyLawyerCaseBody({ prev, next }: Props) {
           ))}
         </ul>
       </section>
+
+      </HrAccessGate>
 
       <footer className="case-force-ink border-t border-line">
         <div className="px-4 pt-24 pb-14 md:px-8 md:pt-28 md:pb-16 lg:px-10">

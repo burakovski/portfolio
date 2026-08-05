@@ -17,7 +17,7 @@ export function AboutPageView() {
     <main className="relative min-h-dvh bg-ink text-snow noise min-[900px]:h-dvh min-[900px]:max-h-dvh min-[900px]:overflow-hidden">
       <div className="relative z-[2] grid min-h-dvh grid-cols-1 content-center gap-12 px-4 py-24 md:grid-cols-12 md:px-8 lg:px-10 min-[900px]:h-full min-[900px]:max-h-full min-[900px]:grid-rows-1 min-[900px]:content-stretch min-[900px]:items-stretch min-[900px]:overflow-hidden">
         <div className="md:col-span-6 min-[900px]:flex min-[900px]:min-h-0 min-[900px]:items-center">
-          <div className="w-full min-[900px]:max-h-full min-[900px]:overflow-y-auto min-[900px]:overscroll-contain [scrollbar-width:thin]">
+          <div className="w-full min-[900px]:max-h-full min-[900px]:overflow-y-auto min-[900px]:overscroll-contain no-scrollbar-y">
             <p className="eyebrow mb-4">{u.profile}</p>
             <h1 className="mega text-[clamp(2rem,5.5vw,4.5rem)]">
               {u.aboutMe} <span className="accent">{u.aboutMeAccent}</span>

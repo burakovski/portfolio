@@ -27,22 +27,22 @@ export function SocialPanel() {
       <div className="relative z-[2] grid min-h-dvh grid-cols-1 content-center gap-12 px-4 py-24 md:grid-cols-12 md:px-8 lg:px-10">
         <div className="min-w-0 overflow-x-clip md:col-span-6">
           <p className="eyebrow mb-4">{u.socialEyebrow}</p>
-          <SocialHeadlineDistort className="mega max-w-full break-words text-[clamp(1.5rem,min(6.5vw,3.75rem),3.75rem)] leading-[0.92] [overflow-wrap:anywhere]">
-            {impact.lines.map((line) => (
+          <SocialHeadlineDistort className="mega max-w-full text-[clamp(1.5rem,min(6.5vw,3.75rem),3.75rem)] leading-[0.92]">
+            {impact.words.map((word, i) => (
               <span
-                key={line.text}
-                className={
-                  line.accent
-                    ? "accent mr-[0.22em] inline max-w-full"
-                    : "mr-[0.22em] inline max-w-full"
-                }
+                key={i}
+                className="mr-[0.22em] inline-block max-w-full whitespace-nowrap"
               >
-                {line.text}
+                {word.parts.map((part, j) => (
+                  <span key={j} className={part.accent ? "accent" : undefined}>
+                    {part.text}
+                  </span>
+                ))}
               </span>
             ))}
           </SocialHeadlineDistort>
         </div>
-        <div className="relative z-[1] min-w-0 md:col-span-6">
+        <div className="relative z-[3] min-w-0 md:col-span-6">
           <p className="mb-6 text-sm text-snow/70">{u.socialLead}</p>
           <ul className="space-y-0">
             {social.map((item) => (

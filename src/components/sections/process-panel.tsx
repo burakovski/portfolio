@@ -7,6 +7,8 @@ import { processExamples, processPhases } from "@/content/process";
 import { ui } from "@/content/ui";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { useHrAccess } from "@/lib/hr-access";
+import { RequestAccessModal } from "@/components/access/request-access-modal";
 
 export function ProcessPanel() {
   const { locale } = useLocale();
@@ -14,9 +16,15 @@ export function ProcessPanel() {
   const examples = t(locale, processExamples);
   const u = ui[locale];
 
+  const hasAccess = useHrAccess();
+  const [requestOpen, setRequestOpen] = useState(false);
+
   const sectionRef = useRef<HTMLElement>(null);
+  const introRef = useRef<HTMLDivElement>(null);
+  const phasesRef = useRef<HTMLDivElement>(null);
   const lineRef = useRef<HTMLSpanElement>(null);
   const [lit, setLit] = useState(0);
+  const [stackPhases, setStackPhases] = useState(false);
 
   const totalItems = useMemo(
     () => phases.reduce((n, p) => n + p.activities.length, 0),
@@ -72,6 +80,48 @@ export function ProcessPanel() {
     };
   }, [totalItems]);
 
+  useEffect(() => {
+    const intro = introRef.current;
+    const phases = phasesRef.current;
+    if (!intro || !phases) return;
+
+    const mq = window.matchMedia("(min-width: 900px)");
+
+    const rectsOverlap = (a: DOMRect, b: DOMRect, margin = 6) =>
+      !(
+        a.right < b.left + margin ||
+        a.left > b.right - margin ||
+        a.bottom < b.top + margin ||
+        a.top > b.bottom - margin
+      );
+
+    const check = () => {
+      if (!mq.matches) {
+        setStackPhases(false);
+        return;
+      }
+      const accent = intro.querySelector<HTMLElement>(".accent");
+      const title = accent ?? intro.querySelector("h2");
+      if (!title) {
+        setStackPhases(false);
+        return;
+      }
+      setStackPhases(rectsOverlap(title.getBoundingClientRect(), phases.getBoundingClientRect()));
+    };
+
+    const ro = new ResizeObserver(check);
+    ro.observe(intro);
+    ro.observe(phases);
+    mq.addEventListener("change", check);
+    window.addEventListener("resize", check);
+    check();
+    return () => {
+      ro.disconnect();
+      mq.removeEventListener("change", check);
+      window.removeEventListener("resize", check);
+    };
+  }, [locale, u.processAccent, u.processTitle]);
+
   const phaseRanges = useMemo(
     () =>
       phases.map((phase, i) => {
@@ -92,17 +142,27 @@ export function ProcessPanel() {
       data-process-lit={lit}
     >
       <div className="relative z-[2] grid min-h-dvh grid-cols-1 gap-10 px-4 py-24 md:grid-cols-12 md:px-8 lg:px-10">
-        <div className="min-w-0 md:col-span-4">
+        <div
+          ref={introRef}
+          className={cn("min-w-0", stackPhases ? "md:col-span-12" : "md:col-span-4")}
+        >
           <p className="eyebrow mb-3">{u.processEyebrow}</p>
           <h2 className="mega max-w-full text-[clamp(1.75rem,9vw,4.2rem)]">
-            {u.processTitle} <span className="accent">{u.processAccent}</span>
+            {u.processTitle}{" "}
+            <span className="accent">{u.processAccent}</span>
           </h2>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-snow/70">
             {u.processLead}
           </p>
         </div>
 
-        <div className="grid gap-3 md:col-span-8 md:grid-cols-2">
+        <div
+          ref={phasesRef}
+          className={cn(
+            "grid gap-3 md:grid-cols-2",
+            stackPhases ? "md:col-span-12" : "md:col-span-8",
+          )}
+        >
           {phases.map((phase, i) => {
             const { start, end } = phaseRanges[i];
             const complete = lit >= end;
@@ -157,6 +217,26 @@ export function ProcessPanel() {
             {examples.map((ex) => {
               const external = ex.href.startsWith("http");
               const key = `${ex.tag}-${ex.title}`;
+              const locked =
+                external &&
+                !hasAccess &&
+                ex.title !== "Design System" &&
+                (ex.tag === "Google Sheets" ||
+                  ex.tag === "Figma Slides" ||
+                  ex.tag === "Figma Jam" ||
+                  ex.tag === "Figma");
+              if (locked) {
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setRequestOpen(true)}
+                    className="group flex flex-col border border-line p-4 text-left transition-colors hover:border-accent"
+                  >
+                    <ExampleBody ex={ex} />
+                  </button>
+                );
+              }
               if (external) {
                 return (
                   <a
@@ -183,6 +263,7 @@ export function ProcessPanel() {
           </div>
         </div>
       </div>
+      <RequestAccessModal open={requestOpen} onClose={() => setRequestOpen(false)} />
     </section>
   );
 }

@@ -22,7 +22,7 @@ export function EducationPageView() {
           {" · "}
           {u.educationTitle}
         </p>
-        <h1 className="mega mt-3 text-[clamp(2.4rem,7vw,4.5rem)]">
+        <h1 className="mega mt-3 max-w-full text-[clamp(1.75rem,7vw,4.5rem)]">
           {u.educationTitle}
         </h1>
         <p className="mt-4 max-w-2xl text-sm text-ink/70">

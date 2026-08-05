@@ -66,7 +66,7 @@ const allCasesRu: CaseCard[] = [
     categoryLabel: "AI / DevTools",
     domain: "AI / B2B SaaS / Developer Tools",
     summary:
-      "0→1 AI-ассистент для инженеров на RAG поверх 6000+ докладов IT-конференций. MVP за 6 месяцев: доверие к ответам через источники и таймкоды.",
+      "0→1 AI-ассистент для инженеров на RAG поверх 6000+ докладов IT-конференций. MVP за 6 месяцев: 500+ пользователей, retention 10,6% без платного маркетинга.",
     cover: "/cases/onticogpt/01-ontico.webp",
     metrics: [
       { label: "Users (мес. 1)", value: "500+" },
@@ -84,7 +84,7 @@ const allCasesRu: CaseCard[] = [
     categoryLabel: "Мобильное приложение",
     domain: "Retail / Mobile / Logistics",
     summary:
-      "Редизайн Android-приложения для продавцов сети: поиск и выдача товаров со складов в 500+ магазинах. UI-kit с нуля, юзабилити-тесты, запуск в 230+ магазинах.",
+      "Редизайн Android-приложения для продавцов сети: поиск и выдача товаров со складов в 500+ магазинах. Запуск в 230+ точках, время комплектации −15%.",
     cover: "/cases/eldorado/01-eldorado.webp",
     metrics: [
       { label: "Время подбора", value: "−15%" },
@@ -120,7 +120,7 @@ const allCasesRu: CaseCard[] = [
     categoryLabel: "Веб-сервис",
     domain: "Manufacturing / B2B SaaS",
     summary:
-      "0→1 веб-сервис прозрачности производства. Mobile-first, валидация гипотез через Airtable, внедрение на двух заводах, рост производительности >5%.",
+      "0→1 веб-сервис прозрачности производства на mobile-first. Валидация через Airtable, внедрение на двух заводах, рост производительности +5%.",
     cover: "/cases/floks/01-floks.webp",
     metrics: [
       { label: "Производительность", value: "+5%" },
@@ -201,7 +201,7 @@ const allCasesEn: CaseCard[] = [
     categoryLabel: "AI / DevTools",
     domain: "AI / B2B SaaS / Developer Tools",
     summary:
-      "0→1 AI assistant for engineers on RAG over 6000+ IT conference talks. MVP in 6 months: answer trust via sources and timestamps.",
+      "0→1 AI assistant for engineers on RAG over 6000+ IT conference talks. MVP in 6 months: 500+ users, 10.6% retention without paid marketing.",
     cover: "/cases/onticogpt/01-ontico.webp",
     metrics: [
       { label: "Users (mo. 1)", value: "500+" },
@@ -219,7 +219,7 @@ const allCasesEn: CaseCard[] = [
     categoryLabel: "Mobile app",
     domain: "Retail / Mobile / Logistics",
     summary:
-      "Android redesign for store associates: find and fulfill stock across 500+ stores. UI kit from scratch, usability tests, rolled out to 230+ stores.",
+      "Android redesign for store associates: find and fulfill stock across 500+ stores. Rolled out to 230+ locations, pick time −15%.",
     cover: "/cases/eldorado/01-eldorado.webp",
     metrics: [
       { label: "Pick time", value: "−15%" },
@@ -255,7 +255,7 @@ const allCasesEn: CaseCard[] = [
     categoryLabel: "Web service",
     domain: "Manufacturing / B2B SaaS",
     summary:
-      "0→1 production-transparency web service. Mobile-first, hypothesis validation via Airtable, rolled out at two plants, productivity +5%+.",
+      "0→1 production-transparency web service on mobile-first. Airtable validation, rollout at two plants, productivity +5%.",
     cover: "/cases/floks/01-floks.webp",
     metrics: [
       { label: "Productivity", value: "+5%" },
