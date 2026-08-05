@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Manrope, Unbounded } from "next/font/google";
+import { AnalyticsTracker } from "@/components/analytics-tracker";
+import { GoogleAnalytics } from "@/components/google-analytics";
 import { LocaleProvider } from "@/components/locale-provider";
 import { SiteNav } from "@/components/site-nav";
 import { SmoothCursor } from "@/components/smooth-cursor";
+import { YandexMetrika } from "@/components/yandex-metrika";
 import { site, siteMeta } from "@/content/site";
 import "./globals.css";
+
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+const yandexVerification = process.env.NEXT_PUBLIC_YANDEX_VERIFICATION;
 
 const display = Unbounded({
   variable: "--font-display",
@@ -60,6 +67,14 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
+  ...(googleVerification || yandexVerification
+    ? {
+        verification: {
+          ...(googleVerification ? { google: googleVerification } : {}),
+          ...(yandexVerification ? { yandex: yandexVerification } : {}),
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
@@ -101,6 +116,11 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <GoogleAnalytics />
+        <YandexMetrika />
+        <Suspense fallback={null}>
+          <AnalyticsTracker />
+        </Suspense>
         <LocaleProvider>
           <SiteNav />
           {children}
