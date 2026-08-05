@@ -54,11 +54,12 @@ export function trackPageView(path: string, title?: string) {
   }
 }
 
-/** Metrika JS-goal identifiers — create matching goals in the counter UI. */
+/** Metrika JS-goal / GA event identifiers. */
 export const analyticsGoals = {
   telegramClick: "telegram_click",
   cvDownload: "cv_download",
   emailClick: "email_click",
+  hrUnlock: "hr_unlock",
 } as const;
 
 export function trackEvent(
@@ -84,4 +85,10 @@ export function trackCvDownload() {
 
 export function trackEmailClick() {
   trackEvent(analyticsGoals.emailClick);
+}
+
+export function trackHrUnlock() {
+  trackEvent(analyticsGoals.hrUnlock, {
+    method: "hr_link",
+  });
 }

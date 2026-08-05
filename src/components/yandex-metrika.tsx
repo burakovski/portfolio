@@ -21,8 +21,7 @@ export function YandexMetrika() {
             webvisor: true,
             clickmap: true,
             accurateTrackBounce: true,
-            trackLinks: true,
-            defer: true
+            trackLinks: true
           });
         `}
       </Script>

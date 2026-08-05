@@ -4,6 +4,7 @@ import { Manrope, Unbounded } from "next/font/google";
 import { AnalyticsTracker } from "@/components/analytics-tracker";
 import { GoalsClickTracker } from "@/components/goals-click-tracker";
 import { GoogleAnalytics } from "@/components/google-analytics";
+import { HrUnlockTracker } from "@/components/hr-unlock-tracker";
 import { LocaleProvider } from "@/components/locale-provider";
 import { SiteNav } from "@/components/site-nav";
 import { SmoothCursor } from "@/components/smooth-cursor";
@@ -121,6 +122,7 @@ export default function RootLayout({
         <YandexMetrika />
         <Suspense fallback={null}>
           <AnalyticsTracker />
+          <HrUnlockTracker />
         </Suspense>
         <GoalsClickTracker />
         <LocaleProvider>
