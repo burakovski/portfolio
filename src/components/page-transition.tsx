@@ -62,11 +62,13 @@ export function PageTransition({ children }: { children: ReactNode }) {
     window.scrollTo(0, 0);
 
     if (isCover) {
-      // keep old for one frame; then drop it
+      // keep old for one frame; then drop it — reset mode or current stays
+      // pointer-events:none via --behind after next unmounts
       requestAnimationFrame(() => {
         setCurrent(latestChildren.current);
         setNext(null);
         setFade(false);
+        setMode("normal");
       });
       return;
     }

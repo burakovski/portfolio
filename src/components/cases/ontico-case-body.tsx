@@ -14,6 +14,7 @@ import { CaseTickRuler } from "@/components/cases/case-tick-ruler";
 import { useLocale } from "@/components/locale-provider";
 import { onticoBodyCopy } from "@/content/cases/case-body-copy";
 import { onticoStory } from "@/content/cases/onticogpt-story";
+import { site } from "@/content/site";
 import { ui } from "@/content/ui";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -930,9 +931,14 @@ export function OnticoCaseBody({ prev, next }: Props) {
               {u.ctaBody}
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-5 md:mt-12 md:gap-6">
-              <Link href="/#contact" className="btn-cta inline-flex">
+              <a
+                href={site.telegram}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-cta inline-flex"
+              >
                 {u.write}
-              </Link>
+              </a>
               <Link
                 href="/#cases"
                 className="inline-flex items-center px-5 py-3 text-[0.7rem] font-bold tracking-[0.16em] uppercase text-snow/70 transition-colors hover:text-accent"

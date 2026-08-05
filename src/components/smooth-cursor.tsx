@@ -15,7 +15,7 @@ const SIZE_SM = 24;
 const SIZE_LG = Math.round(96 * 2.2);
 const RADIUS_PAD = 1.5;
 const LERP_SM = 0.14;
-const LERP_LG = 0.055;
+const LERP_LG = 0.14;
 const MORPH_SPEED = 0.1;
 const MAGNIFY_ZOOM = 2.25;
 
