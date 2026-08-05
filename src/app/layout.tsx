@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Manrope, Unbounded } from "next/font/google";
 import { AnalyticsTracker } from "@/components/analytics-tracker";
+import { GoalsClickTracker } from "@/components/goals-click-tracker";
 import { GoogleAnalytics } from "@/components/google-analytics";
 import { LocaleProvider } from "@/components/locale-provider";
 import { SiteNav } from "@/components/site-nav";
@@ -121,6 +122,7 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <AnalyticsTracker />
         </Suspense>
+        <GoalsClickTracker />
         <LocaleProvider>
           <SiteNav />
           {children}
