@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope, Unbounded } from "next/font/google";
 import { LocaleProvider } from "@/components/locale-provider";
-import { PageTransition } from "@/components/page-transition";
 import { SiteNav } from "@/components/site-nav";
 import { SmoothCursor } from "@/components/smooth-cursor";
 import { site, siteMeta } from "@/content/site";
@@ -104,7 +103,7 @@ export default function RootLayout({
         />
         <LocaleProvider>
           <SiteNav />
-          <PageTransition>{children}</PageTransition>
+          {children}
           <SmoothCursor />
         </LocaleProvider>
       </body>

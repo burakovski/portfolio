@@ -214,7 +214,8 @@ export function CasesShowcase() {
     const PROGRESS_LERP = reduceMotion ? 1 : 0.16;
 
     /**
-     * Полоски = просмотр кейса. Без intro expand/zoom (первый) и без last zoom/shrink.
+     * Полоски = просмотр кейса после fullscreen.
+     * Первый: fill только после expand (firstCoverZoom), не во время lift/expand.
      */
     const paintFills = (p: number) => {
       for (let i = 0; i < count; i++) {
@@ -228,7 +229,8 @@ export function CasesShowcase() {
         } else if (p > segStart) {
           const local = (p - segStart) / Math.max(1e-6, segEnd - segStart);
           if (i === 0) {
-            fill = firstCoverZoom(local * count);
+            // local уже 0→1 в первом сегменте (= u); не умножать на count
+            fill = firstCoverZoom(local);
           } else if (i === count - 1) {
             fill =
               lastSegmentShrink(local) >= 1 ? 1 : lastCoverZoom(local);
@@ -342,7 +344,7 @@ export function CasesShowcase() {
 
       const coverZoomForCase = (idx: number) => {
         const loc = segmentLocal(p, idx, count);
-        if (idx === 0) return firstCoverZoom(loc * count);
+        if (idx === 0) return firstCoverZoom(loc);
         if (idx === count - 1) return lastCoverZoom(loc);
         return zoomOutForMiddle(idx);
       };

@@ -37,6 +37,8 @@
 html {
   background: var(--ink);
   color: var(--snow);
+  overflow-x: clip;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -46,49 +48,31 @@ body {
   color: var(--snow);
   font-family: var(--font-body), system-ui, sans-serif;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
-.page-transition {
-  position: relative;
+.page-shell {
   min-height: 100dvh;
 }
 
-.page-transition__current {
-  transition: opacity var(--page-transition-out, 300ms) ease;
+.page-shell--enter {
+  animation: page-shell-enter 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.page-transition__current--fade {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.page-transition__current--behind {
-  pointer-events: none;
-}
-
-.page-transition__next {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--page-transition-in, 400ms) ease;
-}
-
-.page-transition__next--fade {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.page-transition__next--cover {
-  opacity: 1;
-  pointer-events: auto;
-  transition: none;
+@keyframes page-shell-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-transition__current,
-  .page-transition__next {
-    transition: none;
+  .page-shell--enter {
+    animation: none;
   }
 }
 
