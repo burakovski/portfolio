@@ -1,16 +1,32 @@
 import { NextResponse } from "next/server";
 import { HR_ACCESS_COOKIE } from "@/lib/hr-access-cookie";
 
-export async function GET(req: Request) {
+function safeRedirectTarget(req: Request): URL {
   const url = new URL(req.url);
-
-  const next = url.searchParams.get("next");
+  const next = url.searchParams.get("next")?.trim();
   const referer = req.headers.get("referer");
 
-  const redirectTo =
-    (next && next.trim()) || (referer && !referer.includes("/hr") ? referer : "/");
+  if (next?.startsWith("/") && !next.startsWith("//")) {
+    return new URL(next, url.origin);
+  }
 
-  const res = NextResponse.redirect(redirectTo);
+  if (referer) {
+    try {
+      const ref = new URL(referer);
+      if (ref.origin === url.origin && !ref.pathname.includes("/hr")) {
+        return ref;
+      }
+    } catch {
+      /* ignore bad referer */
+    }
+  }
+
+  return new URL("/", url.origin);
+}
+
+export async function GET(req: Request) {
+  const target = safeRedirectTarget(req);
+  const res = NextResponse.redirect(target);
   res.cookies.set(HR_ACCESS_COOKIE, "1", {
     path: "/",
     maxAge: 60 * 60 * 24 * 30, // 30 days
@@ -18,7 +34,5 @@ export async function GET(req: Request) {
     httpOnly: false,
     secure: process.env.NODE_ENV === "production",
   });
-
   return res;
 }
-
