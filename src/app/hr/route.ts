@@ -42,7 +42,7 @@ export async function GET(req: Request) {
     maxAge: 60 * 60 * 24 * 30,
     sameSite: "lax",
     httpOnly: false,
-    secure: true,
+    secure: process.env.NODE_ENV === "production",
   });
   return res;
 }
