@@ -15,13 +15,14 @@ const ymId = process.env.NEXT_PUBLIC_YM_ID
   ? Number(process.env.NEXT_PUBLIC_YM_ID)
   : undefined;
 
-/** Queue until gtag.js loads. */
+/** Official gtag stub shape — queue until gtag.js loads. */
 function ensureGtag(): ((...args: unknown[]) => void) | undefined {
   if (typeof window === "undefined") return undefined;
   window.dataLayer = window.dataLayer || [];
   if (typeof window.gtag !== "function") {
-    window.gtag = function gtag(...args: unknown[]) {
-      window.dataLayer?.push(args);
+    window.gtag = function gtag() {
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer?.push(arguments);
     };
   }
   return window.gtag;
@@ -42,10 +43,9 @@ function ensureYm(): YmFn | undefined {
 
 export function trackPageView(path: string, title?: string) {
   if (gaId) {
-    ensureGtag()?.("event", "page_view", {
+    ensureGtag()?.("config", gaId, {
       page_path: path,
       page_title: title,
-      send_to: gaId,
     });
   }
 
@@ -59,10 +59,7 @@ export function trackEvent(
   params?: Record<string, unknown>,
 ) {
   if (gaId) {
-    ensureGtag()?.("event", eventName, {
-      ...params,
-      send_to: gaId,
-    });
+    ensureGtag()?.("event", eventName, params);
   }
 
   if (ymId) {
