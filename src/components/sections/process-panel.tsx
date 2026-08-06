@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "@/components/locale-provider";
 import { processExamples, processPhases } from "@/content/process";
@@ -215,10 +214,8 @@ export function ProcessPanel() {
           </p>
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {examples.map((ex) => {
-              const external = ex.href.startsWith("http");
-              const key = `${ex.tag}-${ex.title}`;
-              // Same gate as /hr cookie — all external artifacts locked without access
-              if (external && !hasAccess) {
+              const key = ex.id;
+              if (!hasAccess) {
                 return (
                   <button
                     key={key}
@@ -226,31 +223,26 @@ export function ProcessPanel() {
                     onClick={() => setRequestOpen(true)}
                     className="group flex flex-col border border-line p-4 text-left transition-colors hover:border-accent"
                   >
-                    <ExampleBody ex={ex} />
+                    <ExampleBody
+                      ex={ex}
+                      locked
+                      lockedHint={
+                        locale === "en" ? "Access on request" : "Доступ по запросу"
+                      }
+                    />
                   </button>
                 );
               }
-              if (external) {
-                return (
-                  <a
-                    key={key}
-                    href={ex.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group flex flex-col border border-line p-4 transition-colors hover:border-accent"
-                  >
-                    <ExampleBody ex={ex} />
-                  </a>
-                );
-              }
               return (
-                <Link
+                <a
                   key={key}
-                  href={ex.href}
+                  href={`/process-artifact/${ex.id}`}
+                  target="_blank"
+                  rel="noreferrer"
                   className="group flex flex-col border border-line p-4 transition-colors hover:border-accent"
                 >
                   <ExampleBody ex={ex} />
-                </Link>
+                </a>
               );
             })}
           </div>
@@ -263,8 +255,12 @@ export function ProcessPanel() {
 
 function ExampleBody({
   ex,
+  locked = false,
+  lockedHint,
 }: {
   ex: { tag: string; title: string; description: string };
+  locked?: boolean;
+  lockedHint?: string;
 }) {
   return (
     <>
@@ -272,9 +268,15 @@ function ExampleBody({
         {ex.tag}
       </span>
       <span className="mt-2 font-display text-lg font-extrabold uppercase tracking-tight group-hover:text-accent">
-        {ex.title} ↗
+        {ex.title}
+        {locked ? "" : " ↗"}
       </span>
       <span className="mt-2 text-sm text-snow/65">{ex.description}</span>
+      {locked && lockedHint ? (
+        <span className="mt-3 text-[0.6rem] font-bold tracking-[0.14em] uppercase text-snow/40">
+          {lockedHint}
+        </span>
+      ) : null}
     </>
   );
 }
