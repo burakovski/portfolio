@@ -79,6 +79,10 @@ const nextConfig: NextConfig = {
         headers: [corpSameOrigin],
       },
       {
+        source: "/hr/en",
+        headers: [corpSameOrigin],
+      },
+      {
         source: "/about",
         headers: [corpSameOrigin],
       },

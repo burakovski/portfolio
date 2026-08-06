@@ -14,7 +14,7 @@ alwaysApply: true
 Источники только:
 
 1. CV + `candidate-profile.mdc`
-2. Портфолио https://siarheiburakouski.eskviz.com/hr и `src/content/*`
+2. Портфолио: RU https://siarheiburakouski.eskviz.com/hr · EU/EN https://siarheiburakouski.eskviz.com/hr/en · `src/content/*`
 3. Полный текст вакансии
 
 Не придумывай опыт. Перед анализом сверься с `candidate-profile.mdc`.
@@ -137,7 +137,12 @@ Domain 80%+ только при прямом или очень близком о
 
 Не тащи AI в письмо, если JD про FinTech delivery / DS / банк.
 
-Письмо — строго по `cover-letter.mdc` (одна проблема → один главный кейс; не пересказ JD; опыт→польза; разные структуры; ` ```text ` для Copy).
+Письмо — строго по `cover-letter.mdc` (**для HR на hh**: интерес → опыт → польза; без консалтинг-захода; ` ```text ` для Copy).
+
+К письму для EN/EU/ATS-форм по умолчанию указывай ATS CV:  
+`https://siarheiburakouski.eskviz.com/cv/Siarhei_Burakouski_ATS_CV.pdf`  
+
+Для EU/EN-форм также блок **Application fields** из `eu-application-fields.mdc` (salary, date available, LinkedIn, referral, CV file).
 
 ---
 

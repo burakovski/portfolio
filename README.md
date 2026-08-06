@@ -23,29 +23,43 @@ npm run dev
 
 ## Материалы
 
-- CV: `public/cv/` (`cv-ru-designer-burakouski.pdf`, `cv-en-designer-burakouski.pdf`)
-- HR-доступ к сайту: [https://siarheiburakouski.eskviz.com/hr](https://siarheiburakouski.eskviz.com/hr)
+- CV EN (тройка): `public/cv/Siarhei_Burakouski_ATS_CV.pdf` · `…_Visual_CV.pdf` · `…_Master_Resume.pdf` (+ `.docx`)
+- CV RU: `public/cv/cv-ru-designer-burakouski.pdf`
+- Legacy EN: `public/cv/cv-en-designer-burakouski.pdf`
+- HR-доступ RU/CIS: [https://siarheiburakouski.eskviz.com/hr](https://siarheiburakouski.eskviz.com/hr) (`utm_campaign=hr`)
+- HR-доступ EU/EN: [https://siarheiburakouski.eskviz.com/hr/en](https://siarheiburakouski.eskviz.com/hr/en) — English UI + полный доступ + `utm_campaign=hr_eu` / `utm_source=hr_link_eu`
 - Плейсхолдеры: `public/media/placeholders/`
 
 ## Поиск работы (Cursor rules)
 
-Правила в `.cursor/rules/` — агент читает их в этом репо. Контекст и лог откликов: `job-search-context.md`.
+Правила в `.cursor/rules/` — агент читает их в этом репо. Контекст и лог: `job-search-context.md`. Master-дамп: `job-search-master-resume-en.txt`.
 
 | Файл | Зачем |
 |------|--------|
-| `candidate-profile.mdc` | Профиль только из CV/сайта + prefs (remote, ТК/ГПХ, blacklist) |
-| `vacancy-analysis.mdc` | Match Score, фильтры отклика, форматы ответа |
-| `vacancy-search.mdc` | White/black list отраслей при самостоятельном поиске |
-| `cover-letter.mdc` | Сопроводительные: решение задач компании, 1 главный кейс, ≤800 зн., Copy-fence |
+| `candidate-profile.mdc` | Профиль + prefs (remote, ТК/ГПХ, blacklist) |
+| `cv-versions.mdc` | ATS / Visual / Master — что слать и как адаптировать |
+| `eu-application-fields.mdc` | EU-формы: salary, date available, LinkedIn, referral, CV |
+| `vacancy-analysis.mdc` | Match Score, фильтры, форматы ответа |
+| `vacancy-search.mdc` | White/black list при поиске вакансий |
+| `cover-letter.mdc` | Письма для HR: интерес → опыт → польза; Copy-fence |
+
+### CV: какую версию слать
+
+| Версия | Куда |
+|--------|------|
+| **ATS** | LinkedIn, Ashby, Greenhouse, Lever, формы на сайтах |
+| **Visual** | Прямое письмо/Telegram рекрутеру или HM |
+| **Master** | Не слать. База для Cursor: «собери CV под вакансию» |
 
 ### Как пользоваться в чате
 
-1. **Разобрать ссылки** — вставь URL hh (или текст JD). Ответ по умолчанию: таблица (Match · отклик · комментарий) + письма для «да» / «да*» каждое в отдельном code block (Copy → hh).
-2. **Подробный разбор** — напиши «подробнее» (по одной или всем из батча): критерии, HR-риски, почему Match.
-3. **Найти вакансии** — «найди вакансии …» (домен, город, Senior и т.д.). Агент идёт по white list, режет black list, считает Match, сортирует, отдаёт ту же таблицу.
-4. **Лог** — после отклика можно попросить дописать строку в `job-search-context.md`.
+1. **Разобрать ссылки** — URL hh / JD → таблица + письма (Copy-fence) для «да»/«да*»; к EN/EU — ATS CV + Application fields.
+2. **Подробнее** — критерии Match, HR-риски.
+3. **Найти вакансии** — white/black list + Match.
+4. **Собери CV под вакансию** — только из Master, без выдумок; ATS+Visual согласовать.
+5. **Лог** — строка в `job-search-context.md`.
 
-Жёсткие фильтры отклика: нужна удалёнка (remote/hybrid); ок ТК РБ / ТК РФ / ГПХ; вилку ЗП пока не смотрим; skip — казино/ставки, gamedev, comm/marketing design и остальной black list из `vacancy-search.mdc`.
+Жёсткие фильтры: remote/hybrid; ТК РБ / ТК РФ / ГПХ; ЗП пока не фильтруем; blacklist — `vacancy-search.mdc`.
 
 ## Источники копирайта
 

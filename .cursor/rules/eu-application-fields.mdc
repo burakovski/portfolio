@@ -1,0 +1,100 @@
+---
+description: EU/EN application form fields — salary, availability, LinkedIn, referral, CV.
+alwaysApply: true
+---
+
+# EU / EN application fields
+
+Когда вакансия на европейском рынке или форма на EN (Ashby, Greenhouse, Lever, LinkedIn Easy Apply, Remote.com, company careers) — в ответе после письма (или вместо отдельного блока) всегда давай **Application fields** в ` ```text ` для Copy.
+
+Не для hh.ru RU, если форма не спрашивает эти поля.
+
+---
+
+# Salary Expectations
+
+База (месяц, USD equivalent, gross unless form says net):
+
+- **Minimum:** $2,000 / month  
+- **Comfort:** $2,500 / month  
+
+Формулировки для формы:
+
+- Short: `$2,000–2,500 USD / month`  
+- Or: `Minimum $2,000 · target around $2,500 USD/month (flexible by location and total package)`
+
+**Market check:** если для роли/локации/уровня эта вилка **выше** типичного рынка — **снизь** comfort (и при необходимости min), кратко поясни в комментарии.  
+Если вилка **ниже** рынка (часто Senior EU) — оставляй $2k–2.5k, не завышай без запроса пользователя.
+
+Годовую форму (`annual`) пересчитай: ×12 → `$24,000–30,000 USD / year` (и снижай по рынку той же логикой).
+
+---
+
+# Date Available
+
+Формула:
+
+1. `target = today + 14 days`  
+2. **Date Available = ближайший понедельник на дату `target` или после неё** (не раньше конца 2 недель).
+
+Формат в форме: `YYYY-MM-DD` или `Monday, DD Month YYYY` (EN).
+
+Пересчитывай на день ответа агента.
+
+---
+
+# LinkedIn
+
+Всегда:
+
+`https://www.linkedin.com/in/siarheiburakouski/?locale=en`
+
+---
+
+# Who referred you for this position?
+
+Если реферала нет (по умолчанию):
+
+- `N/A`  
+- или `None`  
+- или `Applied directly / No referral`
+
+Не выдумывай имя реферера.
+
+---
+
+# Which CV to attach
+
+| Канал | Файл |
+|-------|------|
+| Ashby / Greenhouse / Lever / LinkedIn / company ATS | **ATS:** `Siarhei_Burakouski_ATS_CV.pdf` |
+| Прямое письмо рекрутеру / HM | **Visual** (опционально) или ATS |
+| Master | **никогда** не прикреплять |
+
+Путь: `public/cv/Siarhei_Burakouski_ATS_CV.pdf`  
+URL: https://siarheiburakouski.eskviz.com/cv/Siarhei_Burakouski_ATS_CV.pdf  
+DOCX: `Siarhei_Burakouski_ATS_CV.docx` — если форма просит Word.
+
+Portfolio (EU): https://siarheiburakouski.eskviz.com/hr/en  
+(RU/CIS: https://siarheiburakouski.eskviz.com/hr)
+
+Аналитика EU: `utm_source=hr_link_eu` · `utm_campaign=hr_eu` · `utm_content=europe_en` · goal `hr_unlock` / method `hr_link_eu`.
+
+---
+
+# Блок в ответе (EU)
+
+После cover letter:
+
+```
+### Application fields
+```text
+Salary expectations: …
+Date available: …
+LinkedIn: https://www.linkedin.com/in/siarheiburakouski/?locale=en
+Who referred you: N/A
+CV to attach: Siarhei_Burakouski_ATS_CV.pdf
+CV URL: https://siarheiburakouski.eskviz.com/cv/Siarhei_Burakouski_ATS_CV.pdf
+Portfolio: https://siarheiburakouski.eskviz.com/hr/en
+```
+```

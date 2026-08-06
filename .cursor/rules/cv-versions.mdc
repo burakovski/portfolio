@@ -1,0 +1,56 @@
+---
+description: Three CV versions — ATS, Visual, Master — and how to tailor per vacancy.
+alwaysApply: true
+---
+
+# CV versions (EN)
+
+Файлы в `public/cv/`:
+
+| Версия | PDF | DOCX | Когда |
+|--------|-----|------|--------|
+| **ATS CV** | `Siarhei_Burakouski_ATS_CV.pdf` | `.docx` | Основная для откликов: LinkedIn, Ashby, Greenhouse, Lever, сайты компаний. Простая структура под ATS/рекрутеров. |
+| **Visual CV** | `Siarhei_Burakouski_Visual_CV.pdf` | `.docx` | Прямая отправка рекрутеру / hiring manager. Выразительнее, **содержание = ATS**. |
+| **Master Resume** | `Siarhei_Burakouski_Master_Resume.pdf` | `.docx` | **Не отправлять** работодателю. Полная внутренняя база. Источник для адаптации под вакансию. |
+
+Текстовый дамп Master (для агента): `job-search-master-resume-en.txt`.
+
+RU PDF на сайте (`cv-ru-designer-burakouski.pdf` и т.п.) — для hh RU / локальных откликов; для EU/EN-процессов приоритет у тройки выше.
+
+Публичные URL (prod):
+
+- https://siarheiburakouski.eskviz.com/cv/Siarhei_Burakouski_ATS_CV.pdf
+- https://siarheiburakouski.eskviz.com/cv/Siarhei_Burakouski_Visual_CV.pdf
+
+---
+
+# Правила использования
+
+1. **Обычный отклик (форма / ATS)** → прикладывай **ATS CV** (+ письмо). В чате по умолчанию ссылай на ATS.
+2. **Письмо/Telegram/email рекрутеру или HM** → можно **Visual CV** (или ATS, если просят «простой PDF»).
+3. **Адаптация под вакансию** («собери CV под эту роль») → читай **только Master** (+ портфолио / `candidate-profile.mdc`). Режь и переставляй факты. **Не выдумывай** опыт, цифры, стек.
+4. ATS и Visual после адаптации должны оставаться **согласованными по фактам** (различается оформление, не содержание).
+
+---
+
+# Как адаптировать (из Master)
+
+Перед правкой:
+
+1. 3–5 must-have из JD  
+2. Один главный кейс + 1–2 поддержки  
+3. Что убрать / приглушить из Master  
+
+Разрешено: порядок буллетов, акцент summary/competencies, выбор 4–6 сильных строк под JD, EN wording в рамках фактов Master.  
+
+Запрещено: новые компании, роли, метрики, инструменты, домены, которых нет в Master / портфолио / `candidate-profile.mdc`.
+
+Итог адаптации: предложи текст секций + скажи «обновить ATS+Visual из этого» — не подменяй Master silently. Master меняется только по явной просьбе пользователя («обнови Master»).
+
+---
+
+# В ответах агента
+
+- Default-отклик: письмо + **ссылка/путь на ATS CV**.  
+- Если пользователь просит файл для HM → Visual.  
+- Если просит tailored CV → работай от Master, явно пометь «draft from Master, not sent yet».

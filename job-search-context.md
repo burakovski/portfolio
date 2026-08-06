@@ -3,9 +3,22 @@
 ## Agent rules (Cursor)
 
 - `.cursor/rules/candidate-profile.mdc` — профиль (CV + портфолио + apply prefs)
+- `.cursor/rules/cv-versions.mdc` — ATS / Visual / Master и адаптация под вакансию
+- `.cursor/rules/eu-application-fields.mdc` — salary / date / LinkedIn / referral / CV для EU
 - `.cursor/rules/vacancy-analysis.mdc` — Match + режимы ответа
 - `.cursor/rules/vacancy-search.mdc` — white/black list при самостоятельном поиске
-- `.cursor/rules/cover-letter.mdc` — письма (только если отклик да)
+- `.cursor/rules/cover-letter.mdc` — письма: HR на hh, интерес → опыт → польза
+
+### CV (EN)
+
+| Версия | Файл | Куда |
+|--------|------|------|
+| ATS | `public/cv/Siarhei_Burakouski_ATS_CV.pdf` | LinkedIn, Ashby, Greenhouse, Lever, сайты |
+| Visual | `public/cv/Siarhei_Burakouski_Visual_CV.pdf` | Прямо рекрутеру / HM |
+| Master | `public/cv/Siarhei_Burakouski_Master_Resume.pdf` | Только Cursor / внутренняя база — **не слать** |
+
+Дамп Master: `job-search-master-resume-en.txt`.  
+RU: `public/cv/cv-ru-designer-burakouski.pdf`.
 
 ### Ответ на ссылки hh (default)
 

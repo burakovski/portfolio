@@ -5,6 +5,10 @@ export const site = {
   nameEn: "Siarhei Burakouski",
   role: "Product Designer · Senior",
   url: "https://siarheiburakouski.eskviz.com",
+  /** RU/CIS HR unlock (utm_campaign=hr) */
+  hrUnlock: "https://siarheiburakouski.eskviz.com/hr",
+  /** EU/EN HR unlock — English UI + utm_campaign=hr_eu */
+  hrUnlockEu: "https://siarheiburakouski.eskviz.com/hr/en",
   telegram: "https://t.me/siarheiburakouski",
   email: "siarheiburakouski@eskviz.com",
   linkedin: "https://www.linkedin.com/in/siarheiburakouski",

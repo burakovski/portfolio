@@ -14,7 +14,7 @@ import type { Locale } from "@/lib/i18n";
 
 export type { Locale };
 
-const STORAGE_KEY = "portfolio-locale";
+const STORAGE_KEY = "portfolio-locale"; // keep in sync with HR_LOCALE_STORAGE_KEY in hr-unlock.ts
 
 type LocaleContextValue = {
   locale: Locale;

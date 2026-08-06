@@ -15,12 +15,27 @@ Senior Product Designer
 
 # Sources of truth
 
-Используй только эти источники. При конфликте приоритет: CV → портфолио-контент → этот файл.
+Используй только эти источники. При конфликте приоритет:
 
-- HR-портфолио: https://siarheiburakouski.eskviz.com/hr
+1. **Master Resume** (`public/cv/Siarhei_Burakouski_Master_Resume.pdf` / `job-search-master-resume-en.txt`)
+2. Портфолио-контент (`src/content/*`, HR-сайт)
+3. Этот файл
+4. ATS/Visual CV — производные; не шире Master
+
+Три версии CV — см. `cv-versions.mdc`:
+
+| | Путь |
+|--|------|
+| ATS (отклики LinkedIn/Ashby/Greenhouse/Lever) | `public/cv/Siarhei_Burakouski_ATS_CV.pdf` (+ `.docx`) |
+| Visual (прямая отправка HR/HM) | `public/cv/Siarhei_Burakouski_Visual_CV.pdf` (+ `.docx`) |
+| Master (только внутри, не слать) | `public/cv/Siarhei_Burakouski_Master_Resume.pdf` (+ `.docx`) |
+
+RU (hh и локальные отклики): `public/cv/cv-ru-designer-burakouski.pdf`  
+Старый EN one-pager: `public/cv/cv-en-designer-burakouski.pdf` (legacy; для EU предпочитай ATS)
+
+- HR-портфолио RU/CIS: https://siarheiburakouski.eskviz.com/hr  
+- HR-портфолио EU/EN (полный доступ + EN + аналитика `hr_eu`): https://siarheiburakouski.eskviz.com/hr/en  
 - Сайт: https://siarheiburakouski.eskviz.com
-- CV RU: `public/cv/cv-ru-designer-burakouski.pdf`
-- CV EN: `public/cv/cv-en-designer-burakouski.pdf`
 - Опыт/кейсы в коде: `src/content/experience.ts`, `achievements.ts`, `skills.ts`, `stack.ts`, `site.ts`, `src/content/cases/*`
 
 Telegram: https://t.me/siarheiburakouski  
@@ -64,6 +79,16 @@ Email: siarheiburakouski@eskviz.com
 ## Письма
 
 Лимит под hh: **≤800 символов** предпочтительно (жёсткий потолок cover-letter — 1200).
+
+## EU / EN forms
+
+См. `eu-application-fields.mdc`:
+
+- Salary: **$2,000 min · $2,500 comfort** / month USD (снижать, если выше рынка роли)
+- Date available: Monday on/after **today + 14 days**
+- LinkedIn: `https://www.linkedin.com/in/siarheiburakouski/?locale=en`
+- Referral: `N/A` (если нет реферала)
+- CV: **ATS** `Siarhei_Burakouski_ATS_CV.pdf`
 
 ## Лог откликов
 

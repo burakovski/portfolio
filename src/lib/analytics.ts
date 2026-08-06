@@ -59,6 +59,7 @@ export const analyticsGoals = {
   telegramClick: "telegram_click",
   cvDownload: "cv_download",
   emailClick: "email_click",
+  /** Fired after /hr or /hr/en unlock landing; see `method` param. */
   hrUnlock: "hr_unlock",
 } as const;
 
@@ -87,8 +88,8 @@ export function trackEmailClick() {
   trackEvent(analyticsGoals.emailClick);
 }
 
-export function trackHrUnlock() {
+export function trackHrUnlock(method: "hr_link" | "hr_link_eu" = "hr_link") {
   trackEvent(analyticsGoals.hrUnlock, {
-    method: "hr_link",
+    method,
   });
 }

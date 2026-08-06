@@ -23,6 +23,9 @@
 # misc
 .DS_Store
 *.pem
+# Word lock files
+~/$*
+~$*
 
 # debug
 npm-debug.log*
