@@ -839,3 +839,24 @@ a {
   pointer-events: none;
 }
 
+/* Mobile: SVG displacement filters are a major scroll jank source */
+@media (max-width: 899px), (pointer: coarse) {
+  .cases-showcase__peel [data-warping="1"],
+  .cases-showcase__chroma--r,
+  .cases-showcase__chroma--b {
+    filter: none;
+  }
+
+  .cases-showcase__chroma {
+    display: none;
+  }
+
+  .cases-showcase__grain {
+    display: none;
+  }
+
+  .cases-showcase__peel {
+    will-change: auto;
+  }
+}
+

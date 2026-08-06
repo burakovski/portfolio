@@ -68,15 +68,18 @@ function lastSegmentShrink(local: number) {
 
 function readProgress(panel: HTMLElement): number {
   if (window.matchMedia(MOBILE_MQ).matches) {
-    const max = Math.max(1, panel.offsetHeight - window.innerHeight);
-    return clamp(-panel.getBoundingClientRect().top / max);
+    // Layout viewport height — more stable than innerHeight when the URL bar toggles
+    const vh = document.documentElement.clientHeight || window.innerHeight;
+    const max = Math.max(1, panel.offsetHeight - vh);
+    const top = panel.getBoundingClientRect().top + window.scrollY;
+    return clamp((window.scrollY - top) / max);
   }
   const max = panel.scrollHeight - panel.clientHeight;
   return max > 0 ? clamp(panel.scrollTop / max) : 0;
 }
 
 /** Одна плавная sine-волна + гармоника (liquid), снизу вверх */
-function liquidWaveClip(peel: number, timeSec: number): string {
+function liquidWaveClip(peel: number, timeSec: number, points = WAVE_POINTS): string {
   const y0 = 100 - peel * 100;
   // Шире и мягче гребень; amp растёт быстрее на старте (sqrt), чтобы не было «плоского ножа»
   const envelope = Math.sin(Math.PI * peel);
@@ -85,8 +88,8 @@ function liquidWaveClip(peel: number, timeSec: number): string {
   const phase = timeSec * 1.35;
   const pts: string[] = ["0% 0%", "100% 0%"];
 
-  for (let i = WAVE_POINTS; i >= 0; i--) {
-    const u = i / WAVE_POINTS;
+  for (let i = points; i >= 0; i--) {
+    const u = i / points;
     const x = u * 100;
     const w =
       Math.sin(u * Math.PI * 2 + phase) * amp +
@@ -206,12 +209,17 @@ export function CasesShowcase() {
   useEffect(() => {
     const panel = document.getElementById("cases");
     if (!panel) return;
+    if (!casesInView) return;
 
     panel.classList.remove("panel--fit");
 
+    const mobile = window.matchMedia(MOBILE_MQ).matches;
     let raf = 0;
     let lastSent = "";
-    const PROGRESS_LERP = reduceMotion ? 1 : 0.16;
+    // Mobile: no lerp — sticky scroll + smoothing = jitter with URL-bar resize
+    const PROGRESS_LERP = reduceMotion || mobile ? 1 : 0.16;
+    const wavePoints = mobile ? 28 : WAVE_POINTS;
+    const phasePrecision = mobile ? 2 : 3;
 
     /**
      * Полоски = просмотр кейса после fullscreen.
@@ -241,6 +249,9 @@ export function CasesShowcase() {
         el.style.transform = `scaleX(${fill})`;
       }
     };
+
+    // Sync immediately when re-entering view
+    displayProgress.current = readProgress(panel);
 
     const tick = (now: number) => {
       if (navigatingRef.current) {
@@ -382,7 +393,7 @@ export function CasesShowcase() {
         if (peel >= 0.999) {
           peelEl.style.clipPath = "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)";
         } else if (peel > 0.001) {
-          peelEl.style.clipPath = liquidWaveClip(peel, now / 1000);
+          peelEl.style.clipPath = liquidWaveClip(peel, now / 1000, wavePoints);
         } else {
           peelEl.style.clipPath = "none";
         }
@@ -424,7 +435,7 @@ export function CasesShowcase() {
         waving: waving.current || now < peelHoldUntil.current,
       };
       // peel НЕ в ключе — иначе сотни setState и скачки волны
-      const key = `${next.index}|${next.underIndex}|${next.introLift.toFixed(3)}|${next.expand.toFixed(3)}|${next.coverScale.toFixed(4)}|${next.underScale.toFixed(4)}|${next.waving}`;
+      const key = `${next.index}|${next.underIndex}|${next.introLift.toFixed(phasePrecision)}|${next.expand.toFixed(phasePrecision)}|${next.coverScale.toFixed(4)}|${next.underScale.toFixed(4)}|${next.waving}`;
       if (key !== lastSent) {
         lastSent = key;
         setPhase(next);
@@ -436,7 +447,7 @@ export function CasesShowcase() {
     raf = requestAnimationFrame(tick);
 
     return () => cancelAnimationFrame(raf);
-  }, [count, reduceMotion]);
+  }, [count, reduceMotion, casesInView]);
 
   const current = showcaseCases[phase.index]!;
   const under = showcaseCases[phase.underIndex]!;

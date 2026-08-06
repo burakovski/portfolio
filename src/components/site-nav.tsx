@@ -24,12 +24,17 @@ function linkFillRatio(nav: HTMLElement, id: string): number {
   return Math.min(1, Math.max(0, (linkRect.right - navRect.left) / navRect.width));
 }
 
+const MOBILE_MQ = "(max-width: 899px)";
+
 export function SiteNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState("hero");
+  /** Mobile: hide after past hero when scrolling down; show on scroll up */
+  const [navHidden, setNavHidden] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
+  const lastScrollY = useRef(0);
   const home = pathname === "/";
   const { locale } = useLocale();
   const chrome = navChrome[locale];
@@ -97,6 +102,60 @@ export function SiteNav() {
     };
   }, [open]);
 
+  useEffect(() => {
+    const mq = window.matchMedia(MOBILE_MQ);
+    lastScrollY.current = window.scrollY;
+
+    const onScroll = () => {
+      if (!mq.matches || open) {
+        setNavHidden(false);
+        lastScrollY.current = window.scrollY;
+        return;
+      }
+
+      const y = window.scrollY;
+      const delta = y - lastScrollY.current;
+
+      if (!home) {
+        if (y < 24) {
+          setNavHidden(false);
+        } else if (delta > 6) {
+          setNavHidden(true);
+        } else if (delta < -6) {
+          setNavHidden(false);
+        }
+      } else {
+        const hero = document.getElementById("hero");
+        const pastHero = hero
+          ? hero.getBoundingClientRect().bottom <= 8
+          : y > window.innerHeight * 0.85;
+
+        if (!pastHero) {
+          setNavHidden(false);
+        } else if (delta > 6) {
+          setNavHidden(true);
+        } else if (delta < -6) {
+          setNavHidden(false);
+        }
+      }
+
+      lastScrollY.current = y;
+    };
+
+    const onMq = () => {
+      if (!mq.matches) setNavHidden(false);
+      onScroll();
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    mq.addEventListener("change", onMq);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      mq.removeEventListener("change", onMq);
+    };
+  }, [open, home, pathname]);
+
   const close = () => setOpen(false);
 
   const goHomeSection = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -107,8 +166,15 @@ export function SiteNav() {
     gotoPortfolioPanel(id);
   };
 
+  const hideChrome = navHidden && !open;
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-transform duration-300 ease-out",
+        hideChrome ? "-translate-y-full" : "translate-y-0",
+      )}
+    >
       <div
         className={cn(
           "relative z-[60] flex items-center justify-between px-4 py-4 sm:px-6 lg:px-8",
