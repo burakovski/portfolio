@@ -10,8 +10,8 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/siarheiburakouski",
   behance: "https://www.behance.net/burakovskidf84",
   dribbble: "https://dribbble.com/siarheiburakouski",
-  cvRu: "/cv/cv-ru-product-designer-siarhei-burakouski.pdf",
-  cvEng: "/cv/cv-eng-product-designer-siarhei-burakouski.pdf",
+  cvRu: "/cv/cv-ru-designer-burakouski.pdf",
+  cvEng: "/cv/cv-en-designer-burakouski.pdf",
   figmaDemo:
     "https://www.figma.com/design/YneDBlKoN6cielAvOmh16L/%F0%9F%8F%A0-Casa-Feliz-%C2%B7-UI-design?node-id=3387-56829",
 } as const;
@@ -92,7 +92,7 @@ export const aboutLinks: Localized<readonly AboutLink[]> = {
     { label: "Навыки", href: "/skills" },
     {
       label: "Скачать CV",
-      href: "/cv/cv-ru-product-designer-siarhei-burakouski.pdf",
+      href: "/cv/cv-ru-designer-burakouski.pdf",
       download: true,
     },
   ],
@@ -103,7 +103,7 @@ export const aboutLinks: Localized<readonly AboutLink[]> = {
     { label: "Skills", href: "/skills" },
     {
       label: "Download CV",
-      href: "/cv/cv-eng-product-designer-siarhei-burakouski.pdf",
+      href: "/cv/cv-en-designer-burakouski.pdf",
       download: true,
     },
   ],

@@ -16,8 +16,8 @@ export function CvDownloadLink({ className, children, onClick }: Props) {
   const label = children ?? navChrome[locale].downloadCv;
   const fileName =
     locale === "en"
-      ? "cv-eng-product-designer-siarhei-burakouski.pdf"
-      : "cv-ru-product-designer-siarhei-burakouski.pdf";
+      ? "cv-en-designer-burakouski.pdf"
+      : "cv-ru-designer-burakouski.pdf";
 
   return (
     <a

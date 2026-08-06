@@ -107,66 +107,39 @@ export const experience: Localized<ExperienceItem[]> = {
       ],
     },
     {
-      id: "dreamsoft-lead",
-      period: "Авг 2022 — Июн 2023",
-      role: "Product Designer · Team Lead",
+      id: "dreamsoft-2021-2023",
+      period: "Дек 2021 — Июн 2023",
+      role: "Product Designer",
       company: "DreamSoft",
-      employment: "Full-time · Remote · Belarus",
-      note: "Дополнительно: дизайн-система на MUI, выстроен процесс и 1:1, подготовка mid-дизайнеров.",
+      employment: "Full-time · Remote · Belarus · 1 год 6 мес",
+      note: "Выстроил дизайн-процесс в компании; подготовил двух старших дизайнеров; лидирование трёх дизайнеров.",
       projects: [
         {
           name: "Эльдорадо",
           domain: "Retail, Mobile",
           description:
-            "Редизайн mobile-приложения для продавцов сети — новые фичи подбора и выдачи товаров.",
-          result: "−15% времени подбора, запуск в 230+ магазинах",
+            "Редизайн мобильного приложения для продавцов сети с новыми фичами подбора и выдачи товаров.",
+          result: "−15% времени подбора и выдачи клиентам",
           link: "/cases/eldorado",
         },
         {
           name: "М.Видео",
           domain: "Retail",
-          description: "Веб-сервис главной кассы на готовой библиотеке компонентов.",
+          description:
+            "Веб-сервис главной кассы сети на готовой библиотеке компонентов.",
         },
         {
           name: "ERP/CRM коворкингов",
           domain: "0→1",
-          description: "Автоматизация работы коворкингов с нуля.",
-        },
-      ],
-    },
-    {
-      id: "dreamsoft-ux",
-      period: "Дек 2021 — Авг 2022",
-      role: "UX/UI Designer",
-      company: "DreamSoft",
-      employment: "Full-time · Remote · Belarus",
-      projects: [
-        {
-          name: "FTR.Dealing",
-          domain: "FinTech, Trading Terminal",
           description:
-            "E2E дизайн торгового терминала (мониторы, блоттер, чаты) — альтернатива Refinitiv/Bloomberg.",
+            "С нуля ERP/CRM для автоматизации работы коворкингов.",
         },
         {
-          name: "Сеть фитнес-центров",
-          domain: "Web/Mobile",
-          description: "Дизайн продукта для сети.",
-        },
-        {
-          name: "Внутренний hiring-инструмент",
-          description: "~+30% скорости обработки HR-данных.",
+          name: "Библиотека компонентов",
+          domain: "Design System · MUI",
+          description: "Библиотека компонентов на основе MUI.",
         },
       ],
-    },
-    {
-      id: "dreamsoft-bsa",
-      period: "Сен 2021 — Дек 2021",
-      role: "Business System Analyst",
-      company: "DreamSoft",
-      employment: "Belarus",
-      intro:
-        "ТЗ, концепты, инструкции; моделирование процессов и прототипирование. Описание структур БД и GET/POST контрактов для интеграций.",
-      projects: [],
     },
     {
       id: "carbon-games",
@@ -282,66 +255,39 @@ export const experience: Localized<ExperienceItem[]> = {
       ],
     },
     {
-      id: "dreamsoft-lead",
-      period: "Aug 2022 — Jun 2023",
-      role: "Product Designer · Team Lead",
+      id: "dreamsoft-2021-2023",
+      period: "Dec 2021 — Jun 2023",
+      role: "Product Designer",
       company: "DreamSoft",
-      employment: "Full-time · Remote · Belarus",
-      note: "Also: MUI design system, process and 1:1s, mentoring mid designers.",
+      employment: "Full-time · Remote · Belarus · 1 yr 6 mo",
+      note: "Built the company design process; mentored two senior designers; led a team of three designers.",
       projects: [
         {
           name: "Eldorado",
           domain: "Retail, Mobile",
           description:
-            "Mobile redesign for store associates — new picking and fulfillment features.",
-          result: "−15% pick time, rolled out to 230+ stores",
+            "Mobile redesign for store associates with new picking and fulfillment features.",
+          result: "−15% pick & handoff time to customers",
           link: "/cases/eldorado",
         },
         {
           name: "M.Video",
           domain: "Retail",
-          description: "Main-checkout web service on an existing component library.",
+          description:
+            "Main-checkout web service for the chain on an existing component library.",
         },
         {
           name: "Coworking ERP/CRM",
           domain: "0→1",
-          description: "Coworking operations automation from scratch.",
-        },
-      ],
-    },
-    {
-      id: "dreamsoft-ux",
-      period: "Dec 2021 — Aug 2022",
-      role: "UX/UI Designer",
-      company: "DreamSoft",
-      employment: "Full-time · Remote · Belarus",
-      projects: [
-        {
-          name: "FTR.Dealing",
-          domain: "FinTech, Trading Terminal",
           description:
-            "E2E trading terminal design (monitors, blotter, chats) — Refinitiv/Bloomberg alternative.",
+            "ERP/CRM for coworking operations automation from scratch.",
         },
         {
-          name: "Fitness chain",
-          domain: "Web/Mobile",
-          description: "Product design for a fitness network.",
-        },
-        {
-          name: "Internal hiring tool",
-          description: "~+30% HR data processing speed.",
+          name: "Component library",
+          domain: "Design System · MUI",
+          description: "Component library based on MUI.",
         },
       ],
-    },
-    {
-      id: "dreamsoft-bsa",
-      period: "Sep 2021 — Dec 2021",
-      role: "Business System Analyst",
-      company: "DreamSoft",
-      employment: "Belarus",
-      intro:
-        "Specs, concepts, guides; process modeling and prototyping. DB structures and GET/POST contracts for integrations.",
-      projects: [],
     },
     {
       id: "carbon-games",
