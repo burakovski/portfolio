@@ -217,15 +217,8 @@ export function ProcessPanel() {
             {examples.map((ex) => {
               const external = ex.href.startsWith("http");
               const key = `${ex.tag}-${ex.title}`;
-              const locked =
-                external &&
-                !hasAccess &&
-                ex.title !== "Design System" &&
-                (ex.tag === "Google Sheets" ||
-                  ex.tag === "Figma Slides" ||
-                  ex.tag === "Figma Jam" ||
-                  ex.tag === "Figma");
-              if (locked) {
+              // Same gate as /hr cookie — all external artifacts locked without access
+              if (external && !hasAccess) {
                 return (
                   <button
                     key={key}

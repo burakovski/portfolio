@@ -19,14 +19,14 @@ export function RequestAccessModal({
     locale === "en"
       ? {
           title: "Access is limited",
-          lead: "Write me on Telegram or by email — I will grant access for full case viewing",
+          lead: "Write me on Telegram or by email — I'll send a link with full access to cases and process artifacts",
           telegramBtn: "write in telegram",
           emailBtn: "write on email",
           close: "Close",
         }
       : {
           title: "Доступ ограничен",
-          lead: "Напишите мне в Telegram или на почту — я открою доступ для просмотра всех секций кейсов",
+          lead: "Напишите мне в Telegram или на почту — пришлю ссылку с полным доступом к кейсам и артефактам процесса",
           telegramBtn: "написать в telegram",
           emailBtn: "написать на почту",
           close: "Закрыть",
