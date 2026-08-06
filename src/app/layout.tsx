@@ -47,7 +47,8 @@ export const metadata: Metadata = {
     siteName: site.name,
     images: [
       {
-        url: "/og.png",
+        // ?v= busts Telegram/social preview cache after CORP fix
+        url: "/og.png?v=2",
         width: 2400,
         height: 1260,
         alt: siteMeta.title,
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteMeta.title,
     description: siteMeta.description,
-    images: ["/og.png"],
+    images: ["/og.png?v=2"],
   },
   icons: {
     icon: [
