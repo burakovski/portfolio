@@ -16,15 +16,19 @@ export function hasHrAccessCookie() {
   return readCookie(HR_ACCESS_COOKIE) === "1";
 }
 
+/**
+ * Cookie-gated HR access. Starts locked; cookie read only after mount
+ * so social/UTM links never flash unlocked content.
+ */
 export function useHrAccess() {
-  const [access, setAccess] = useState(() => hasHrAccessCookie());
+  const [access, setAccess] = useState(false);
 
   useEffect(() => {
     const check = () => setAccess(hasHrAccessCookie());
+    check();
     window.addEventListener("focus", check);
     return () => window.removeEventListener("focus", check);
   }, []);
 
   return access;
 }
-
