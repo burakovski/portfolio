@@ -23,8 +23,29 @@ npm run dev
 
 ## Материалы
 
-- CV: `public/cv/`
+- CV: `public/cv/` (`cv-ru-designer-burakouski.pdf`, `cv-en-designer-burakouski.pdf`)
+- HR-доступ к сайту: [https://siarheiburakouski.eskviz.com/hr](https://siarheiburakouski.eskviz.com/hr)
 - Плейсхолдеры: `public/media/placeholders/`
+
+## Поиск работы (Cursor rules)
+
+Правила в `.cursor/rules/` — агент читает их в этом репо. Контекст и лог откликов: `job-search-context.md`.
+
+| Файл | Зачем |
+|------|--------|
+| `candidate-profile.mdc` | Профиль только из CV/сайта + prefs (remote, ТК/ГПХ, blacklist) |
+| `vacancy-analysis.mdc` | Match Score, фильтры отклика, форматы ответа |
+| `vacancy-search.mdc` | White/black list отраслей при самостоятельном поиске |
+| `cover-letter.mdc` | Сопроводительные (≤800 символов под hh) |
+
+### Как пользоваться в чате
+
+1. **Разобрать ссылки** — вставь URL hh (или текст JD). Ответ по умолчанию: таблица (Match · отклик · комментарий) + письма только для «да» / «да*».
+2. **Подробный разбор** — напиши «подробнее» (по одной или всем из батча): критерии, HR-риски, почему Match.
+3. **Найти вакансии** — «найди вакансии …» (домен, город, Senior и т.д.). Агент идёт по white list, режет black list, считает Match, сортирует, отдаёт ту же таблицу.
+4. **Лог** — после отклика можно попросить дописать строку в `job-search-context.md`.
+
+Жёсткие фильтры отклика: нужна удалёнка (remote/hybrid); ок ТК РБ / ТК РФ / ГПХ; вилку ЗП пока не смотрим; skip — казино/ставки, gamedev, comm/marketing design и остальной black list из `vacancy-search.mdc`.
 
 ## Источники копирайта
 

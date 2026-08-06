@@ -1,31 +1,61 @@
 # Job Search Context
 
+## Agent rules (Cursor)
+
+- `.cursor/rules/candidate-profile.mdc` — профиль (CV + портфолио + apply prefs)
+- `.cursor/rules/vacancy-analysis.mdc` — Match + режимы ответа
+- `.cursor/rules/vacancy-search.mdc` — white/black list при самостоятельном поиске
+- `.cursor/rules/cover-letter.mdc` — письма (только если отклик да)
+
+### Ответ на ссылки hh (default)
+
+Только таблица: компания/роль · ссылка · Match · отклик · комментарий → ниже письма для «да»/«да*».  
+Подробный разбор — только если пользователь пишет «подробнее».
+
+### Scoring lessons (2026-08)
+- Fit на вакансию ≠ сила профиля.
+- Domain ≠ платформа (mobile ≠ social; FinTech ≠ BNPL; CRM ≠ PropTech).
+- AI/Lead не в JD → 45–60%, не 90%+.
+- DS не 100% без знания их kit.
+- Org risks (декрет, Framer must-have) режут ⭐ отдельно от skill %.
+- В письме: один главный крючок (KIT / PayDala / Carbon+Eldorado / DS).
+
+## Apply preferences
+
+- ЗП: вилку пока не фильтруем
+- Формат: только remote или hybrid (есть удалёнка); office-only → нет
+- Оформление: ТК РБ / ТК РФ / ГПХ; декрет → да*
+- Blacklist: полный список в `.cursor/rules/vacancy-search.mdc` (iGaming, gamedev, marketing/comm design, motion-as-main, agency production, crypto, adult, MLM, outstaff)
+- Письма: ≤800 символов
+- Поиск: white list ⭐⭐⭐⭐⭐ → ⭐⭐⭐⭐ → ⭐⭐⭐ только при высоком Match
+
+## Лог откликов
+
+| Дата | Вакансия | Ссылка | Match | Статус |
+|------|----------|--------|-------|--------|
+| | | | | |
+
 ## Positioning
 
-- Product Designer (Senior), сильный фокус на web/mobile продуктах и сложных интерфейсах.
-- Домены: CRM, FinTech, SaaS, B2B/B2E, operational products.
-- Формат работы: E2E, от discovery и валидации гипотез до релиза и масштабирования решения.
+Senior Product Designer · E2E · CRM/ERP, FinTech, B2B SaaS, AI/RAG, Manufacturing, LegalTech, Retail ops.
 
-## Core Proof Points
+## Proof points
 
-- 30+ реализованных проектов.
-- Редизайн и запуск retail-продукта в 230+ магазинах.
-- 0→1 разработка B2B SaaS с mobile-first подходом.
-- MVP AI-ассистента (OnticoGPT) за 6 месяцев.
-- Менторство и обучение дизайнеров с последующим трудоустройством выпускников.
+- 30+ проектов
+- OnticoGPT: MVP 6 мес, 500+ users, 1500+ запросов, retention 10,6%
+- Floks: 0→1, 2 завода, +5%; Team Lead
+- Эльдорадо: −15% подбор/выдача
+- CRM KIT: +30–40% throughput
+- Dubai Expo 2022 — 1 место
 
-## Priority Targets (to уточнить/обновить)
+## Gaps
 
-- Product Designer / Senior Product Designer.
-- Lead Product Designer (для команд с сильной продуктовой зрелостью).
-- Продуктовые компании: B2B SaaS, FinTech, DevTools, AI products.
+Нет SQL / Amplitude / Mixpanel / GA · нет явного A/B · English B2 · Hiring не заявлен · Framer нет
 
-## Contact Channels
+## Priority targets
 
-- Telegram: primary CTA.
-- LinkedIn: `https://www.linkedin.com/in/siarheiburakouski`
-- CV: использовать актуальную версию в откликах и на сайте.
+Product / Senior Product Designer · Lead только при зрелой команде · B2B SaaS, FinTech, AI, CRM/ERP
 
-## Working Notes
+## Contact
 
-- Этот файл обновляется в процессе поиска работы: статусы откликов, гипотезы по позиционированию, адаптация кейсов под вакансии.
+Telegram https://t.me/siarheiburakouski · LinkedIn · siarheiburakouski@eskviz.com

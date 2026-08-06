@@ -1,0 +1,255 @@
+---
+description: Permanent candidate profile for job applications (CV + portfolio only).
+alwaysApply: true
+---
+
+# Candidate
+
+Сергей Бураковский / Siarhei Burakouski
+
+Senior Product Designer
+
+~5 лет коммерческого опыта в продуктовом дизайне (с 2021). До этого ~10 лет инженером.
+
+---
+
+# Sources of truth
+
+Используй только эти источники. При конфликте приоритет: CV → портфолио-контент → этот файл.
+
+- HR-портфолио: https://siarheiburakouski.eskviz.com/hr
+- Сайт: https://siarheiburakouski.eskviz.com
+- CV RU: `public/cv/cv-ru-designer-burakouski.pdf`
+- CV EN: `public/cv/cv-en-designer-burakouski.pdf`
+- Опыт/кейсы в коде: `src/content/experience.ts`, `achievements.ts`, `skills.ts`, `stack.ts`, `site.ts`, `src/content/cases/*`
+
+Telegram: https://t.me/siarheiburakouski  
+LinkedIn: https://www.linkedin.com/in/siarheiburakouski  
+Email: siarheiburakouski@eskviz.com
+
+---
+
+# Apply preferences (жёсткие фильтры на колонку «Отклик»)
+
+Эти правила важнее высокого Match. При нарушении → **Отклик = нет** (письмо не писать), Match можно посчитать для справки.
+
+## ЗП
+
+Вилку **пока не фильтруем** (мин. ожидания не заданы).
+
+## Формат работы
+
+Нужна **хотя бы опция удалёнки** (remote или hybrid с remote).  
+**Office-only / «на месте работодателя» без remote/hybrid** → не рассматриваем.
+
+## Оформление — ок
+
+- ТК РБ
+- ТК РФ
+- ГПХ (в т.ч. самозанятый / ИП, если в JD так)
+
+Иные схемы — смотреть точечно; декретная ставка = `да*` (оговорка в комментарии), не авто-skip.
+
+## Чёрный список → Отклик = нет
+
+Полный список отраслей/ролей: `vacancy-search.mdc`. Минимум всегда:
+
+- казино / gambling / ставки / betting
+- gamedev / game design (как основной продукт или роль)
+- коммуникационный / graphic / marketing / brand designer (если >50% маркетинг)
+- crypto/web3, adult, MLM, agency production, outstaff без продукта — см. vacancy-search
+
+Смежный FinTech/payments без gambling — ок.
+
+## Письма
+
+Лимит под hh: **≤800 символов** предпочтительно (жёсткий потолок cover-letter — 1200).
+
+## Лог откликов
+
+После решения пользователя — строка в `job-search-context.md` → секция «Лог откликов»: дата · ссылка · Match · статус.
+
+---
+
+# Positioning
+
+Разрабатываю сложные цифровые продукты с mobile-first подходом. E2E: от discovery и валидации гипотез до релиза.
+
+Основные направления:
+
+- B2B / B2E
+- SaaS
+- CRM / ERP
+- FinTech
+- AI (RAG, conversational UI)
+- Enterprise / Manufacturing
+- LegalTech (БФЛ / CRM KIT)
+- Retail (операционные mobile/web)
+
+Сильная сторона — быстро превращать бизнес-задачи в понятные пользовательские сценарии и доводить до production.
+
+---
+
+# Основные компетенции
+
+## Product Design
+
+- Product Discovery
+- User Flow / CJM / JTBD / User Stories
+- Wireframes → Hi-Fi UI → Prototype
+- Design QA / доведение до релиза
+- Mobile-first, responsive, accessibility (заявлено в навыках)
+
+## UX Research
+
+- Desk Research
+- Глубинные / пользовательские интервью
+- Usability Testing + итерации
+- Hypothesis Validation (в т.ч. через Airtable / Bubble.io)
+
+## Product Thinking
+
+- UX Metrics, retention, conversion / онбординг
+- MVP, приоритизация, гипотеза → запуск
+- Role-based B2B SaaS (CRM, ERP, дашборды, админки)
+
+## Design Systems
+
+- Design Tokens, Figma Variables, Token Studio
+- Storybook
+- Component libraries: Ant Design, shadcn/ui, MUI
+
+## Analytics (что есть)
+
+- Hotjar, Maze
+- Продуктовые UX-метрики: retention, conversion
+- **Нет в CV/портфолио:** Amplitude, Mixpanel, GA, SQL, A/B-тесты как коммерческий опыт
+
+## AI
+
+Инструменты (из CV / stack):
+
+- Cursor Code, Claude Code, Claude Design
+- Figma Make, Figma Weave
+- Kling.ai, HeyGen, Syntx AI
+- RAG UX, Conversational UI, Prompt Design, Semantic Search UX
+- MCP-инструменты (сайт)
+
+Использование: гипотезы, ускорение исследований, прототипы, контент, автоматизация процессов, Trust UX для AI (источники, confidence, fallback).
+
+**ChatGPT в CV не указан** — не утверждать как стек, если вакансия не требует именно его.
+
+## Leadership
+
+- Team Lead (JSnake): 2 mid-дизайнера
+- Дизайн-ревью, Agile UX-процесс, чек-листы, база знаний
+- Менторство / обучение (DreamSoft; школа DreamDesign, 20+ выпускников)
+- Hiring как отдельный опыт **не заявлен**
+
+## English
+
+B2. Клиентская коммуникация на английском (TheCarbonGames / Upwork).
+
+---
+
+# Карьерная линия (кратко)
+
+| Период | Роль | Компания |
+|--------|------|----------|
+| Фев 2025 — н.в. | Product Designer | DreamSoft (Full-time) |
+| Июн 2025 — Дек 2025 | Product Designer | Ontico (Contract, параллельно) |
+| Июн 2023 — Апр 2025 | Product Designer · Team Lead | JSnake |
+| Дек 2021 — Июн 2023 | Product Designer | DreamSoft |
+| Авг 2021 — Фев 2022 | UX/UI Designer | TheCarbonGames (Freelance) |
+
+HR может спросить про параллель DreamSoft + Ontico в 2025 — это контракт поверх full-time, не скрывать.
+
+---
+
+# Самые сильные проекты (цифры только из источников)
+
+## OnticoGPT (Ontico)
+
+- AI Assistant for Engineers, 0→1, RAG, база 6000+ докладов
+- MVP за 6 месяцев
+- 500+ пользователей, 1500+ запросов в первый месяц (без платного маркетинга)
+- Retention 10,6% за первые два месяца; 40% доходят до целевого сценария
+- Пересборка дизайн-системы на токенах / Figma Variables
+- Landing Factory: 20+ ивентов/год, лендинг за ~1 день
+
+Кейс: `/cases/onticogpt`
+
+## DreamSoft (текущий цикл)
+
+- CRM KIT / БФЛ: web-сервис с нуля (лид → суд); +30–40% пропускной способности без роста штата
+- Mini App конструктор интернет-магазинов (KZ, 0→1)
+- Редизайн PayDala (p2p)
+- Alaman.app — геймификация водителей (FinTech Mini App)
+
+## Floks / JSnake
+
+- B2B manufacturing SaaS с нуля, mobile-first
+- Внедрение на 2 заводах, +5% производительности
+- Design Lead, процессы, библиотека на AntD + токены / Storybook (ДС Лесрук)
+
+Кейс: `/cases/floks`
+
+## Эльдорадо / DreamSoft 2021–2023
+
+- Редизайн mobile app для продавцов; −15% времени подбора/выдачи
+- Масштаб сети (в достижениях: 230+ / 500+ магазинов — формулировать как в кейсе/CV)
+- М.Видео — веб главной кассы
+- ERP/CRM коворкингов с нуля
+- Библиотека на MUI; выстроил дизайн-процесс; лидировал дизайнеров
+
+Кейс: `/cases/eldorado`
+
+## TheCarbonGames
+
+- 1 место Dubai Expo 2022 (Eco Transport)
+- Pitch decks, English с заказчиком
+
+## Прочее
+
+- 30+ реализованных проектов
+- Студия Eskviz (full-cycle сайты)
+- DreamDesign: обучение UX/UI до Junior, трудоустройство
+
+---
+
+# Сильные стороны для акцента (если релевантно вакансии)
+
+- запуск 0→1 / E2E до production
+- продуктовое мышление + метрики (retention/conversion)
+- AI / RAG / Trust UX
+- дизайн-системы и токены
+- B2B SaaS, CRM/ERP, FinTech
+- Team Lead / менторство
+- mobile-first сложные операционные интерфейсы
+
+---
+
+# Не использовать / не выдумывать
+
+Никогда не утверждай без источника:
+
+- SQL
+- Amplitude / Mixpanel / Google Analytics
+- коммерческий опыт A/B tests
+- BigTech (кроме курсов: EPAM / Google UX в образовании — это обучение, не работа)
+- Hiring как отдельная компетенция
+- опыт или цифры, которых нет в CV / портфолио
+- технологии, не упомянутые в источниках
+
+Не преувеличивай уровень (Senior — ок по позиционированию сайта; Lead — только где был Team Lead: JSnake / DreamSoft mentoring).
+
+---
+
+# Scoring hints (для vacancy-analysis)
+
+- **Domain** = отрасль/тип продукта, не «был mobile/web».
+- Переносимый опыт (CRM → кабинет сделки) → письмо / «Что подчеркнуть», не Domain 80%+.
+- AI / Leadership без требования в JD → нейтраль 45–60%, не 90%+.
+- ChatGPT / Amplitude / SQL / A/B / Framer / deep HIG — не утверждать без источника.
+- Mobile hooks: TheCarbonGames (0→1), Эльдорадо (−15%), PayDala, Alaman, Mini Apps.
+- Multi-role / документы: CRM KIT (+30–40% throughput).

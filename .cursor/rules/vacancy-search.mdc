@@ -1,0 +1,101 @@
+---
+description: Vacancy search — industry white/black lists and ranking when agent finds jobs.
+alwaysApply: true
+---
+
+# Vacancy search (когда пользователь просит найти вакансии)
+
+Использовать вместе с `candidate-profile.mdc` (prefs + профиль) и `vacancy-analysis.mdc` (Match + формат ответа).
+
+Даже при высоком Match **Black List → не включать** в подборку (кроме явного запроса пользователя).
+
+Если отрасль неясна — не исключай сразу: изучи продукт, сайт, JD.
+
+---
+
+# Алгоритм
+
+1. Искать в White List отраслях (сначала ⭐⭐⭐⭐⭐).
+2. Сверить с профилем и допустимыми задачами.
+3. Исключить Black List.
+4. Применить Apply preferences (remote, оформление…).
+5. Посчитать Match.
+6. Отсортировать: industry priority → Match → org fit.
+7. Выдать default-формат из `vacancy-analysis.mdc` (таблица + письма для да/да*).
+
+---
+
+# White List
+
+## ⭐⭐⭐⭐⭐ высший
+
+B2B SaaS · Enterprise · CRM · ERP · AI Products / Assistants · FinTech · LegalTech · HRTech · Internal Tools · Workflow / Business Automation · Productivity Tools · Data / Analytics Platforms · Cloud Platforms · Developer Tools
+
+## ⭐⭐⭐⭐ высокий
+
+PropTech · RetailTech · MedTech · HealthTech · EdTech · Logistics · Mobility · E-commerce · Marketplace · MarTech · Cybersecurity · GovTech
+
+## ⭐⭐⭐ средний
+
+Consumer Products · Social Apps · Creator Economy · Media · Travel · Hospitality · FoodTech · Delivery  
+
+→ в подборку **только при высоком Match** (ориентир ≥80%, или ≥75% + сильный task-fit).
+
+---
+
+# Допустимые продуктовые задачи (буст)
+
+Сложные web · B2B/B2E · CRM/ERP · кабинеты · internal systems · DS · Discovery · User Flow · метрики · улучшение / запуск продукта · связка PM+dev · UX Research · CJM · AI-продукты · платформы · workflow / автоматизация.
+
+---
+
+# Black List (не показывать)
+
+## iGaming / Gambling
+
+Online Casino · Gambling · iGaming · Betting · Sportsbook · Poker · Slots · Casino · Fantasy Sports · Sweepstakes · ставки / букмекеры
+
+## Game Development
+
+Mobile/PC/Console/Browser Games · Game Studio/Publisher  
+
+Роли: Game Designer · Game UI/UX · Level · Economy · LiveOps · Monetization Designer
+
+## Marketing Design
+
+Graphic · Marketing · Brand · Communication · Creative · Visual Designer — если **>50%** задач = маркетинг-материалы.
+
+## Motion / Video / 3D
+
+Motion · 3D · VFX · Animator · Video — если это **основная** работа.
+
+## Agency Production
+
+Поток: лендинги · корпсайты · презентации · баннеры · email · рекламные креативы · полиграфия · SMM-оформление.  
+
+Исключение: полноценный long-term product на одном цифровом продукте.
+
+## Crypto / Web3
+
+Exchange · DeFi · NFT · Memecoin · Token Launch · ICO · Web3 Gambling — по умолчанию нет; только по явному запросу.
+
+## Adult
+
+Adult Entertainment · Porn · Webcam · Dating 18+ · Erotic Content
+
+## MLM / инфобиз без продукта
+
+Сетевой маркетинг · пирамиды · «инвестклубы» · «пассивный доход» · криптообучение · инфобизнес без своего продукта
+
+## Outstaff без продукта
+
+Продажа часов · чистый аутсорс · нет своего продукта · прыжки между клиентами.  
+
+Исключение: долгая работа внутри одной продуктовой команды.
+
+---
+
+# Связь с Apply preferences
+
+Black list здесь ⊇ prefs в `candidate-profile.mdc` (казино, ставки, gamedev, communication designer).  
+При конфликте — **более строгий** запрет побеждает.
