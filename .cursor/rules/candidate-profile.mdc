@@ -54,8 +54,30 @@ Email: siarheiburakouski@eskviz.com
 
 ## Формат работы
 
-Нужна **хотя бы опция удалёнки** (remote или hybrid с remote).  
-**Office-only / «на месте работодателя» без remote/hybrid** → не рассматриваем.
+**Только remote** (удалёнка из Беларуси).  
+**Hybrid / office-only / «на месте работодателя»** → **Отклик = нет**.
+
+В письмах, комментариях и Quick copy **запрещено** писать, что кандидат открыт к hybrid / офису / reloc («open to hybrid», «remote or hybrid», «готов к офису» и т.п.).
+
+### Hybrid / офис
+
+- Любой **hybrid** (в т.ч. «remote or hybrid» без чистого remote-from-BY) → **нет**.
+- Hybrid-хабы abroad (Tbilisi, Limassol, London, Warsaw…) → **нет**.
+
+### Локация в ATS-форме (жёстко)
+
+База: **Беларусь, remote**. **Релокейт не рассматриваем** (пока пользователь явно не сказал иначе).
+
+Если в форме обязательное поле вроде **Preferred location / Which location are you applying for?** / office hubs:
+
+| Есть в списке | Отклик |
+|---------------|--------|
+| Remote worldwide / Remote (any) / Remote CIS / remote из РБ без офиса | можно дальше скорить |
+| Hybrid-хабы или только чужие страны/города (PL, CY, NL, DE, US…) | **нет** |
+| Remote, Germany / Remote, US — только если кандидат **реально** там живёт; из РБ → **нет** |
+
+Нельзя советовать «выбери Warsaw и работай из Минска» или «отметь Remote Germany».  
+В поиске такие вакансии **не включать** (или в таблице Отклик = нет, письмо не писать).
 
 ## Оформление — ок
 
@@ -75,6 +97,17 @@ Email: siarheiburakouski@eskviz.com
 - crypto/web3, adult, MLM, agency production, outstaff без продукта — см. vacancy-search
 
 Смежный FinTech/payments без gambling — ок.
+
+## Команда СНГ для вакансий вне СНГ (жёстко)
+
+Если компания / роль / офис / payroll **не в СНГ** (EU, UK, US, LatAm, Asia и т.д.):
+
+- **Обязательно** проверить, что **костяк команды** — ребята из СНГ (РБ / РФ / UA / KZ / др. постсоветские; русскоязычный product/design/eng core, основатели из СНГ, «remote CIS team» и т.п.).
+- Источники: About/Careers, LinkedIn employees, JD («команда из…»), сайт, Crunchbase founders, публичные посты.
+- **Не подтверждено** или явно западный/глобальный core без СНГ → **Отклик = нет** (в поиске — не включать). Match можно посчитать для справки.
+- Исключение только если пользователь **явно** сказал откликаться на эту компанию / «игнор СНГ-фильтра».
+
+Вакансии **внутри СНГ** (hh.ru, компании РБ/РФ/KZ…) — фильтр не применять.
 
 ## Письма
 
@@ -105,7 +138,7 @@ Email: siarheiburakouski@eskviz.com
 - B2B / B2E
 - SaaS
 - CRM / ERP
-- FinTech
+- FinTech (в т.ч. брокерский терминал **FTR.Dealing**)
 - AI (RAG, conversational UI)
 - Enterprise / Manufacturing
 - LegalTech (БФЛ / CRM KIT)
@@ -204,6 +237,16 @@ HR может спросить про параллель DreamSoft + Ontico в 2
 
 Кейс: `/cases/onticogpt`
 
+## FTR.Dealing (янв 2022 — окт 2022)
+
+- Product Designer
+- Высоконагруженный **брокерский терминал** (альтернатива Refinitiv/Bloomberg)
+- Мониторы котировок, блоттер, чаты, UI-kit
+- Data-heavy professional UI: +35% данных на мониторах, поиск ×3 быстрее
+- Domain для trading / broker / investment вакансий — **прямой опыт**, не аналогия
+
+Кейс на сайте: `ftr-dealing` (`cases-data.ts`)
+
 ## DreamSoft (текущий цикл)
 
 - CRM KIT / БФЛ: web-сервис с нуля (лид → суд); +30–40% пропускной способности без роста штата
@@ -249,8 +292,10 @@ HR может спросить про параллель DreamSoft + Ontico в 2
 - AI / RAG / Trust UX
 - дизайн-системы и токены
 - B2B SaaS, CRM/ERP, FinTech
+- брокерские / trading terminals (FTR.Dealing)
 - Team Lead / менторство
 - mobile-first сложные операционные интерфейсы
+- data-heavy professional interfaces (мониторы, таблицы, поиск)
 
 ---
 

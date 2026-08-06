@@ -1,0 +1,13 @@
+---
+description: Morning New Job digest (09:00 Minsk) and «покажи найденные вакансии».
+globs:
+alwaysApply: false
+---
+
+# Daily Job Digest triggers
+
+If the user asks to run the morning vacancy search, set up 09:00 GMT+3 digest, or says **«покажи найденные вакансии»** / **«запусти утренний поиск»**:
+
+→ Follow `.agents/skills/daily-job-digest/SKILL.md` entirely.
+
+Do not invent a different Telegram format or skip the `job-search-daily/` artifact.

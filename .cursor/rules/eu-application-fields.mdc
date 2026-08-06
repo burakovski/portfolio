@@ -75,26 +75,61 @@ alwaysApply: true
 URL: https://siarheiburakouski.eskviz.com/cv/Siarhei_Burakouski_ATS_CV.pdf  
 DOCX: `Siarhei_Burakouski_ATS_CV.docx` — если форма просит Word.
 
-Portfolio (EU): https://siarheiburakouski.eskviz.com/hr/en  
-(RU/CIS: https://siarheiburakouski.eskviz.com/hr)
+# Portfolio & email (EU — всегда)
+
+В каждом EU/EN Application fields блоке **обязательно**:
+
+- **Portfolio:** https://siarheiburakouski.eskviz.com/hr/en  
+- **Email:** siarheiburakouski@eskviz.com  
+
+RU/CIS HR unlock (не для EU): https://siarheiburakouski.eskviz.com/hr  
 
 Аналитика EU: `utm_source=hr_link_eu` · `utm_campaign=hr_eu` · `utm_content=europe_en` · goal `hr_unlock` / method `hr_link_eu`.
 
 ---
 
-# Блок в ответе (EU)
+# Remote.com — доп. поля формы
 
-После cover letter:
+Work location по умолчанию: **Belarus** (GMT+3). Не указывай EU-страну без реального права там жить/работать.  
+**Reloc не предлагаем.** Если единственные options в форме — чужие хабы / Remote Germany / Remote US → вакансия = **нет** (`candidate-profile.mdc`), не заполняй форму «на авось».
+
+| Поле | Ответ |
+|------|--------|
+| Legally eligible to work in the country you plan to work from? | **Yes** (работа из Беларуси) |
+| Status that allows you to work and live in that country | **Citizen** или **Permanent resident** — что точнее по факту. Если в списке есть self-employed / contractor — можно его, если ближе к оформлению. Не выбирать Work visa / EU Blue Card без документов. |
+| Non-compete with previous/current employer? | **No** (если нет подписанного NCA; иначе — Yes + коротко объяснить) |
+| Pronouns | **he/him** |
+| Consent to BrightHire (brighthire.ai) recording/transcript? | **Yes** по умолчанию (отказ не влияет на candidacy; если не хочешь запись — No) |
+
+В Application fields для Remote.com добавляй эти строки в тот же ` ```text ` блок.
+
+---
+
+# Блок в ответе
+
+## Батч вакансий (агентский поиск / «покажи найденные»)
+
+**Один** Quick copy сразу после сводной таблицы, **до** писем — формат в `vacancy-analysis.mdc` (Email, Telegram, Portfolio, Salary, Date available, LinkedIn, referral, CV).  
+Не повторять этот блок после каждого письма.
+
+## Одна EU-вакансия / форма
+
+После cover letter (или если писем нет — после таблицы):
 
 ```
 ### Application fields
 ```text
-Salary expectations: …
-Date available: …
+Email: siarheiburakouski@eskviz.com
+Telegram: https://t.me/siarheiburakouski
+Portfolio: https://siarheiburakouski.eskviz.com/hr/en
+Salary expectations: $2,000–2,500 USD / month (flexible by location/total package)
+Date available: YYYY-MM-DD
 LinkedIn: https://www.linkedin.com/in/siarheiburakouski/?locale=en
 Who referred you: N/A
-CV to attach: Siarhei_Burakouski_ATS_CV.pdf
-CV URL: https://siarheiburakouski.eskviz.com/cv/Siarhei_Burakouski_ATS_CV.pdf
-Portfolio: https://siarheiburakouski.eskviz.com/hr/en
+CV: Siarhei_Burakouski_ATS_CV.pdf
 ```
 ```
+
+CV URL при необходимости: https://siarheiburakouski.eskviz.com/cv/Siarhei_Burakouski_ATS_CV.pdf  
+
+Для Remote.com — расширенный блок (см. выше) + те же email/portfolio/telegram.
