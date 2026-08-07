@@ -122,6 +122,10 @@ RU: `public/cv/cv-ru-designer-burakouski.pdf`.
 | 2026-08-07 | HireHi dump 2: Домовёнок да · Overgear да* · остальное нет/Повтор (Cipher iGaming, Infinni adult, Provectus BY не в geo, HYPERHUG gamedev, Tilda/crypto/agency…) | hirehi.ru/design/* в чате 07.08 pm |
 | 2026-08-07 | Домовёнок — Продуктовый UX/UI | https://hh.ru/vacancy/135839718 · hirehi 71239 |
 | 2026-08-07 | Overgear — Lead Product Designer | https://hh.ru/vacancy/135801733 · hirehi 70798 |
+| 2026-08-07 | designer.ru PD remote лента (все нет/архив): designhunt РФ-only outstaff, Vondo/Pragmatica студии, OneTwoTrip Hotels hybrid, + десятки архивных iGaming/crypto/agency | https://designer.ru/u/product-designer-na-udalenky/ |
+| 2026-08-07 | designer.ru batch: Rail Monsters / Thesis / Vide Infra / F Date&Eat / designhunt / Vondo / OneTwoTrip — все нет | designer.ru/u/* в чате 07.08 |
+| 2026-08-07 | Blacklist soften: crypto/adult/MLM/outstaff не блочить; agency только >50%; dating ок; РФ/ЗП не стоп · пересчёт F Date&Eat+designhunt+Vondo да* | rules + чат 07.08 |
+| 2026-08-07 | Re-score today links → да/да*: Домовёнок, Overgear, Mini App gifts NDA, designhunt, Vondo, F Date&Eat, ProductHow | чат 07.08 evening |
 
 ## Лог откликов
 

@@ -89,12 +89,15 @@ Email: siarheiburakouski@eskviz.com
 
 ## Чёрный список → Отклик = нет
 
-Полный список отраслей/ролей: `vacancy-search.mdc`. Минимум всегда:
+Полный список: `vacancy-search.mdc`. Жёстко только:
 
 - казино / gambling / ставки / betting
 - gamedev / game design (как основной продукт или роль)
-- коммуникационный / graphic / marketing / brand designer (если >50% маркетинг)
-- crypto/web3, adult, MLM, agency production, outstaff без продукта — см. vacancy-search
+- marketing / brand / communication design — если **>50%** задач = маркетинг-материалы
+- motion / video / 3D — если это **основная** работа
+- agency production — только если **>50%** лендинги/баннеры/презентации/SMM и т.п.
+
+**Не блочить:** crypto/web3 (кроме web3-gambling → iGaming), adult, MLM/инфобиз, outstaff/студии (в т.ч. много клиентов без своего продукта), обычный dating/meetup, «только РФ», вилка ЗП.
 
 Смежный FinTech/payments без gambling — ок.
 
