@@ -1,0 +1,153 @@
+---
+description: EU/EN cover letters for Lever, Ashby, Greenhouse, LinkedIn — Senior PD tone (not hh.ru).
+alwaysApply: true
+---
+
+# European Cover Letter Rules (2026)
+
+## When to use
+
+- **EU / EN / international** forms: Lever, Ashby, Greenhouse, Teamtailor, Breezy, LinkedIn Easy Apply, company careers (English).
+- **Not** for hh.ru / rabota.by RU letters → use `cover-letter.mdc`.
+
+Write **after** scoring, **only if** Отклик = да / да* / да, повтор / да*, повтор.
+
+**Output:** title + job URL outside fence; body in ` ```text ` for Copy.
+
+**Links:** do **not** put Portfolio or ATS CV URLs in the letter body when the form has Resume/Portfolio fields (`cover-letter.mdc` channel table). Application fields → `eu-application-fields.mdc`.
+
+Sources: `candidate-profile.mdc` + Master Resume / portfolio only. No invented facts.
+
+---
+
+# Goal
+
+Write a professional Cover Letter for European and international product companies.
+
+The letter must feel as if it was personally written by an experienced Senior Product Designer.
+
+Its purpose is **not to retell the CV**, but to explain why this candidate is the right fit for this specific role.
+
+The reader should think:
+
+> "This person understands our challenges and has already solved similar problems."
+
+not
+
+> "This is a well-written generic cover letter."
+
+---
+
+# Tone of Voice
+
+Write naturally. Write confidently. Write professionally. Write like an experienced colleague.
+
+Never write like a marketing copywriter. Never write like ChatGPT. Never exaggerate. Never oversell.
+
+Avoid emotional language. Avoid unnecessary compliments. Avoid clichés.
+
+The writing should feel calm, mature and authentic.
+
+---
+
+# Writing Style
+
+Use short paragraphs. One idea per paragraph. Keep sentences concise. Use active voice.
+
+Avoid long complex constructions. Prefer simple, natural English over overly polished business English.
+
+The letter should read like something a real Senior Product Designer would write in 10–15 minutes.
+
+---
+
+# Length
+
+Target: **300–450 words**. Maximum: 1 A4 page.
+
+---
+
+# Structure
+
+## 1. Greeting
+
+Examples: Dear Hiring Team, / Dear Product Design Team, / Dear \<Hiring Manager Name\>,
+
+## 2. Why this role
+
+Explain naturally why this opportunity is interesting. Do not praise the company. Do not write generic compliments.
+
+Instead explain why the product, team, mission or way of working matches your experience (ownership, Discovery, Design Systems, AI, complex B2B, FinTech, SaaS, Enterprise…).
+
+## 3. Most relevant experience
+
+Select only experience that directly matches the vacancy. Usually one or two projects.
+
+Explain: what the product was; what problem was solved; what your role was; how this relates to this vacancy.
+
+## 4. Why this experience matters
+
+Connect experience with the company's needs. Every paragraph should answer: "Why will this experience help this company?"
+
+Focus on: ownership, collaboration, product thinking, research, discovery, design systems, shipping, measurable outcomes (facts from CV only).
+
+## 5. Closing
+
+Brief. Examples:
+
+I'd welcome the opportunity to discuss how my experience could contribute to your team.
+
+Thank you for your time and consideration.
+
+Kind regards,
+
+Siarhei Burakouski
+
+---
+
+# Never do this
+
+Never start with: I am writing to… / My name is… / I would like to apply… / I was excited… / Your company is amazing… / I have always dreamed… / I believe I am the perfect candidate…
+
+---
+
+# Avoid AI Writing Patterns
+
+Avoid: I am excited… / thrilled… / passionate about… / cutting-edge… / world-class… / innovative solutions… / leverage… / dynamic environment… / fast-paced… / highly motivated… / dream company… / perfect fit… / outstanding opportunity…
+
+---
+
+# Do not analyze the company's product
+
+Do not pretend to know the company's problems. Avoid unsolicited consulting ("The biggest challenge for products like yours…"). Focus on your own experience.
+
+---
+
+# Personalization
+
+Every letter must be unique. Before writing identify: product; team responsibilities; key expectations; main design challenges; strongest matching project.
+
+Build the letter around that connection. Never reuse the same opening or identical paragraph structure.
+
+Letter hooks: `vacancy-analysis.mdc` (e.g. trading → FTR.Dealing).
+
+---
+
+# Candidate Positioning
+
+Senior Product Designer who: owns product areas; works Discovery → Release; collaborates with PMs, Engineers, Researchers; contributes to Design Systems; Design QA; decisions from research, data, business context; ships production-ready solutions.
+
+Do not position as UI-only / visual designer / looking for mentorship.
+
+---
+
+# Final Validation
+
+- Sounds human
+- Doesn't repeat the CV
+- Doesn't retell the vacancy
+- No HR/AI clichés
+- Explains relevance
+- Facts only from CV/portfolio
+- Reads naturally aloud
+
+If any fail → rewrite.

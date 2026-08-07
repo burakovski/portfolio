@@ -99,6 +99,29 @@ RU: `public/cv/cv-ru-designer-burakouski.pdf`.
 | 2026-08 | Постеры/кей-арт — Дизайнер | https://hh.ru/vacancy/135995858 |
 | 2026-08 | SocialJet — SocialLead Middle UI/UX | https://hh.ru/vacancy/135997095 |
 | 2026-08 | Сакура HRM — PD SaaS/B2B | https://hh.ru/vacancy/135679589 |
+| 2026-08 | Sunmait — Senior UX/UI Mobile | https://rabota.by/vacancy/134986024 |
+| 2026-08 | Keydev — Lead Brand Designer | https://rabota.by/vacancy/135921467 |
+| 2026-08 | Стэклэвэл — Моушн/AI-креатор | https://rabota.by/vacancy/135945064 |
+| 2026-08 | Bell Integrator — UX/UI сайт | https://rabota.by/vacancy/135624115 |
+| 2026-08 | Agency UI Designer | https://hh.ru/vacancy/135876286 |
+| 2026-08 | IT Solutions — UX/UI charity | https://hh.ru/vacancy/134351376 |
+| 2026-08 | Kids360 — Product Designer | https://hh.ru/vacancy/135540723 |
+| 2026-08 | ArtWorkout — PD UI/Visual | https://hh.ru/vacancy/135702829 |
+| 2026-08 | Quadcode — Product Designer | https://www.linkedin.com/jobs/view/4440230296/ · https://jobs.eu.lever.co/quadcode/27c3a2b9-02f9-4de8-a58a-3dac53952739 |
+| 2026-08 | Revolut — Product Designer (Poland) | https://www.linkedin.com/jobs/view/3775459083/ |
+| 2026-08 | F6S — Product Designer | https://www.linkedin.com/jobs/view/4434112614/ |
+| 2026-08 | Provectus — Product Designer | https://www.linkedin.com/jobs/view/4449466762/ |
+| 2026-08 | Oliver Wyman — Product Strategy Designer | https://www.linkedin.com/jobs/view/4448627867/ |
+| 2026-08 | Vivid Games — Senior UI/UX Artist | https://www.linkedin.com/jobs/view/4448229311/ |
+| 2026-08 | Jobgether — Senior UI/UX | https://www.linkedin.com/jobs/view/4448999045/ |
+| 2026-08-07 | LinkedIn PL/CY dump (все нет): intive, DCG, tonik, Creatio Lead Web, HYPERHUG×2, defdone, Bending Spoons, Szallas, SimCorp, apreel, Camunda×2, Akamai, NATEK WCAG, Axmed, Star/DOU HMI, ELEKS CX, Pekao DS, Renesas/Altium×2, Pocosys/Opera, STGU×2, PandaDoc DE Growth, DOU Researcher, Revolut Intern/Grad 2027, Wärtsilä Brand | LinkedIn job ids в чате 07.08 |
+| 2026-08-07 | Hirify dump (все нет): AI PD Chile, PD UX Mexico, DS Switzerland, Яндекс Крауд web, Lagom B2C, escrow SaaS PD, US fintech/research×N, Mercury, Cloudflare-like AI PD | hirify.me/jobs/* в чате 07.08 |
+| 2026-08-07 | Hirify batch 2 (нет/Повтор): Крауд web 816371, Recruity BDM, SocialJet 814084, ВсеИнструменты marketing, Сервизория/Софтвайс/Cian research, NAVY art dir, СГУ web+FE | hirify.me/jobs/* в чате 07.08 pm |
+| 2026-08-07 | СГУ — Веб-дизайнер (Frontend) · пересчёт да* (vibe-code rule) | https://hirify.me/jobs/807205-web-designer-frontend · sochi.hh.ru web-дизайнер |
+| 2026-08-07 | HireHi dump (все нет): Fireart FinTech PD, Timeleft PD, Bending Spoons UX/UI, Доктор Маркетинг agency, NDA Tilda banners | hirehi.ru/design/* в чате 07.08 |
+| 2026-08-07 | HireHi dump 2: Домовёнок да · Overgear да* · остальное нет/Повтор (Cipher iGaming, Infinni adult, Provectus BY не в geo, HYPERHUG gamedev, Tilda/crypto/agency…) | hirehi.ru/design/* в чате 07.08 pm |
+| 2026-08-07 | Домовёнок — Продуктовый UX/UI | https://hh.ru/vacancy/135839718 · hirehi 71239 |
+| 2026-08-07 | Overgear — Lead Product Designer | https://hh.ru/vacancy/135801733 · hirehi 70798 |
 
 ## Лог откликов
 

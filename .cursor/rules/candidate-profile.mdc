@@ -250,6 +250,7 @@ HR может спросить про параллель DreamSoft + Ontico в 2
 ## DreamSoft (текущий цикл)
 
 - CRM KIT / БФЛ: web-сервис с нуля (лид → суд); +30–40% пропускной способности без роста штата
+- **Мой юрист**: 0→1 White Label mobile (Android / iOS / PWA) для юркомпаний БФЛ — кабинет клиента поверх Bitrix24; DS + handoff
 - Mini App конструктор интернет-магазинов (KZ, 0→1)
 - Редизайн PayDala (p2p)
 - Alaman.app — геймификация водителей (FinTech Mini App)
@@ -321,5 +322,5 @@ HR может спросить про параллель DreamSoft + Ontico в 2
 - Переносимый опыт (CRM → кабинет сделки) → письмо / «Что подчеркнуть», не Domain 80%+.
 - AI / Leadership без требования в JD → нейтраль 45–60%, не 90%+.
 - ChatGPT / Amplitude / SQL / A/B / Framer / deep HIG — не утверждать без источника.
-- Mobile hooks: TheCarbonGames (0→1), Эльдорадо (−15%), PayDala, Alaman, Mini Apps.
+- Mobile hooks: **Мой юрист** (0→1 Android/iOS/PWA, White Label), Эльдорадо (−15%), TheCarbonGames, PayDala, Alaman, Mini Apps.
 - Multi-role / документы: CRM KIT (+30–40% throughput).

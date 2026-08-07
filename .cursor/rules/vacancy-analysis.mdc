@@ -27,7 +27,7 @@ alwaysApply: true
 2. Если текст неполный — Overall помечай `~preliminary`, не ставь 90%+.
 3. Если страница недоступна — **не выдумывай** требования; запроси текст/скрин.
 4. Выпиши 3–5 must-have из JD **до** скоринга.
-5. **Ссылки:** не HireHi (`hirehi.ru`). Ищи оригинал (hh.ru, LinkedIn, careers компании). Правило — `vacancy-search.mdc` § «Источники ссылок».
+5. **Ссылки:** не HireHi/Hirify как apply-URL в письме. В **таблице** для таких батчей: **Hirify + оригинал** (оба). CIS/geo неясны после поиска → **не режь** (да*). Правило — `vacancy-search.mdc` § «HireHi / Hirify».
 
 ---
 
@@ -137,16 +137,16 @@ Domain 80%+ только при прямом или очень близком о
 | Trading / broker / investment terminal | FTR.Dealing (+ CRM KIT / PayDala) |
 | FinTech consumer / payments | PayDala, Alaman |
 | Bank / CRM / таблицы / CJM | CRM KIT + Floks + DS |
-| Native mobile 0→1 | Carbon Games + Эльдорадо (−15%) + Mini Apps |
+| Native mobile 0→1 | **Мой юрист** (Android/iOS/PWA) + Эльдорадо (−15%) + Carbon / Mini Apps |
 | Design system / UI-kit | Ontico DS / AntD / MUI / tokens |
 | AI product | OnticoGPT (цифры только из CV) |
+| Design + frontend / vibe-code / сайт без конструктора | Eskviz / portfolio ship + Cursor·Claude Code; не резать — `vacancy-search.mdc` § Vibe-code |
 
 Не тащи AI в письмо, если JD про FinTech delivery / DS / банк.
 
-Письмо — строго по `cover-letter.mdc` (**для HR на hh**: интерес → опыт → польза; без консалтинг-захода; ` ```text ` для Copy).
-
-К письму для EN/EU/ATS-форм по умолчанию указывай ATS CV:  
-`https://siarheiburakouski.eskviz.com/cv/Siarhei_Burakouski_ATS_CV.pdf`  
+Письмо:
+- **hh.ru / rabota.by** → `cover-letter.mdc` (RU, короткое)
+- **EU/EN** → `european-cover-letter.mdc` (EN, 300–450 words)
 
 Для EU/EN-форм также блок **Application fields** из `eu-application-fields.mdc` (salary, date available, LinkedIn, referral, CV file).
 

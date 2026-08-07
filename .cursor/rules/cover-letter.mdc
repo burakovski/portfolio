@@ -3,6 +3,13 @@ description: Write personalized Product Designer cover letters for HH HR (human,
 alwaysApply: true
 ---
 
+# Routing
+
+| Канал | Правило |
+|-------|---------|
+| **hh.ru / rabota.by** (RU) | этот файл |
+| **EU / EN** (Lever, Ashby, Greenhouse, LinkedIn, careers EN) | **`european-cover-letter.mdc`** |
+
 # Goal
 
 Письмо должно заинтересовать **HR на hh** открыть резюме за 5–15 секунд — не впечатлить Hiring Manager консалтингом.
