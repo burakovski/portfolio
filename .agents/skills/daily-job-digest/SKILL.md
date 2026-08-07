@@ -27,19 +27,32 @@ description: >-
 
 ## Search order (обязательно)
 
-### Pass 1
+Цель Pass 1+2: набрать **как можно больше** валидных (remote, фильтры, свежие) до потолка **10**. Не останавливаться на 2–3 матчах, пока не пройдены источники и запросы ниже.
 
-1. **СНГ / RU:** hh.ru → HireHi (только как индекс) → Habr Career  
+### Pass 1 (широкий)
+
+Пройти **все** блоки ниже; внутри блока — несколько запросов, не один.
+
+1. **СНГ / RU:** hh.ru → rabota.by → HireHi (только как индекс) → Habr Career  
 2. **International:** hirify.me → LinkedIn → Wellfound → Otta → Remote OK → We Work Remotely → Dribbble Jobs → Behance Jobs  
 3. **EU/startup boards:** The Hub → Jobbsafari → Glassdoor → Get on Board  
 
-Запросы: Product Designer / Senior Product Designer / UX UI Product (не marketing/graphic/motion-only).
+**Запросы (минимум, по очереди):**  
+Product Designer · Senior Product Designer · Product UX · UX/UI Designer (product / SaaS) · UI Designer product · Lead Product Designer (только если не office/hybrid).  
 
-### Pass 2 (если после Pass 1 список пуст)
+Фильтры на площадках где есть: remote / удалённо; дата = yesterday/today.  
+Не брать marketing / graphic / motion / brand-only.  
 
-Более глубокий проход: смежные формулировки (Product UX, UI/UX Designer product company), Dou.ua / Djinni (не iGaming), careers CIS-founded EU (PandaDoc, Flo, JetBrains, Capital.com, TradingView, BetterMe, Muse…), повторный hirify/hh с другими фильтрами. Всё ещё только yesterday/today.
+Перед концом Pass 1: сверить, что по hh (и аналогам) реально просмотрены результаты за **вчера и сегодня**, не только первая страница одного запроса.
 
-Если и Pass 2 пуст → в Telegram: одна строка `Новых вакансий за вчера–сегодня не найдено (Pass 1+2).` + сохранить артефакт с `count: 0`.
+### Pass 2 (если после Pass 1 **count < 5**)
+
+Запускать не только при пустом списке, а если после Pass 1 **меньше 5** вакансий в дайджесте.
+
+Более глубокий проход: смежные формулировки (Product UX, UI/UX Designer product company, B2B SaaS designer, FinTech designer), Dou.ua / Djinni (не iGaming), careers CIS-founded EU (PandaDoc, Flo, JetBrains, Capital.com, TradingView, BetterMe, Muse…), повторный hirify/hh с другими фильтрами и сортировкой по дате. Всё ещё только yesterday/today. Добивать до ≤10.
+
+Если после Pass 2 всё ещё **0** → в Telegram: одна строка `Новых вакансий за вчера–сегодня не найдено (Pass 1+2).` + сохранить артефакт с `count: 0`.  
+Если Pass 2 не нужен (Pass 1 уже ≥5) → в артефакте `pass: 1`. Если Pass 2 запускался → `pass: 2` (даже если итого меньше 5).
 
 ## Morning output → Telegram topic **New Job**
 
