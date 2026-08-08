@@ -99,6 +99,8 @@ RU: `public/cv/cv-ru-designer-burakouski.pdf`.
 | 2026-08 | Постеры/кей-арт — Дизайнер | https://hh.ru/vacancy/135995858 |
 | 2026-08 | SocialJet — SocialLead Middle UI/UX | https://hh.ru/vacancy/135997095 |
 | 2026-08 | Сакура HRM — PD SaaS/B2B | https://hh.ru/vacancy/135679589 |
+| 2026-08-08 | Глушкова — UX/UI разработчик / Frontend Engineer | https://hh.ru/vacancy/136046373 |
+| 2026-08-08 | Кушнарев — UX/UI (iOS) | https://hh.ru/vacancy/136046416 |
 
 ## Лог откликов
 
