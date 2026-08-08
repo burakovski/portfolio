@@ -107,10 +107,12 @@ Domain 80%+ только при прямом или очень близком о
 | Вне СНГ | костяк команды **должен быть из СНГ**; иначе → **нет** (см. `candidate-profile.mdc`) |
 | Письмо | ≤800 символов предпочтительно |
 | Поиск вакансий | white/black lists и алгоритм — `vacancy-search.mdc` |
-Также: тестовое, «портфолио в первом сообщении», must-have стек которого нет, явный анти-fit роли.
+| Design+Frontend hybrid | **ок** (UX/UI+FE / Design Engineer) → да/да*; чистый FE без дизайна → нет (`candidate-profile.mdc`) |
+Также: тестовое, «портфолио в первом сообщении», must-have стек которого нет (кроме оговорки выше про design+FE), явный анти-fit роли.
 
 **Prefs важнее цифры Match.** Сначала фильтры → потом «да / нет / да*».  
-**Урок 2026-08:** TradingView hybrid; JetBrains/Capital preferred location без remote-any → **нет**. Только remote; не писать «open to hybrid/reloc». Вне hh.ru — в письме без portfolio/ATS URL.
+**Урок 2026-08:** TradingView hybrid; JetBrains/Capital preferred location без remote-any → **нет**. Только remote; не писать «open to hybrid/reloc». Вне hh.ru — в письме без portfolio/ATS URL.  
+**Урок 2026-08-08:** design+front в одной роли — норм; не пропускать как «анти-fit FE».
 ---
 
 # Checklists

@@ -37,6 +37,7 @@ RU: `public/cv/cv-ru-designer-burakouski.pdf`.
 - **Вне СНГ:** костяк команды из СНГ обязателен; иначе Отклик = нет / не включать в поиск.
 - **Только remote:** hybrid (TradingView и т.п.) → нет; ATS без Remote(any) (JetBrains, Capital) → нет. Не писать «open to hybrid/reloc».
 - Вне hh.ru — письмо без ссылок на portfolio/ATS CV.
+- **Design+Frontend hybrid** (2026-08-08): роли дизайн+фронт в одном — ок, не резать; `да*` если нет N лет их фреймворка в CV.
 
 ## Apply preferences
 
@@ -45,6 +46,7 @@ RU: `public/cv/cv-ru-designer-burakouski.pdf`.
 - **Без reloc:** ATS location без Remote(any) → нет
 - Вне hh.ru: в сопроводительном **без** portfolio/ATS URL (они в Quick copy / полях формы)
 - Оформление: ТК РБ / ТК РФ / ГПХ; декрет → да*
+- **Design+Frontend hybrid ок** (UX/UI+FE / Design Engineer) → да/да*; чистый FE без дизайна → нет
 - Blacklist: `vacancy-search.mdc`
 - Вне СНГ: только CIS-core team
 - Письма: ≤800 символов; не пересказывать имя компании/продукта
