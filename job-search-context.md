@@ -103,6 +103,7 @@ RU: `public/cv/cv-ru-designer-burakouski.pdf`.
 | 2026-08 | Сакура HRM — PD SaaS/B2B | https://hh.ru/vacancy/135679589 |
 | 2026-08-08 | Глушкова — UX/UI разработчик / Frontend Engineer | https://hh.ru/vacancy/136046373 |
 | 2026-08-08 | Кушнарев — UX/UI (iOS) | https://hh.ru/vacancy/136046416 |
+| 2026-08-09 | MYTENNIS.ONLINE — Senior Product-дизайнер (UX/UI) | https://hh.ru/vacancy/136049756 |
 
 ## Лог откликов
 
