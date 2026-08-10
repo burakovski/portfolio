@@ -15,7 +15,8 @@
 | `YYYY-MM-DD-company-kz-raw.json` | Mechanic 2 — KZ pool |
 | `YYYY-MM-DD-company-a-raw.json` | Mechanic 2 — Tier A |
 | `YYYY-MM-DD-agent-raw.json` | Mechanic 1 — агент (rabota, hh.ru, …) |
-| `YYYY-MM-DD-merged-raw.json` | merge + dedupe |
+| `YYYY-MM-DD-merged-raw.json` | merge + dedupe + freshness |
+| `scripts/data/discovery-sources.json` | weekly discovery list |
 | `YYYY-MM-DD.md` | финальный дайджест (Match, TG list) |
 
 История вакансий: `job-search-context.md` (не отдельный JSON).

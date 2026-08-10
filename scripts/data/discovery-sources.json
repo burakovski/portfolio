@@ -1,0 +1,42 @@
+{
+  "schedule": "weekly",
+  "note": "Discovery only — not daily cron. After find → original URL → optional watchlist add. Pass 2 if daily <5 да/да*.",
+  "sources": [
+    {
+      "id": "wellfound",
+      "name": "Wellfound (AngelList)",
+      "url": "https://wellfound.com/role/l/product-designer",
+      "type": "discovery",
+      "queries": ["product designer remote", "senior product designer"]
+    },
+    {
+      "id": "remote-rocketship",
+      "name": "Remote Rocketship",
+      "url": "https://www.remoterocketship.com/jobs/product-designer",
+      "type": "discovery",
+      "queries": ["product designer"]
+    },
+    {
+      "id": "weloveproduct",
+      "name": "WeLoveProduct",
+      "url": "https://weloveproduct.co/jobs",
+      "type": "discovery"
+    },
+    {
+      "id": "uiuxjobs",
+      "name": "UI/UX Jobs Board",
+      "url": "https://uiuxjobsboard.com",
+      "type": "discovery"
+    },
+    {
+      "id": "google-ats",
+      "name": "Google site: ATS",
+      "type": "search",
+      "queries": [
+        "site:jobs.ashbyhq.com \"Product Designer\" remote",
+        "site:boards.greenhouse.io \"Senior Product Designer\" remote",
+        "site:jobs.lever.co \"Product Designer\""
+      ]
+    }
+  ]
+}

@@ -30,9 +30,9 @@ description: >-
 09:00 Minsk
 │
 ├─ [SCRIPT] npm run jobs:daily
-│   ├─ aggregator-hh-kz (--days 2)
-│   ├─ company-search BY, KZ, Tier A (--days 2)
-│   └─ merge-job-raw.mjs
+│   ├─ primary fetch (--days 2): hh.kz, BY, KZ, Tier A
+│   ├─ backfill fetch (--days 7): same pools → *-backfill-raw.json
+│   └─ merge (primary + backfill NEW only, history from context.md)
 │
 ├─ [AGENT] Mechanic 1 — rabota, hh.ru, designer, habr, getmatch, geekjob, hirehi, hirify
 │   → job-search-daily/YYYY-MM-DD-agent-raw.json (optional)
@@ -59,7 +59,8 @@ npm run jobs:daily              # fetch BY/KZ/A + hh.kz + merge + stub .md
 npm run jobs:daily:fetch        # только scripted fetch
 npm run jobs:daily:merge        # только merge (если raw уже есть)
 npm run jobs:merge              # merge сегодня (Minsk date)
-npm run jobs:merge -- --date 2026-08-10 --days 2
+npm run jobs:merge -- --date 2026-08-10 --days-primary 2 --days-backfill 7
+npm run jobs:daily -- --no-backfill   # skip 7d pass (faster)
 
 # Отдельные каналы
 npm run jobs:aggregator-hh-kz -- --days 2
@@ -86,13 +87,29 @@ Merge: `scripts/merge-job-raw.mjs` · lib: `scripts/lib/job-merge.mjs`
 
 Авто-входы merge для даты `YYYY-MM-DD`:
 
-- `YYYY-MM-DD-hh-kz-raw.json`
-- `YYYY-MM-DD-company-by-raw.json`
-- `YYYY-MM-DD-company-kz-raw.json`
-- `YYYY-MM-DD-company-a-raw.json`
+- `YYYY-MM-DD-hh-kz-raw.json` (+ `-backfill-`)
+- `YYYY-MM-DD-company-by-raw.json` (+ backfill)
+- `YYYY-MM-DD-company-kz-raw.json` (+ backfill)
+- `YYYY-MM-DD-company-a-raw.json` (+ backfill)
 - `YYYY-MM-DD-agent-raw.json` (после agent Mechanic 1)
 
-Выход: `YYYY-MM-DD-merged-raw.json` + `.md`
+Выход: `YYYY-MM-DD-merged-raw.json` + `.md` (freshness, FAST APPLY hints, rolling 7d KPI)
+
+---
+
+## Market downturn (2026)
+
+**Coverage + speed + relevance** — не «stop at Match 75%».
+
+| Stage | Strict? |
+|-------|---------|
+| Discovery / raw | Широкий (adjacent titles, 7d backfill NEW) |
+| Black List / must-have | Жёсткий |
+| Prefs (geo, hybrid, CIS) | Жёсткий для **да**; **да*** для UNKNOWN |
+| Match | Ранжирование; Reserve 65–74%; Opportunistic 60–64% только в `.md` |
+| Telegram | ≤10: FAST APPLY → freshness → Match (не только ≥75%) |
+
+Weekly discovery: `scripts/data/discovery-sources.json` (Wellfound, Remote Rocketship, site: ATS).
 
 ---
 
@@ -180,7 +197,7 @@ Topic: `message_thread_id=265`, chat `-1004366676583`.
 node --env-file=../eskviz-landing/.env.local scripts/telegram-job-digest.mjs --file job-search-daily/YYYY-MM-DD.md
 ```
 
-≤10 пунктов, stats + original URL, **без cover letters**.
+≤10 пунктов: **FAST APPLY** → freshness → Match. Stats + original URL. **Без cover letters.**
 
 ---
 
@@ -190,10 +207,12 @@ Stub создаёт `daily-vacancy-pipeline.mjs`; agent дополняет по�
 
 ```markdown
 # New Job · YYYY-MM-DD
+## KPI (today + rolling 7d)
 ## Coverage Report
 ## List (Telegram)
 ## Items (all scored)
 ## Reserve (65–74%)
+## Opportunistic (60–64%)
 ## Raw skipped (date)
 ## Dedup merged
 ```

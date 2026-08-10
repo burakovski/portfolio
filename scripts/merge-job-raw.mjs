@@ -2,15 +2,19 @@
 /**
  * Merge Mechanic 1 + Mechanic 2 raw JSON into one deduped artifact.
  *
+ * Dual window (market downturn):
+ *   primary  — yesterday + today (--days-primary 2)
+ *   backfill — up to 7 days, only jobs NOT in job-search-context history
+ *
  * Usage:
  *   node scripts/merge-job-raw.mjs
- *   node scripts/merge-job-raw.mjs --date 2026-08-10 --days 2
- *   node scripts/merge-job-raw.mjs --inputs job-search-daily/a.json,job-search-daily/b.json
+ *   node scripts/merge-job-raw.mjs --date 2026-08-10 --days-primary 2 --days-backfill 7
  */
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  annotateJobsFreshness,
   buildMergeMarkdown,
   dedupeJobs,
   jobsFromArtifact,
@@ -18,46 +22,58 @@ import {
   sortMergedJobs,
   withinDays,
 } from "./lib/job-merge.mjs";
+import { isJobInHistory, loadHistoryFromContext, rollingKpiFromArtifacts } from "./lib/job-history.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-const DEFAULT_INPUTS = (date) => [
-  `job-search-daily/${date}-hh-kz-raw.json`,
-  `job-search-daily/${date}-company-by-raw.json`,
-  `job-search-daily/${date}-company-kz-raw.json`,
-  `job-search-daily/${date}-company-a-raw.json`,
-  `job-search-daily/${date}-agent-raw.json`,
-];
+function primaryInputs(date) {
+  return [
+    `job-search-daily/${date}-hh-kz-raw.json`,
+    `job-search-daily/${date}-company-by-raw.json`,
+    `job-search-daily/${date}-company-kz-raw.json`,
+    `job-search-daily/${date}-company-a-raw.json`,
+    `job-search-daily/${date}-agent-raw.json`,
+  ];
+}
 
-const OPTIONAL_MISSING = new Set([
-  "agent-raw.json",
-  "company-a-raw.json",
-  "company-kz-raw.json",
-  "company-by-raw.json",
-  "hh-kz-raw.json",
-]);
+function backfillInputs(date) {
+  return [
+    `job-search-daily/${date}-hh-kz-backfill-raw.json`,
+    `job-search-daily/${date}-company-by-backfill-raw.json`,
+    `job-search-daily/${date}-company-kz-backfill-raw.json`,
+    `job-search-daily/${date}-company-a-backfill-raw.json`,
+  ];
+}
 
 function usage() {
   console.error(`Usage:
-  node scripts/merge-job-raw.mjs [--date YYYY-MM-DD] [--days N] [--inputs a.json,b.json] [--out path] [--include-out-of-window] [--dry-run]
+  node scripts/merge-job-raw.mjs [--date YYYY-MM-DD]
+    [--days-primary N] [--days-backfill N] [--days N]
+    [--history path] [--inputs a.json,b.json] [--out path]
+    [--include-out-of-window] [--dry-run]
 
-Defaults: date=today (Minsk), days=2, auto inputs for daily pipeline files.`);
+Defaults: date=today (Minsk), days-primary=2, days-backfill=7, history=job-search-context.md`);
   process.exit(1);
 }
 
 function parseArgs(argv) {
   const opts = {
     date: minskDate(),
-    days: 2,
+    daysPrimary: 2,
+    daysBackfill: 7,
     inputs: null,
     out: null,
+    historyPath: "job-search-context.md",
     includeOutOfWindow: false,
     dryRun: false,
   };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--date") opts.date = argv[++i];
-    else if (a === "--days") opts.days = Number(argv[++i]);
+    else if (a === "--days") opts.daysPrimary = Number(argv[++i]);
+    else if (a === "--days-primary") opts.daysPrimary = Number(argv[++i]);
+    else if (a === "--days-backfill") opts.daysBackfill = Number(argv[++i]);
+    else if (a === "--history") opts.historyPath = argv[++i];
     else if (a === "--inputs") opts.inputs = argv[++i].split(",").map((s) => s.trim());
     else if (a === "--out") opts.out = argv[++i];
     else if (a === "--include-out-of-window") opts.includeOutOfWindow = true;
@@ -67,73 +83,110 @@ function parseArgs(argv) {
   return opts;
 }
 
-function loadArtifact(path) {
+function loadArtifact(path, search_window) {
   const abs = resolve(process.cwd(), path);
   if (!existsSync(abs)) return null;
   const data = JSON.parse(readFileSync(abs, "utf8"));
-  const jobs = jobsFromArtifact(data, path);
+  const jobs = jobsFromArtifact(data, path, { search_window });
   return {
     file: path,
-    abs,
     artifact: data,
     mechanic: data.mechanic ?? null,
     channel: data.channel ?? null,
+    search_window,
     job_count: jobs.length,
     jobs,
   };
 }
 
-function main() {
-  const opts = parseArgs(process.argv);
-  const inputPaths = opts.inputs || DEFAULT_INPUTS(opts.date);
-  const outJson =
-    opts.out || resolve(process.cwd(), `job-search-daily/${opts.date}-merged-raw.json`);
-  const outMd = outJson.replace(/\.json$/, ".md");
-
+function collectInputs(paths, search_window) {
   const inputs = [];
-  const inputs_missing = [];
-  let allJobs = [];
-
-  for (const rel of inputPaths) {
-    const loaded = loadArtifact(rel);
+  const missing = [];
+  let jobs = [];
+  for (const rel of paths) {
+    const loaded = loadArtifact(rel, search_window);
     if (!loaded) {
-      const optional = [...OPTIONAL_MISSING].some((suffix) => rel.endsWith(suffix));
-      if (optional) inputs_missing.push(rel);
-      else inputs_missing.push(`${rel} (expected)`);
+      missing.push(rel);
       continue;
     }
     inputs.push({
       file: loaded.file,
       mechanic: loaded.mechanic,
       channel: loaded.channel,
+      search_window,
       job_count: loaded.job_count,
     });
-    allJobs.push(...loaded.jobs);
+    jobs.push(...loaded.jobs);
+  }
+  return { inputs, missing, jobs };
+}
+
+function main() {
+  const opts = parseArgs(process.argv);
+  const outJson =
+    opts.out || resolve(process.cwd(), `job-search-daily/${opts.date}-merged-raw.json`);
+  const outMd = outJson.replace(/\.json$/, ".md");
+
+  const history = loadHistoryFromContext(opts.historyPath);
+
+  let allInputs = [];
+  let inputs_missing = [];
+  let allJobs = [];
+
+  if (opts.inputs) {
+    const c = collectInputs(opts.inputs, "primary");
+    allInputs = c.inputs;
+    inputs_missing = c.missing;
+    allJobs = c.jobs;
+  } else {
+    const primary = collectInputs(primaryInputs(opts.date), "primary");
+    const backfill = collectInputs(backfillInputs(opts.date), "backfill");
+    allInputs = [...primary.inputs, ...backfill.inputs];
+    inputs_missing = [...primary.missing, ...backfill.missing];
+    allJobs = [...primary.jobs, ...backfill.jobs];
   }
 
   const raw_total = allJobs.length;
   const { jobs: deduped, duplicates_removed, duplicate_log } = dedupeJobs(allJobs);
 
-  let inWindow = deduped;
-  let skipped_date = 0;
+  let primaryJobs = deduped.filter((j) => j.search_window === "primary");
+  let backfillJobs = deduped.filter((j) => j.search_window === "backfill");
+
   if (!opts.includeOutOfWindow) {
-    inWindow = deduped.filter((j) => withinDays(j.publication_date || j.published_at, opts.days));
-    skipped_date = deduped.length - inWindow.length;
+    primaryJobs = primaryJobs.filter((j) =>
+      withinDays(j.publication_date || j.published_at, opts.daysPrimary),
+    );
+    backfillJobs = backfillJobs.filter(
+      (j) =>
+        withinDays(j.publication_date || j.published_at, opts.daysBackfill) &&
+        !isJobInHistory(j, history),
+    );
   }
 
-  const jobs = sortMergedJobs(inWindow);
+  const merged = [...primaryJobs, ...backfillJobs];
+  const withFreshness = annotateJobsFreshness(merged, history);
+  const jobs = sortMergedJobs(withFreshness);
+
+  const backfill_new = backfillJobs.length;
+  const primary_in_window = primaryJobs.length;
+  const skipped_date = deduped.length - primaryJobs.length - backfillJobs.length;
+
+  const rolling_kpi = rollingKpiFromArtifacts("job-search-daily", opts.date, 7);
 
   const artifact = {
     date: opts.date,
     generated_at: new Date().toISOString(),
     timezone: "Europe/Minsk",
-    days_window: opts.days,
+    days_window: { primary: opts.daysPrimary, backfill: opts.daysBackfill },
     pipeline_stage: "merge",
-    inputs,
+    inputs: allInputs,
     inputs_missing,
+    rolling_kpi,
     stats: {
       raw_total,
       after_dedupe: deduped.length,
+      primary_in_window,
+      backfill_new,
       in_window: jobs.length,
       skipped_date,
       duplicates_removed,
@@ -143,7 +196,13 @@ function main() {
   };
 
   if (opts.dryRun) {
-    console.log(JSON.stringify({ summary: artifact.stats, inputs, inputs_missing, sample: jobs.slice(0, 5) }, null, 2));
+    console.log(
+      JSON.stringify(
+        { summary: artifact.stats, rolling_kpi, inputs_missing, sample: jobs.slice(0, 5) },
+        null,
+        2,
+      ),
+    );
     return;
   }
 
@@ -154,7 +213,7 @@ function main() {
   console.log(`Wrote ${outJson}`);
   console.log(`Wrote ${outMd}`);
   console.log(
-    `Merge: ${artifact.stats.in_window} in window / ${artifact.stats.after_dedupe} deduped / ${artifact.stats.raw_total} raw · dupes removed ${artifact.stats.duplicates_removed}`,
+    `Merge: ${artifact.stats.in_window} total (${primary_in_window} primary + ${backfill_new} backfill-new) / ${artifact.stats.after_dedupe} deduped / ${raw_total} raw`,
   );
   if (inputs_missing.length) {
     console.log(`Missing inputs: ${inputs_missing.join(", ")}`);

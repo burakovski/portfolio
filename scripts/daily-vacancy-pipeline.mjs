@@ -2,14 +2,9 @@
 /**
  * Daily vacancy search — scripted Mechanic 1 (KZ) + Mechanic 2 (BY/KZ/A), then merge.
  *
- * Mechanic 1 full (rabota, hh.ru, …) + Match + cover letters = agent after merge.
- * Internet discovery (site:greenhouse) = weekly or Pass 2, not daily.
- *
- * Usage:
- *   node scripts/daily-vacancy-pipeline.mjs
- *   node scripts/daily-vacancy-pipeline.mjs --skip-fetch --date 2026-08-10
- *   node scripts/daily-vacancy-pipeline.mjs --fetch-only
- *   node scripts/daily-vacancy-pipeline.mjs --dry-run
+ * Dual window: primary 2d (Telegram focus) + backfill 7d (NEW only, not in history).
+ * Mechanic 1 full + Match + cover letters = agent after merge.
+ * Internet discovery = weekly or Pass 2 (`scripts/data/discovery-sources.json`).
  */
 import { spawnSync } from "node:child_process";
 import { existsSync, writeFileSync, mkdirSync } from "node:fs";
@@ -20,33 +15,36 @@ import { minskDate } from "./lib/job-merge.mjs";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
 
+const PRIMARY_DAYS = 2;
+const BACKFILL_DAYS = 7;
+
 function usage() {
   console.error(`Usage:
-  node scripts/daily-vacancy-pipeline.mjs [--date YYYY-MM-DD] [--days N]
-    [--skip-fetch] [--fetch-only] [--dry-run]
+  node scripts/daily-vacancy-pipeline.mjs [--date YYYY-MM-DD]
+    [--skip-fetch] [--fetch-only] [--no-backfill] [--dry-run]
 
 Steps:
-  1. aggregator-hh-kz (--days N)
-  2. company-careers BY, KZ, A (--days N)
-  3. merge-job-raw.mjs
-  4. write pipeline stub MD for agent (Match, Telegram, cover letters)`);
+  1. Primary fetch (--days ${PRIMARY_DAYS}) — hh.kz, BY, KZ, Tier A
+  2. Backfill fetch (--days ${BACKFILL_DAYS}) — same pools, -backfill- outputs
+  3. merge-job-raw.mjs (primary + backfill, history filter)
+  4. stub MD for agent Match / Telegram`);
   process.exit(1);
 }
 
 function parseArgs(argv) {
   const opts = {
     date: minskDate(),
-    days: 2,
     skipFetch: false,
     fetchOnly: false,
+    noBackfill: false,
     dryRun: false,
   };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--date") opts.date = argv[++i];
-    else if (a === "--days") opts.days = Number(argv[++i]);
     else if (a === "--skip-fetch") opts.skipFetch = true;
     else if (a === "--fetch-only") opts.fetchOnly = true;
+    else if (a === "--no-backfill") opts.noBackfill = true;
     else if (a === "--dry-run") opts.dryRun = true;
     else usage();
   }
@@ -54,10 +52,7 @@ function parseArgs(argv) {
 }
 
 function runNode(script, args, label) {
-  const cmd = `node scripts/${script} ${args.join(" ")}`.trim();
-  console.error(`\n▶ ${label}\n   ${cmd}`);
-  if (process.env.DRY_RUN === "1") return { ok: true, status: 0 };
-
+  console.error(`\n▶ ${label}\n   node scripts/${script} ${args.join(" ")}`);
   const r = spawnSync("node", [`scripts/${script}`, ...args], {
     cwd: ROOT,
     stdio: "inherit",
@@ -66,49 +61,123 @@ function runNode(script, args, label) {
   return { ok: r.status === 0, status: r.status ?? 1 };
 }
 
-function buildPipelineStub(date, days) {
+function fetchStep(label, script, args) {
+  return { label, script, args };
+}
+
+function buildFetchSteps(date, { backfill = false } = {}) {
+  const suffix = backfill ? "-backfill" : "";
+  const days = backfill ? BACKFILL_DAYS : PRIMARY_DAYS;
+  const tag = backfill ? "backfill 7d" : "primary 2d";
+
+  return [
+    fetchStep(
+      `Mechanic 1 — hh.kz (${tag})`,
+      "aggregator-hh-kz.mjs",
+      ["--days", String(days), "--out", `job-search-daily/${date}-hh-kz${suffix}-raw.json`],
+    ),
+    fetchStep(
+      `Mechanic 2 — BY (${tag})`,
+      "company-careers-search.mjs",
+      [
+        "--priority",
+        "BY",
+        "--days",
+        String(days),
+        "--out",
+        `job-search-daily/${date}-company-by${suffix}-raw.json`,
+      ],
+    ),
+    fetchStep(
+      `Mechanic 2 — KZ (${tag})`,
+      "company-careers-search.mjs",
+      [
+        "--priority",
+        "KZ",
+        "--days",
+        String(days),
+        "--out",
+        `job-search-daily/${date}-company-kz${suffix}-raw.json`,
+      ],
+    ),
+    fetchStep(
+      `Mechanic 2 — Tier A (${tag})`,
+      "company-careers-search.mjs",
+      [
+        "--priority",
+        "A",
+        "--days",
+        String(days),
+        "--out",
+        `job-search-daily/${date}-company-a${suffix}-raw.json`,
+      ],
+    ),
+  ];
+}
+
+function buildPipelineStub(date) {
+  const dDisplay = date.split("-").reverse().join(".");
   return `# New Job · ${date}
 
 - timezone: Europe/Minsk
 - generated_at: ${new Date().toISOString()}
 - pipeline: daily-vacancy-pipeline.mjs
 - pass: 1
-- days_window: ${days}
+- days_window: primary ${PRIMARY_DAYS}d · backfill ${BACKFILL_DAYS}d (NEW only)
+
+## KPI (fill after Match)
+
+| Metric | Today |
+|--------|-------|
+| Sources checked | — |
+| Companies checked | — |
+| Raw found | — |
+| Unique (dedupe) | — |
+| Primary (2d) | — |
+| Backfill new (3–7d) | — |
+| Relevant ≥85% | — |
+| Relevant ≥75% | — |
+| Relevant ≥65% | — |
+| NEW | — |
+| Reposted | — |
+| FAST APPLY (<24h) | — |
+
+### Rolling 7d
+
+_See \`${date}-merged-raw.md\` § Rolling KPI._
 
 ## Coverage Report
 
-_Scripted sources — fill after agent pass._
-
 | Source | Status |
 |--------|--------|
-| hh.kz / almaty.hh.kz | see \`${date}-hh-kz-raw.md\` |
-| Mechanic 2 BY | see \`${date}-company-by-raw.md\` |
-| Mechanic 2 KZ | see \`${date}-company-kz-raw.md\` |
-| Mechanic 2 Tier A | see \`${date}-company-a-raw.md\` |
-| Merge | see \`${date}-merged-raw.md\` |
-| rabota.by | agent · Mechanic 1 |
-| hh.ru | agent · Mechanic 1 |
-| designer.ru | agent · Mechanic 1 |
-| Habr Career | agent · Mechanic 1 |
-| getmatch / geekjob | agent · Mechanic 1 |
-| HireHi / Hirify | agent · originals required |
+| hh.kz / almaty.hh.kz | \`${date}-hh-kz-raw.md\` + backfill |
+| Mechanic 2 BY/KZ/A | \`*-company-*-raw.md\` |
+| Merge | \`${date}-merged-raw.md\` |
+| rabota.by · hh.ru · designer · Habr | agent · Mechanic 1 |
+| getmatch · geekjob · HireHi · Hirify | agent · originals |
 
-**Agent next:** add \`${date}-agent-raw.json\` if needed → \`npm run jobs:merge\` → blacklist → history → full JD → Match → fill sections below.
+**Agent:** \`${date}-agent-raw.json\` → \`npm run jobs:merge\` → Match → sections below.
 
 ## List (Telegram)
 
-\`\`\`text
-🔎 Vacancy Search — ${date.split("-").reverse().join(".")}
-Найдено: — · dedupe: — · Match≥75%: — · NEW: — · Reposted: —
-\`\`\`
+Sort: **FAST APPLY** → freshness → Match (within да/да*). ≤10, original URL only.
 
-_Pending Match pass._
+\`\`\`text
+🔎 Vacancy Search — ${dDisplay}
+Найдено: — · dedupe: — · ≥75%: — · NEW: — · Backfill: — · FAST: —
+\`\`\`
 
 ## Items (all scored)
 
-| # | role | company | url | location | published | match | apply | status |
+| # | role | company | url | fresh | match | apply | status |
+
+status: NEW · BACKFILL · REPOSTED · FAST APPLY · Повтор
 
 ## Reserve (65–74%)
+
+## Opportunistic (60–64%)
+
+Только артефакт — не Telegram. Отклик чаще **да*** или «если интересно».
 
 ## Raw skipped (date)
 
@@ -118,70 +187,23 @@ See \`${date}-merged-raw.md\`.
 
 ---
 
-**No cover letters in this file.** Letters only when user asks «покажи найденные».
+**No cover letters here.** «покажи найденные» → письма для да/да*/да, повтор.
 `;
 }
 
 function main() {
   const opts = parseArgs(process.argv);
   const dailyDir = resolve(ROOT, "job-search-daily");
-  const outA = `job-search-daily/${opts.date}-company-a-raw.json`;
   const mergedJson = `job-search-daily/${opts.date}-merged-raw.json`;
   const stubMd = resolve(dailyDir, `${opts.date}.md`);
 
   const fetchSteps = [
-    {
-      label: "Mechanic 1 — hh.kz",
-      script: "aggregator-hh-kz.mjs",
-      args: ["--days", String(opts.days), "--out", `job-search-daily/${opts.date}-hh-kz-raw.json`],
-    },
-    {
-      label: "Mechanic 2 — BY",
-      script: "company-careers-search.mjs",
-      args: [
-        "--priority",
-        "BY",
-        "--days",
-        String(opts.days),
-        "--out",
-        `job-search-daily/${opts.date}-company-by-raw.json`,
-      ],
-    },
-    {
-      label: "Mechanic 2 — KZ",
-      script: "company-careers-search.mjs",
-      args: [
-        "--priority",
-        "KZ",
-        "--days",
-        String(opts.days),
-        "--out",
-        `job-search-daily/${opts.date}-company-kz-raw.json`,
-      ],
-    },
-    {
-      label: "Mechanic 2 — Tier A",
-      script: "company-careers-search.mjs",
-      args: ["--priority", "A", "--days", String(opts.days), "--out", outA],
-    },
+    ...buildFetchSteps(opts.date, { backfill: false }),
+    ...(opts.noBackfill ? [] : buildFetchSteps(opts.date, { backfill: true })),
   ];
 
   if (opts.dryRun) {
-    console.log(
-      JSON.stringify(
-        {
-          date: opts.date,
-          days: opts.days,
-          skipFetch: opts.skipFetch,
-          fetchOnly: opts.fetchOnly,
-          steps: fetchSteps,
-          merge: `merge-job-raw.mjs --date ${opts.date} --days ${opts.days}`,
-          stub: stubMd,
-        },
-        null,
-        2,
-      ),
-    );
+    console.log(JSON.stringify({ date: opts.date, fetchSteps, merge: "merge-job-raw.mjs", stubMd }, null, 2));
     return;
   }
 
@@ -199,21 +221,31 @@ function main() {
     process.exit(failures.length ? 1 : 0);
   }
 
-  const mergeArgs = ["--date", opts.date, "--days", String(opts.days)];
-  const merge = runNode("merge-job-raw.mjs", mergeArgs, "Merge raw");
+  const merge = runNode(
+    "merge-job-raw.mjs",
+    [
+      "--date",
+      opts.date,
+      "--days-primary",
+      String(PRIMARY_DAYS),
+      "--days-backfill",
+      String(BACKFILL_DAYS),
+    ],
+    "Merge raw (primary + backfill)",
+  );
   if (!merge.ok) failures.push("merge");
 
   mkdirSync(dailyDir, { recursive: true });
   if (!existsSync(stubMd)) {
-    writeFileSync(stubMd, buildPipelineStub(opts.date, opts.days));
+    writeFileSync(stubMd, buildPipelineStub(opts.date));
     console.log(`\nWrote stub ${stubMd}`);
   } else {
     console.log(`\nStub exists, not overwriting: ${stubMd}`);
   }
 
-  console.log("\n--- Daily pipeline (scripted) complete ---");
+  console.log("\n--- Daily pipeline complete ---");
   console.log(`Merged: ${mergedJson}`);
-  console.log("Agent: Mechanic 1 aggregators → agent-raw.json → jobs:merge → Match → update .md → Telegram");
+  console.log("Agent: Mechanic 1 → agent-raw → merge → Match → .md → Telegram");
   if (failures.length) {
     console.error(`Failures: ${failures.join(", ")}`);
     process.exit(1);

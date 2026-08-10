@@ -1,6 +1,7 @@
 /**
  * Normalize, fingerprint, dedupe — shared by merge-job-raw.mjs
  */
+import { annotateFreshness, FRESHNESS_RANK } from "./job-freshness.mjs";
 
 const COMPANY_SUFFIX =
   /\b(ооо|zao|zaо|jsc|llc|ltd|inc|corp|group|lab|labs|software|technologies)\b/gi;
@@ -146,6 +147,7 @@ export function canonicalizeJob(raw, meta = {}) {
   const sourceType = raw.source_type || detectUrlSourceType(url);
   const mechanic = meta.mechanic ?? raw.mechanic ?? null;
   const channel = meta.channel ?? raw.channel ?? null;
+  const search_window = meta.search_window || raw.search_window || "primary";
 
   return {
     company: (raw.company || "—").trim(),
@@ -160,6 +162,7 @@ export function canonicalizeJob(raw, meta = {}) {
     description: raw.description || null,
     mechanic,
     channel,
+    search_window,
     source_type: sourceType,
     kz_eligibility: raw.kz_eligibility || null,
     by_eligibility: raw.by_eligibility || null,
@@ -175,22 +178,23 @@ export function canonicalizeJob(raw, meta = {}) {
 /**
  * Extract job rows from Mechanic 1/2 artifact JSON
  */
-export function jobsFromArtifact(artifact, inputFile = "") {
+export function jobsFromArtifact(artifact, inputFile = "", meta = {}) {
   if (!artifact || typeof artifact !== "object") return [];
 
   const mechanic = artifact.mechanic ?? null;
   const channel = artifact.channel ?? null;
   const label = inputFile || artifact.mechanic || "artifact";
+  const search_window = meta.search_window || (inputFile.includes("backfill") ? "backfill" : "primary");
 
   if (Array.isArray(artifact.jobs) && artifact.jobs.length > 0) {
     return artifact.jobs.map((j) =>
-      canonicalizeJob(j, { mechanic, channel, input_file: label }),
+      canonicalizeJob(j, { mechanic, channel, input_file: label, search_window }),
     );
   }
 
   if (Array.isArray(artifact.items)) {
     return artifact.items.map((j) =>
-      canonicalizeJob(j, { mechanic: mechanic || "agent", input_file: label }),
+      canonicalizeJob(j, { mechanic: mechanic || "agent", input_file: label, search_window }),
     );
   }
 
@@ -285,9 +289,20 @@ export function dedupeJobs(jobs) {
 
 export function sortMergedJobs(jobs) {
   return [...jobs].sort((a, b) => {
+    const fa = a.freshness_rank ?? FRESHNESS_RANK.UNKNOWN ?? 3;
+    const fb = b.freshness_rank ?? FRESHNESS_RANK.UNKNOWN ?? 3;
+    if (fa !== fb) return fa - fb;
     const dateDiff = (b.publication_date || "").localeCompare(a.publication_date || "");
     if (dateDiff !== 0) return dateDiff;
     return (a.company || "").localeCompare(b.company || "");
+  });
+}
+
+export function annotateJobsFreshness(jobs, history) {
+  return jobs.map((j) => {
+    const fp = j.fingerprint || vacancyFingerprint(j);
+    const isNew = history ? !history.urls.has(normalizeUrl(j.original_url)) && !history.fingerprints.has(fp) : true;
+    return annotateFreshness({ ...j, fingerprint: fp }, { isNew });
   });
 }
 
@@ -296,12 +311,20 @@ export function buildMergeMarkdown(artifact) {
     `# Merged raw · ${artifact.date}`,
     "",
     `- generated_at: ${artifact.generated_at}`,
-    `- days_window: ${artifact.days_window}`,
-    `- inputs: ${artifact.inputs.length}`,
+    `- days_window: ${artifact.days_window?.primary ?? artifact.days_window} (+ backfill ${artifact.days_window?.backfill ?? "—"}d)`,
+    `- primary_in_window: ${artifact.stats.primary_in_window ?? artifact.stats.in_window}`,
+    `- backfill_new: ${artifact.stats.backfill_new ?? 0}`,
     `- raw_total: ${artifact.stats.raw_total}`,
     `- after_dedupe: ${artifact.stats.after_dedupe}`,
     `- in_window: ${artifact.stats.in_window}`,
     `- duplicates_removed: ${artifact.stats.duplicates_removed}`,
+    `- inputs: ${artifact.inputs.length}`,
+    "",
+    "## Rolling KPI (7d)",
+    "",
+    artifact.rolling_kpi
+      ? `- runs: ${artifact.rolling_kpi.runs} · raw: ${artifact.rolling_kpi.raw_total} · in_window: ${artifact.rolling_kpi.in_window}`
+      : "_See merge JSON._",
     "",
     "## Inputs",
     "",
@@ -320,12 +343,12 @@ export function buildMergeMarkdown(artifact) {
   if (artifact.jobs.length === 0) {
     lines.push("_No jobs in merge._");
   } else {
-    lines.push("| # | Company | Title | Mechanic | Eligibility | Published | URL |");
-    lines.push("|---|---------|-------|----------|-------------|-----------|-----|");
+    lines.push("| # | Company | Title | Window | Fresh | FAST | Published | URL |");
+    lines.push("|---|---------|-------|--------|-------|------|-----------|-----|");
     artifact.jobs.slice(0, 200).forEach((j, i) => {
-      const el = j.kz_eligibility || j.by_eligibility || "—";
+      const fast = j.fast_apply_hint ? "⚡" : "·";
       lines.push(
-        `| ${i + 1} | ${j.company.replace(/\|/g, "/")} | ${j.title.replace(/\|/g, "/")} | ${j.mechanic || "—"} | ${el} | ${j.publication_date} | ${j.original_url} |`,
+        `| ${i + 1} | ${j.company.replace(/\|/g, "/")} | ${j.title.replace(/\|/g, "/")} | ${j.search_window || "—"} | ${j.freshness || "—"} | ${fast} | ${j.publication_date} | ${j.original_url} |`,
       );
     });
     if (artifact.jobs.length > 200) {

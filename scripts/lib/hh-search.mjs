@@ -16,6 +16,10 @@ export const DESIGN_QUERIES = [
   "ux/ui designer",
   "ux designer",
   "senior product designer",
+  "product ux designer",
+  "experience designer",
+  "interaction designer",
+  "lead product designer",
   "design system",
 ];
 
