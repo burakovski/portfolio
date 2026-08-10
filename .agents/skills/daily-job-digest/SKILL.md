@@ -135,7 +135,7 @@ normalize (в merge) → find originals (Hirify/HireHi!) → dedupe (в merge)
 
 **Не:** `search → analyze → stop`.
 
-Период Telegram/основной выдачи: **вчера + сегодня** (Minsk).
+Период **Telegram:** primary **вчера + сегодня**. Backfill 3–7d — только в `.md` (BACKFILL), не TG.
 
 ### Повтор / REPOSTED
 
