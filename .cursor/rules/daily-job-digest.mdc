@@ -8,6 +8,8 @@ alwaysApply: false
 
 If the user asks to run the morning vacancy search, set up 09:00 GMT+3 digest, or says **«покажи найденные вакансии»** / **«запусти утренний поиск»**:
 
-→ Follow `.agents/skills/daily-job-digest/SKILL.md` and **`.cursor/rules/aggregator-search.mdc`** (Mechanic 1 pipeline) entirely.
+→ Follow `.agents/skills/daily-job-digest/SKILL.md` and **`.cursor/rules/aggregator-search.mdc`** entirely.
+
+Morning run: `npm run jobs:daily` (scripted fetch + merge) → agent Mechanic 1 + Match → `job-search-daily/YYYY-MM-DD.md` → Telegram. **No cover letters in cron/TG.**
 
 Do not invent a different Telegram format or skip the `job-search-daily/` artifact.

@@ -8,7 +8,16 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:smoke": "node scripts/qa-smoke.mjs"
+    "test:smoke": "node scripts/qa-smoke.mjs",
+    "jobs:company-search": "node scripts/company-careers-search.mjs",
+    "jobs:company-search:all": "node scripts/company-careers-search.mjs --all",
+    "jobs:company-search:kz": "node scripts/company-careers-search.mjs --priority KZ",
+    "jobs:company-search:by": "node scripts/company-careers-search.mjs --priority BY",
+    "jobs:aggregator-hh-kz": "node scripts/aggregator-hh-kz.mjs",
+    "jobs:merge": "node scripts/merge-job-raw.mjs",
+    "jobs:daily": "node scripts/daily-vacancy-pipeline.mjs",
+    "jobs:daily:fetch": "node scripts/daily-vacancy-pipeline.mjs --fetch-only",
+    "jobs:daily:merge": "node scripts/daily-vacancy-pipeline.mjs --skip-fetch"
   },
   "dependencies": {
     "clsx": "^2.1.1",

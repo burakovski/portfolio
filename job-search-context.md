@@ -57,7 +57,7 @@ RU: `public/cv/cv-ru-designer-burakouski.pdf`.
 
 | Когда | Компания / роль | URL |
 |-------|-----------------|-----|
-| 2026-08 | Remote — Senior Product Designer | https://job-boards.greenhouse.io/remotecom/jobs/7762220003 |
+| 2026-08-06 | Remote — Senior Product Designer · **Повтор** (письмо) | https://job-boards.greenhouse.io/remotecom/jobs/7762220003 |
 | 2026-08 | Hostaway — Staff PD Design Systems EMEA | https://careers.hostaway.com/o/staff-product-designer-design-systems-100-remote-emea |
 | 2026-08 | Synthesia — PD AI-Native Senior/Staff | https://jobs.ashbyhq.com/synthesia/4721d2c3-3d94-45d3-b9f7-ea5e1f549ce2 |
 | 2026-08 | n8n — Senior/Staff Product Designer | https://jobs.ashbyhq.com/n8n/fe05c209-8069-4a88-aeba-8da23488cd30 |
@@ -177,6 +177,14 @@ RU: `public/cv/cv-ru-designer-burakouski.pdf`.
 ```
 
 **REPOSTED:** новая `publication_date` + письмо >7 дней назад → да, повтор + новое письмо.
+
+**Повтор** = тот же fingerprint + `cover_letter_created: true` → письмо не писать (не ждём подтверждения submit).
+
+| company | title | vacancy_url | cover_letter_created_at | match |
+|---------|-------|-------------|-------------------------|-------|
+| Remote | Senior Product Designer | https://job-boards.greenhouse.io/remotecom/jobs/7762220003 | 2026-08-06 | 80 |
+| Pliant | Senior PD, Design Systems | https://jobs.ashbyhq.com/pliant/427cfe54-a0fd-442e-8d2b-b5e205c07c77 | 2026-08-06 | 85 |
+| Hostaway | Staff PD, Design Systems EMEA | https://careers.hostaway.com/o/staff-product-designer-design-systems-100-remote-emea | 2026-08-06 | 72 |
 
 ## Лог откликов
 

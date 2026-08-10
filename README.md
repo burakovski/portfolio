@@ -61,6 +61,15 @@ npm run dev
 
 Жёсткие фильтры: remote/hybrid; ТК РБ / ТК РФ / ГПХ; ЗП пока не фильтруем; blacklist — `vacancy-search.mdc`.
 
+### Утренний pipeline (скрипты)
+
+```bash
+npm run jobs:daily          # BY + KZ + Tier A + hh.kz + merge
+npm run jobs:merge          # только merge raw JSON
+```
+
+Skill: `.agents/skills/daily-job-digest/SKILL.md` · артефакты: `job-search-daily/`
+
 ## Источники копирайта
 
 - https://siarheiburakouski.figma.site/

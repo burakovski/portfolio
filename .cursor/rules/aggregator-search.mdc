@@ -10,7 +10,7 @@ Skill: `.agents/skills/daily-job-digest/SKILL.md` · Фильтры: `candidate-
 ## Два режима
 
 1. **Aggregator Search** (этот файл) — job boards и агрегаторы ниже.
-2. **Web / Company Search** (Mechanic 2, TBD) — career pages, ATS, открытый интернет. **Не смешивать** raw-массивы до merge.
+2. **Web / Company Search** (Mechanic 2) — `scripts/company-careers-search.mjs` + `scripts/data/company-careers-watchlist.json`. Careers → Greenhouse / Ashby / Lever / … **Не смешивать** raw-массивы до merge.
 
 ## Главный принцип
 
@@ -52,6 +52,14 @@ Pipeline:
 | 6 | https://geekjob.ru/ | открытый |
 | 7 | https://hirehi.ru/ | полуоткрытый → оригинал |
 | 8 | https://hirify.me/ | полуоткрытый → оригинал |
+| 9 | https://hh.kz/ | открытый (Mechanic 1 KZ · RSS; скрипт `aggregator-hh-kz.mjs`) |
+| 10 | https://almaty.hh.kz/ | открытый (KZ · area=160 · RSS) |
+
+**KZ channel:** после raw — `kz_eligibility` (`scripts/lib/kz-eligibility.mjs`). Remote ≠ international.
+
+**BY careers channel (Mechanic 2):** `--priority BY` · watchlist BY pool · `by_eligibility` per vacancy (`scripts/lib/by-eligibility.mjs`). «Белорусское происхождение» ≠ «нанимает из BY сейчас».
+
+Daily Tier A BY (careers crawl): Andersen → Aston → Innowise → Itransition → Viber → Gurtam → LeverX → SoftTeco → Solbeg → IBA Group → ISsoft → EffectiveSoft → ScienceSoft.
 
 ---
 
@@ -183,6 +191,8 @@ Getmatch        checked
 Geekjob         checked
 HireHi          checked
 Hirify          checked
+hh.kz           checked | unavailable
+almaty.hh.kz    checked | unavailable
 raw_count: N
 after_dedupe: M
 after_filters: K
@@ -212,22 +222,38 @@ reposted: Y
 
 ---
 
-## Порядок выполнения (28 → сжатый checklist)
+## Scripted merge (Mechanic 1 KZ + Mechanic 2)
 
-1. Determine period  
-2–9. Search rabota.by → hh → designer.ru → Habr → getmatch → geekjob → HireHi → Hirify  
-10. Merge raw  
-11. Normalize  
-12. Find originals  
-13. Dedupe  
-14. Black list (`vacancy-search.mdc` only)  
-15. History / fingerprint  
-16. Detect REPOSTED  
-17. Fetch full descriptions  
-18. Analyze Match  
-19. Rank  
-20. Final table + letters  
-21. Update `job-search-context.md` + `job-search-daily/YYYY-MM-DD.md`
+```bash
+npm run jobs:daily              # fetch + merge + stub MD
+npm run jobs:merge              # merge only
+```
+
+Скрипты: `scripts/daily-vacancy-pipeline.mjs` · `scripts/merge-job-raw.mjs` · `scripts/lib/job-merge.mjs`
+
+Raw JSON за дату → `YYYY-MM-DD-merged-raw.json`. Agent Mechanic 1 → `YYYY-MM-DD-agent-raw.json` → re-merge.
+
+Cover letters **не** в cron/TG — только по запросу «покажи найденные».
+
+---
+
+## Порядок выполнения (сжатый checklist)
+
+**Scripted (09:00):** `npm run jobs:daily` — hh.kz, BY, KZ, Tier A, merge.
+
+**Agent:**
+
+1. Determine period (вчера + сегодня, Minsk)  
+2–9. Mechanic 1: rabota.by → hh → designer → Habr → getmatch → geekjob → HireHi → Hirify → `agent-raw.json`  
+9b. Re-merge if agent raw added  
+10. Find originals (Hirify/HireHi)  
+11. Black list  
+12. History / fingerprint (`job-search-context.md`)  
+13. REPOSTED  
+14. Full JD + prefs (BY/KZ eligibility, CIS-core EU/US)  
+15. Match → Отклик  
+16. `job-search-daily/YYYY-MM-DD.md` + Telegram (≤10, no letters)  
+17. Letters only if user asks «покажи найденные»
 
 ---
 
@@ -240,4 +266,6 @@ reposted: Y
 - Пропуск обязательного источника без `unavailable`  
 - Выдуманные дата / Match  
 - Повторное письмо на ту же публикацию  
+- Cover letters в cron / Telegram  
+- Daily Tier C crawl + site: discovery  
 - Расширение Black List сверх `vacancy-search.mdc`

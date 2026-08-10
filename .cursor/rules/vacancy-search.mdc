@@ -57,31 +57,65 @@ Consumer Products · Social Apps · Creator Economy · Media · Travel · Hospit
 
 # Black List (не показывать)
 
-## iGaming / Gambling
+**Приоритет над Match Score.** Попала в Black List → **не** считать Match · **не** писать письмо · **не** включать в основную или резервную подборку. Исключение — только по **явному** запросу пользователя.
 
-Online Casino · Gambling · iGaming · Betting · Sportsbook · Poker · Slots · Casino · Fantasy Sports · Sweepstakes · ставки / букмекеры
+---
 
-## Game Development
+## Индустрии (компания / основной продукт)
 
-Mobile/PC/Console/Browser Games · Game Studio/Publisher  
+Полностью исключай, даже если title = `Product Designer` / `UX/UI Designer` / `Senior Product Designer`:
 
-Роли: Game Designer · Game UI/UX · Level · Economy · LiveOps · Monetization Designer
+| Категория | Примеры |
+|-----------|---------|
+| **iGaming / Gambling** | online casino · gambling · betting · sportsbook · букмекеры · ставки · poker · slots · fantasy betting · sweepstakes |
+| **GameDev** | mobile/PC/console/browser games · game studio · publisher · игровые студии |
 
-## Marketing Design
+Сигналы: основной бизнес компании = казино, букмекер, слоты, азартные игры, игровой продукт или студия (Wargaming, Playrix, Roblox-игры и т.п.).
 
-Graphic · Marketing · Brand · Communication · Creative · Visual Designer — если **>50%** задач = маркетинг-материалы.
+**Web3-gambling** → iGaming (режь). **Crypto без gambling** — не авто-нет.
 
-## Motion / Video / 3D
+---
 
-Motion · 3D · VFX · Animator · Video — если это **основная** работа.
+## Дизайн-направления (роль / основная функция)
 
-## Agency Production
+Исключай вакансии, где **основная** функция — не product UX:
 
-Режь **только если явно >50%** задач = поток лендингов · корпсайтов · презентаций · баннеров · email · рекламных креативов · полиграфии · SMM-оформления.
+- Graphic Designer · Marketing Designer · Communication Designer  
+- Brand Designer · Visual Designer · Creative Designer  
+- Motion Designer · Motion Graphics Designer  
+- 3D Designer · 3D Artist · Art Director (comm) · Illustrator · Animator · VFX
 
-Если в JD смесь продукта + маркетинг и маркетинг **не** явный мажор — **не режь** (можно да*).
+RU: графический/маркетинговый/бренд/коммуникационный дизайнер · моушн · 3D-художник · гейм-дизайнер.
 
-Студии / агентства / outstaff с продуктовым UX/UI, ДС, сценариями — **ок**, в т.ч. много клиентов без «своего» продукта.
+---
+
+## Branding / motion / 3D в Product Designer
+
+| Ситуация | Действие |
+|----------|----------|
+| 10–20% motion/visual polish в PD | **можно** рассматривать |
+| Основной фокус — брендинг, реклама, 3D, motion, баннеры | **исключай** |
+| JD: «основные задачи — маркетинг-материалы / brand identity / >50% баннеры» | **исключай** |
+
+---
+
+## Agency production
+
+Режь **только если явно >50%** или поток: лендинги · баннеры · email · презентации · SMM · полиграфия.
+
+Outstaff/студии с продуктовым UX/UI, ДС, сценариями — **ок**.
+
+---
+
+## Не блочить (как раньше)
+
+Crypto/web3 (non-gambling) · Adult · MLM/инфобиз · Outstaff · «кандидаты из РФ» при remote из РБ · вилка ЗП.
+
+---
+
+## Скрипты
+
+Единая логика: `scripts/lib/blacklist.mjs` · правила здесь — источник истины для агента.
 
 ## Vibe-code / design+frontend (не резать автоматом)
 

@@ -103,7 +103,7 @@ Domain 80%+ только при прямом или очень близком о
 | Hybrid | **обязательный** hybrid / офис N дней / «иногда в офис» → **нет**; **«удалённо или гибрид»** как выбор → **ок** (в письме только remote) |
 | Reloc | **не предлагаем**; форма без remote-any → **нет** (`candidate-profile.mdc`) |
 | Оформление | ок: ТК РБ, ТК РФ, ГПХ; декрет → `да*` |
-| Blacklist | казино, ставки, gamedev, comm/marketing design, + полный список в `vacancy-search.mdc` → **нет** |
+| Blacklist | полный список `vacancy-search.mdc` § Black List → **нет** · **приоритет над Match** (не считать Match, не письмо, не main/reserve) |
 | Вне СНГ | костяк команды **должен быть из СНГ**; иначе → **нет** (см. `candidate-profile.mdc`) |
 | Письмо | ≤800 символов предпочтительно |
 | Поиск вакансий | white/black lists и алгоритм — `vacancy-search.mdc` |

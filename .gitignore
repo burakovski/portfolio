@@ -45,3 +45,9 @@ yarn-error.log*
 next-env.d.ts
 
 .tmp/
+
+# job search — generated raw/merge artifacts (final YYYY-MM-DD.md may be committed)
+job-search-daily/*-raw.json
+job-search-daily/*-raw.md
+job-search-daily/*-merged-raw.json
+job-search-daily/*-merged-raw.md

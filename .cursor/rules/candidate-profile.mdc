@@ -95,7 +95,11 @@ Email: siarheiburakouski@eskviz.com
 
 ## Чёрный список → Отклик = нет
 
-Полный список: `vacancy-search.mdc`. Жёстко только:
+Полный список и правила: `vacancy-search.mdc` § Black List · скрипт `scripts/lib/blacklist.mjs`.
+
+**Black List > Match:** не считать Match, не писать письмо, не включать в подборку.
+
+Жёстко:
 
 - казино / gambling / ставки / betting
 - gamedev / game design (как основной продукт или роль)

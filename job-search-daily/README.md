@@ -3,8 +3,21 @@
 Артефакты утреннего поиска вакансий (Europe/Minsk).
 
 - Skill: `.agents/skills/daily-job-digest/SKILL.md`
-- Пост в Telegram: топик **New Job** (`message_thread_id=265`)
-- Скрипт: `node --env-file=../eskviz-landing/.env.local scripts/telegram-job-digest.mjs --file job-search-daily/YYYY-MM-DD.md`
-- Pass 1 широкий (несколько запросов/источников, цель добить до 10); **Pass 2 если count < 5**
+- Pipeline: `npm run jobs:daily` → agent Match → Telegram
+- Пост: `node --env-file=../eskviz-landing/.env.local scripts/telegram-job-digest.mjs --file job-search-daily/YYYY-MM-DD.md`
 
-Имена файлов: `YYYY-MM-DD.md` (дата прогона).
+## Файлы за дату `YYYY-MM-DD`
+
+| Файл | Источник |
+|------|----------|
+| `YYYY-MM-DD-hh-kz-raw.json` | Mechanic 1 — hh.kz |
+| `YYYY-MM-DD-company-by-raw.json` | Mechanic 2 — BY pool |
+| `YYYY-MM-DD-company-kz-raw.json` | Mechanic 2 — KZ pool |
+| `YYYY-MM-DD-company-a-raw.json` | Mechanic 2 — Tier A |
+| `YYYY-MM-DD-agent-raw.json` | Mechanic 1 — агент (rabota, hh.ru, …) |
+| `YYYY-MM-DD-merged-raw.json` | merge + dedupe |
+| `YYYY-MM-DD.md` | финальный дайджест (Match, TG list) |
+
+История вакансий: `job-search-context.md` (не отдельный JSON).
+
+Pass 2 если <5 да/да* · Discovery site: — weekly, не daily.

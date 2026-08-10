@@ -1,14 +1,14 @@
 ---
 name: daily-job-digest
 description: >-
-  Morning Product Designer job digest: Aggregator Search (Mechanic 1) per
-  aggregator-search.mdc; Mechanic 2 TBD. Telegram New Job + job-search-daily/.
-  Triggers: 09:00 GMT+3, «утренний поиск», «найди вакансии», «покажи найденные».
+  Morning Product Designer job digest: dual mechanics (Aggregator + Company),
+  merge, Match in agent pass. Telegram New Job + job-search-daily/. Triggers:
+  09:00 GMT+3, «утренний поиск», «найди вакансии», «покажи найденные».
 ---
 
 # Daily Job Digest (New Job)
 
-Правила pipeline: **`.cursor/rules/aggregator-search.mdc`** (Mechanic 1).
+Правила pipeline: **`.cursor/rules/aggregator-search.mdc`**.
 
 Кандидат: `candidate-profile.mdc`, `vacancy-search.mdc`, `vacancy-analysis.mdc`, `job-search-context.md`.
 
@@ -16,68 +16,159 @@ description: >-
 
 | Фраза | Действие |
 |-------|----------|
-| 09:00 GMT+3 / «утренний поиск» | Полный Aggregator pipeline → Telegram → артефакт |
-| «найди вакансии» / «проверь за сегодня» | **Новый** полный pipeline (не переиспользовать старый raw как замену) |
-| «покажи найденные» | Таблица из `job-search-daily/` за сегодня (или последний файл) + Match/письма; без нового поиска |
+| 09:00 GMT+3 / «утренний поиск» | Scripted fetch + merge → agent Mechanic 1 → Match → Telegram → артефакт |
+| «найди вакансии» / «проверь за сегодня» | **Новый** полный pipeline (не переиспользовать старый raw) |
+| «покажи найденные» | Таблица из `job-search-daily/` за сегодня + Match/письма; **без** нового поиска |
 
-История — только для dedupe, NEW/REPOSTED, проверки писем.
+История — только для dedupe, NEW/REPOSTED, проверки писем. Source of truth: **`job-search-context.md`** (не отдельный vacancies-history.json).
 
 ---
 
-## Mechanic 1 — краткая карта
-
-Полный текст: `aggregator-search.mdc`. Порядок **строго**:
+## Daily pipeline (конвейер)
 
 ```
-collect ALL sources → merge → normalize → originals → dedupe
-→ blacklist → history/fingerprint → REPOSTED → full JD → Match → output
+09:00 Minsk
+│
+├─ [SCRIPT] npm run jobs:daily
+│   ├─ aggregator-hh-kz (--days 2)
+│   ├─ company-search BY, KZ, Tier A (--days 2)
+│   └─ merge-job-raw.mjs
+│
+├─ [AGENT] Mechanic 1 — rabota, hh.ru, designer, habr, getmatch, geekjob, hirehi, hirify
+│   → job-search-daily/YYYY-MM-DD-agent-raw.json (optional)
+│   → npm run jobs:merge
+│
+├─ [AGENT] blacklist → history → full JD → prefs (BY/KZ eligibility + CIS-core EU/US)
+│   → Match → Отклик (prefs > Match)
+│
+├─ job-search-daily/YYYY-MM-DD.md (полная таблица)
+├─ telegram-job-digest.mjs (≤10 NEW, **без писем**)
+└─ update job-search-context.md
+
+Cover letters: только «покажи найденные» / явный запрос — **не в cron/TG**.
+Internet discovery (site:greenhouse…): **weekly** или Pass 2, не daily.
+Tier C (Big Tech): **weekly** (`jobs:company-search:all`), не daily.
+```
+
+### Команды
+
+```bash
+cd /Users/siarhei/Documents/Projects/workspace/portfolio
+
+npm run jobs:daily              # fetch BY/KZ/A + hh.kz + merge + stub .md
+npm run jobs:daily:fetch        # только scripted fetch
+npm run jobs:daily:merge        # только merge (если raw уже есть)
+npm run jobs:merge              # merge сегодня (Minsk date)
+npm run jobs:merge -- --date 2026-08-10 --days 2
+
+# Отдельные каналы
+npm run jobs:aggregator-hh-kz -- --days 2
+npm run jobs:company-search:by -- --days 2
+npm run jobs:company-search:kz -- --days 2
+node scripts/company-careers-search.mjs --priority A --days 2 --out job-search-daily/YYYY-MM-DD-company-a-raw.json
+```
+
+---
+
+## Два механизма (merge только перед dedupe)
+
+**Mechanic 1 — Aggregator:** rabota.by · hh.ru · designer.ru · career.habr.com · getmatch · geekjob · hirehi · hirify · **hh.kz · almaty.hh.kz**
+
+**Mechanic 2 — Company/ATS:** `company-careers-search.mjs` + `scripts/data/company-careers-watchlist.json`
+
+| Расписание | Pool |
+|------------|------|
+| **Daily** | BY Tier A, KZ, Product Tier A, hh.kz |
+| **2–3×/week** | `--priority EU` |
+| **Weekly** | `--all` (Tier C Big Tech) |
+
+Merge: `scripts/merge-job-raw.mjs` · lib: `scripts/lib/job-merge.mjs`
+
+Авто-входы merge для даты `YYYY-MM-DD`:
+
+- `YYYY-MM-DD-hh-kz-raw.json`
+- `YYYY-MM-DD-company-by-raw.json`
+- `YYYY-MM-DD-company-kz-raw.json`
+- `YYYY-MM-DD-company-a-raw.json`
+- `YYYY-MM-DD-agent-raw.json` (после agent Mechanic 1)
+
+Выход: `YYYY-MM-DD-merged-raw.json` + `.md`
+
+---
+
+## Geo / eligibility (два слоя)
+
+**Слой A — prefs (все вакансии):** remote из РБ; hybrid обязателен → нет; «удалённо по РФ» → нет; EU/US/Poland → CIS-core; Black List.
+
+**Слой B — channel (KZ/BY компании):**
+
+- KZ: `scripts/lib/kz-eligibility.mjs` — `REMOTE_BY` / `REMOTE_CIS` / `UNKNOWN` (да*) / `REMOTE_KZ_ONLY` / `HYBRID_KZ` → нет
+- BY: `scripts/lib/by-eligibility.mjs` — per vacancy; «белорусское происхождение» ≠ «нанимает из BY»
+
+ATS `remote: true` у KZ-компании **не** = remote из BY автоматом.
+
+---
+
+## Порядок после merge
+
+```
+normalize (в merge) → find originals (Hirify/HireHi!) → dedupe (в merge)
+→ blacklist → history/fingerprint → REPOSTED → full JD → prefs + eligibility → Match → output
 ```
 
 **Не:** `search → analyze → stop`.
 
-### Источники (все 8)
-
-rabota.by · hh.ru · designer.ru · career.habr.com · getmatch.ru · geekjob.ru · hirehi.ru · hirify.me
-
-### Raw без анализа
-
-Минимум полей: `company`, `title`, `source`, `source_url`, `original_url?`, `publication_date`, `location`, `remote?`, `hirify_url?`, `hirehi_url?`.
-
-Период Telegram/основной выдачи: **вчера + сегодня** (Minsk). Старше → `## Raw skipped (date)` в артефакте.
-
-### Запросы
-
-См. список в `aggregator-search.mdc` § Поисковые запросы — **несколько** на источник, не один.
+Период Telegram/основной выдачи: **вчера + сегодня** (Minsk).
 
 ### Повтор / REPOSTED
 
-- **Повтор** = cover letter уже был (fingerprint совпал).
-- **REPOSTED** = новая `publication_date` + письмо **>7 дней** назад → **да, повтор** + новое письмо.
+- **Повтор** = cover letter уже был (fingerprint совпал) → не писать снова
+- **REPOSTED** = новая `publication_date` + письмо **>7 дней** → **да, повтор** + новое письмо
+- **APPLIED** — не в автоматике; только ручной «Лог откликов» в context.md
 
-### Выдача
+### Match vs Отклик
 
-| Канал | Что |
-|-------|-----|
-| **Telegram** | ≤10, stats + список, только original URL |
-| **Чат** | **Полная** таблица (да/нет/Повтор), Quick copy, письма для да/да*/да, повтор |
+- **Match %** — fit по роли (скиллы, domain)
+- **Отклик** — да/да*/нет/Повтор; **prefs важнее Match**
+- Reserve 65–74% — секция в артефакте, не в TG
 
 ---
 
 ## Pass 2
 
-Если после Mechanic 1 в дайджесте **<5** строк с Отклик да/да*:
+Если после полного pipeline **<5** строк с Отклик да/да*:
 
-- Доп. запросы (Product UX, B2B SaaS designer, FinTech designer, Lead PD…)
-- getmatch/geekjob — «за 3 дня» если сутки пустые
-- hirify/hirehi — сортировка по дате, оригиналы обязательны
+- Доп. queries (Product UX, B2B SaaS, FinTech, Lead PD…)
+- getmatch/geekjob — «за 3 дня»
+- hirify/hirehi — по дате, оригиналы обязательны
+- **Discovery** `site:greenhouse.io` — если ещё не делали на неделе
 
-Всё ещё only yesterday/today для Telegram. Артефакт: `pass: 2`.
+Артефакт: `pass: 2`.
 
 ---
 
-## Mechanic 2 — Web / Company Search
+## agent-raw.json (Mechanic 1 от агента)
 
-TBD. Отдельный raw → merge на шаге merge Mechanic 1. Не запускать без спецификации.
+```json
+{
+  "date": "YYYY-MM-DD",
+  "mechanic": "1-agent",
+  "items": [
+    {
+      "company": "…",
+      "title": "…",
+      "source": "hh.ru",
+      "source_url": "…",
+      "original_url": "…",
+      "publication_date": "YYYY-MM-DD",
+      "location": "…",
+      "remote": true
+    }
+  ]
+}
+```
+
+После записи: `npm run jobs:merge -- --date YYYY-MM-DD`
 
 ---
 
@@ -85,62 +176,29 @@ TBD. Отдельный raw → merge на шаге merge Mechanic 1. Не за�
 
 Topic: `message_thread_id=265`, chat `-1004366676583`.
 
-**Шапка:**
-
-```text
-🔎 Vacancy Search — DD.MM.YYYY
-Найдено: N · dedupe: M · Match≥75%: L · NEW: X · Reposted: Y
-```
-
-**Пункт (≤10):**
-
-```text
-1. Product Designer
-в Компания
-https://original-url
-Remote
-09.08.2026
-```
-
 ```bash
-cd /Users/siarhei/Documents/Projects/workspace/portfolio
 node --env-file=../eskviz-landing/.env.local scripts/telegram-job-digest.mjs --file job-search-daily/YYYY-MM-DD.md
 ```
+
+≤10 пунктов, stats + original URL, **без cover letters**.
 
 ---
 
 ## Artifact `job-search-daily/YYYY-MM-DD.md`
 
+Stub создаёт `daily-vacancy-pipeline.mjs`; agent дополняет после Match.
+
 ```markdown
 # New Job · YYYY-MM-DD
-
-- timezone: Europe/Minsk
-- generated_at: ISO
-- mechanic: 1
-- pass: 1 | 2
-
 ## Coverage Report
-(rabota.by … hirify — checked/unavailable; raw/dedupe/match counts)
-
 ## List (Telegram)
-…
-
 ## Items (all scored)
-| # | role | company | url | location | published | match | apply | status |
-
-status: NEW | REPOSTED | Повтор | RESERVE
-
 ## Reserve (65–74%)
-…
-
 ## Raw skipped (date)
-…
-
 ## Dedup merged
-…
 ```
 
-После поста → URL в `job-search-context.md` «Уже показывали»; при письме → «Лог откликов» + fingerprint в Vacancy history.
+После поста → URL в `job-search-context.md`; при письме → fingerprint + `cover_letter_created_at`.
 
 ---
 
@@ -148,6 +206,8 @@ status: NEW | REPOSTED | Повтор | RESERVE
 
 - ≤10 в Telegram, но **не** ограничивать raw-сбор десяткой
 - Не HireHi/Hirify как apply-URL
-- Нe 2 письма в чат без полной таблицы
+- Не cover letters в cron/TG
+- Не 2 письма в чат без полной таблицы
 - hh API forbidden → web, не «0 вакансий»
-- Нe расширять blacklist
+- Не расширять blacklist
+- Не daily Tier C + site: discovery
