@@ -1,135 +1,153 @@
 ---
 name: daily-job-digest
 description: >-
-  Morning Product Designer job digest for Siarhei: search fresh vacancies
-  (yesterday/today), post numbered list to Telegram topic New Job, save artifact
-  under job-search-daily/. Use when running the 09:00 GMT+3 digest, «утренний
-  поиск вакансий», or when user says «покажи найденные вакансии».
+  Morning Product Designer job digest: Aggregator Search (Mechanic 1) per
+  aggregator-search.mdc; Mechanic 2 TBD. Telegram New Job + job-search-daily/.
+  Triggers: 09:00 GMT+3, «утренний поиск», «найди вакансии», «покажи найденные».
 ---
 
 # Daily Job Digest (New Job)
 
-Кандидат и фильтры: `.cursor/rules/candidate-profile.mdc`, `vacancy-search.mdc`, `vacancy-analysis.mdc`, `job-search-context.md`.
+Правила pipeline: **`.cursor/rules/aggregator-search.mdc`** (Mechanic 1).
+
+Кандидат: `candidate-profile.mdc`, `vacancy-search.mdc`, `vacancy-analysis.mdc`, `job-search-context.md`.
 
 ## Triggers
 
-1. **Утренний дайджест** (расписание 09:00 GMT+3 / Cursor Automation / «запусти утренний поиск») → поиск → Telegram → артефакт.
-2. **«покажи найденные вакансии»** → таблица Match + письма для да/да* из **сегодняшнего** (или последнего) файла в `job-search-daily/`. **Не** искать заново, пока пользователь не попросит.
+| Фраза | Действие |
+|-------|----------|
+| 09:00 GMT+3 / «утренний поиск» | Полный Aggregator pipeline → Telegram → артефакт |
+| «найди вакансии» / «проверь за сегодня» | **Новый** полный pipeline (не переиспользовать старый raw как замену) |
+| «покажи найденные» | Таблица из `job-search-daily/` за сегодня (или последний файл) + Match/письма; без нового поиска |
 
-## Hard limits
+История — только для dedupe, NEW/REPOSTED, проверки писем.
 
-- **≤ 10** вакансий за день.
-- **Свежесть:** дата публикации = **вчера или сегодня** (календарный день Europe/Minsk). Старше → не включать (даже при высоком Match).
-- Соответствие white/black list + **только remote** из РБ (hybrid → skip) + вне СНГ только CIS-core.
-- ATS preferred location без Remote(any) → не включать.
-- Дедуп: не включать URL из `job-search-context.md` → «Уже показывали», кроме случая обновлённой даты публикации → можно как «да, повтор» только на этапе «покажи найденные», не дублировать в утреннем списке без пометки.
-- **HireHi / hirehi.ru / hirihi:** искать можно; в списке и письмах — **только оригинал** (hh / careers / LinkedIn). HireHi-URL запрещены (`vacancy-search.mdc`).
+---
 
-## Search order (обязательно)
+## Mechanic 1 — краткая карта
 
-Цель Pass 1+2: набрать **как можно больше** валидных (remote, фильтры, свежие) до потолка **10**. Не останавливаться на 2–3 матчах, пока не пройдены источники и запросы ниже.
+Полный текст: `aggregator-search.mdc`. Порядок **строго**:
 
-### Pass 1 (широкий)
+```
+collect ALL sources → merge → normalize → originals → dedupe
+→ blacklist → history/fingerprint → REPOSTED → full JD → Match → output
+```
 
-Пройти **все** блоки ниже; внутри блока — несколько запросов, не один.
+**Не:** `search → analyze → stop`.
 
-1. **СНГ / RU:** hh.ru → rabota.by → HireHi (только как индекс) → Habr Career  
-2. **International:** hirify.me → LinkedIn → Wellfound → Otta → Remote OK → We Work Remotely → Dribbble Jobs → Behance Jobs  
-3. **EU/startup boards:** The Hub → Jobbsafari → Glassdoor → Get on Board  
+### Источники (все 8)
 
-**Запросы (минимум, по очереди):**  
-Product Designer · Senior Product Designer · Product UX · UX/UI Designer (product / SaaS) · UI Designer product · Lead Product Designer (только если не office/hybrid).  
+rabota.by · hh.ru · designer.ru · career.habr.com · getmatch.ru · geekjob.ru · hirehi.ru · hirify.me
 
-Фильтры на площадках где есть: remote / удалённо; дата = yesterday/today.  
-Не брать marketing / graphic / motion / brand-only.  
+### Raw без анализа
 
-Перед концом Pass 1: сверить, что по hh (и аналогам) реально просмотрены результаты за **вчера и сегодня**, не только первая страница одного запроса.
+Минимум полей: `company`, `title`, `source`, `source_url`, `original_url?`, `publication_date`, `location`, `remote?`, `hirify_url?`, `hirehi_url?`.
 
-### Pass 2 (если после Pass 1 **count < 5**)
+Период Telegram/основной выдачи: **вчера + сегодня** (Minsk). Старше → `## Raw skipped (date)` в артефакте.
 
-Запускать не только при пустом списке, а если после Pass 1 **меньше 5** вакансий в дайджесте.
+### Запросы
 
-Более глубокий проход: смежные формулировки (Product UX, UI/UX Designer product company, B2B SaaS designer, FinTech designer), Dou.ua / Djinni (не iGaming), careers CIS-founded EU (PandaDoc, Flo, JetBrains, Capital.com, TradingView, BetterMe, Muse…), повторный hirify/hh с другими фильтрами и сортировкой по дате. Всё ещё только yesterday/today. Добивать до ≤10.
+См. список в `aggregator-search.mdc` § Поисковые запросы — **несколько** на источник, не один.
 
-Если после Pass 2 всё ещё **0** → в Telegram: одна строка `Новых вакансий за вчера–сегодня не найдено (Pass 1+2).` + сохранить артефакт с `count: 0`.  
-Если Pass 2 не нужен (Pass 1 уже ≥5) → в артефакте `pass: 1`. Если Pass 2 запускался → `pass: 2` (даже если итого меньше 5).
+### Повтор / REPOSTED
 
-## Morning output → Telegram topic **New Job**
+- **Повтор** = cover letter уже был (fingerprint совпал).
+- **REPOSTED** = новая `publication_date` + письмо **>7 дней** назад → **да, повтор** + новое письмо.
 
-Topic: `https://t.me/c/4366676583/265/266` → `message_thread_id=265`, chat `-1004366676583`.
+### Выдача
 
-Формат **каждого** пункта (verbatim structure):
+| Канал | Что |
+|-------|-----|
+| **Telegram** | ≤10, stats + список, только original URL |
+| **Чат** | **Полная** таблица (да/нет/Повтор), Quick copy, письма для да/да*/да, повтор |
+
+---
+
+## Pass 2
+
+Если после Mechanic 1 в дайджесте **<5** строк с Отклик да/да*:
+
+- Доп. запросы (Product UX, B2B SaaS designer, FinTech designer, Lead PD…)
+- getmatch/geekjob — «за 3 дня» если сутки пустые
+- hirify/hirehi — сортировка по дате, оригиналы обязательны
+
+Всё ещё only yesterday/today для Telegram. Артефакт: `pass: 2`.
+
+---
+
+## Mechanic 2 — Web / Company Search
+
+TBD. Отдельный raw → merge на шаге merge Mechanic 1. Не запускать без спецификации.
+
+---
+
+## Telegram
+
+Topic: `message_thread_id=265`, chat `-1004366676583`.
+
+**Шапка:**
+
+```text
+🔎 Vacancy Search — DD.MM.YYYY
+Найдено: N · dedupe: M · Match≥75%: L · NEW: X · Reposted: Y
+```
+
+**Пункт (≤10):**
 
 ```text
 1. Product Designer
-в Яндекс
-https://…
-Москва
-06.08.2026
+в Компания
+https://original-url
+Remote
+09.08.2026
 ```
-
-Правила строк:
-
-1. Роль (как в вакансии)  
-2. `в {Компания}`  
-3. Ссылка (оригинал)  
-4. Город / Remote / Hybrid + город  
-5. Дата вакансии `DD.MM.YYYY`
-
-Между пунктами — пустая строка. Заголовок сообщения:
-
-```text
-New Job · DD.MM.YYYY
-≤10 · только вчера/сегодня · Minsk
-```
-
-Пост в Telegram:
 
 ```bash
 cd /Users/siarhei/Documents/Projects/workspace/portfolio
 node --env-file=../eskviz-landing/.env.local scripts/telegram-job-digest.mjs --file job-search-daily/YYYY-MM-DD.md
 ```
 
-Или pipe текста: `node …/telegram-job-digest.mjs --stdin`
+---
 
-## Artifact (обязательно)
-
-Файл: `job-search-daily/YYYY-MM-DD.md` (дата прогона, Minsk).
+## Artifact `job-search-daily/YYYY-MM-DD.md`
 
 ```markdown
 # New Job · YYYY-MM-DD
 
 - timezone: Europe/Minsk
 - generated_at: ISO
-- count: N
+- mechanic: 1
 - pass: 1 | 2
 
+## Coverage Report
+(rabota.by … hirify — checked/unavailable; raw/dedupe/match counts)
+
 ## List (Telegram)
+…
 
-(тот же текст, что ушёл в топик)
+## Items (all scored)
+| # | role | company | url | location | published | match | apply | status |
 
-## Items
+status: NEW | REPOSTED | Повтор | RESERVE
 
-| # | role | company | url | location | published | notes |
-|---|------|---------|-----|----------|-----------|-------|
-| 1 | … | … | … | … | YYYY-MM-DD | CIS / source |
+## Reserve (65–74%)
+…
 
-## Dedup log
+## Raw skipped (date)
+…
 
-Добавить URL в `job-search-context.md` → «Уже показывали / рекомендовали» после поста.
+## Dedup merged
+…
 ```
 
-## «покажи найденные вакансии»
+После поста → URL в `job-search-context.md` «Уже показывали»; при письме → «Лог откликов» + fingerprint в Vacancy history.
 
-1. Прочитать `job-search-daily/` за сегодня; если нет — последний файл.  
-2. Для каждого item: полный JD (если ещё нет) → Match / Отклик по `vacancy-analysis.mdc`.  
-3. Выдать по `vacancy-analysis.mdc` default: **таблица** (роль + **дата**; сортировка Отклик → дата desc) → **один Quick copy** → письма для да/да* по дате desc (`cover-letter.mdc`) со ссылкой под заголовком.  
-4. Не пересылать заново в Telegram, если пользователь не просит.
+---
 
 ## Anti-patterns
 
-- Не постить >10.
-- Не постить «почти свежие» (2+ дня).
-- Не HireHi-ссылки.
-- Не Western core вне СНГ без CIS-team.
-- Не iGaming / gamedev / marketing-design / outstaff-only.
+- ≤10 в Telegram, но **не** ограничивать raw-сбор десяткой
+- Не HireHi/Hirify как apply-URL
+- Нe 2 письма в чат без полной таблицы
+- hh API forbidden → web, не «0 вакансий»
+- Нe расширять blacklist

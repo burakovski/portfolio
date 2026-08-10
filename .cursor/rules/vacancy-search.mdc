@@ -7,24 +7,27 @@ alwaysApply: true
 
 Использовать вместе с `candidate-profile.mdc` (prefs + профиль) и `vacancy-analysis.mdc` (Match + формат ответа).
 
+**Aggregator / утренний дайджест:** pipeline **`aggregator-search.mdc`** + skill `.agents/skills/daily-job-digest/SKILL.md` — сначала полный raw-сбор со всех 8 источников, Match только после dedupe/history.
+
 Даже при высоком Match **Black List → не включать** в подборку (кроме явного запроса пользователя).
 
 Если отрасль неясна — не исключай сразу: изучи продукт, сайт, JD.
 
 ---
 
-# Алгоритм
+# Алгоритм (после Aggregator pipeline)
 
 1. Искать в White List отраслях (сначала ⭐⭐⭐⭐⭐).
 2. Сверить с профилем и допустимыми задачами.
-3. Исключить Black List.
-4. Применить Apply preferences (**только remote** из РБ, без hybrid/reloc, оформление…).
+3. Исключить Black List (**только** § Black List ниже — не расширять).
+4. Применить Apply preferences (remote из РБ; см. таблицу remote/hybrid в `candidate-profile.mdc`; без reloc…).
 4a. Если вакансия **вне СНГ** — проверить **костяк команды из СНГ** (`candidate-profile.mdc`). Нет / неясно → **не включать**.
 4b. Обязательное поле локации в ATS без Belarus / Remote (any) / remote-from-BY → **не включать** / Отклик = нет.
+4c. **«Удалённо или гибрид»** (выбор) → можно включать. **Обязательный** hybrid / офис иногда / «удалённо по РФ» → **не включать**.
 5. Посчитать Match.
 6. Отсортировать: industry priority → Match → org fit.
 7. Выдать default-формат из `vacancy-analysis.mdc` (таблица + письма для да/да*).
-8. Дописать новые URL в `job-search-context.md` → «Уже показывали».
+8. Дописать новые URL + fingerprint в `job-search-context.md`.
 
 ---
 
@@ -115,7 +118,8 @@ Porn / webcam / erotic / dating — **не** авто-нет. Скорь по р
 Продажа часов · аутсорс · студия · много клиентов без своего продукта — **ок**, подходит.
 
 **Не резать** также из‑за:
-- «рассматриваем кандидатов из РФ» / residency РФ — ГПХ/оформление РФ ок; remote из BY ок;
+- «рассматриваем кандидатов из РФ» / residency РФ — ГПХ/оформление РФ ок; **если remote из BY доступен** — ок;
+- «удалённо по РФ / внутри страны» без РБ → **режь** (`candidate-profile.mdc` § Формат);
 - вилки ЗП (ЗП prefs не режем).
 
 ---

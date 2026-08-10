@@ -104,21 +104,41 @@ Siarhei Burakouski
 
 ---
 
+# Language
+
+Professional · natural · confident · humble · human.
+
+Never arrogant. Never promotional. Never overly formal. Never robotic.
+
+---
+
 # Never do this
 
 Never start with: I am writing to… / My name is… / I would like to apply… / I was excited… / Your company is amazing… / I have always dreamed… / I believe I am the perfect candidate…
+
+Avoid these completely.
 
 ---
 
 # Avoid AI Writing Patterns
 
+Do not write like an AI assistant.
+
 Avoid: I am excited… / thrilled… / passionate about… / cutting-edge… / world-class… / innovative solutions… / leverage… / dynamic environment… / fast-paced… / highly motivated… / dream company… / perfect fit… / outstanding opportunity…
+
+These make the letter feel generated.
 
 ---
 
 # Do not analyze the company's product
 
-Do not pretend to know the company's problems. Avoid unsolicited consulting ("The biggest challenge for products like yours…"). Focus on your own experience.
+Do not pretend to know the company's problems. Avoid unsolicited consulting, e.g.:
+
+- "The biggest challenge for products like yours…"
+- "Products at this scale usually struggle with…"
+- "This type of platform typically has…"
+
+Focus on your own experience.
 
 ---
 
@@ -126,7 +146,7 @@ Do not pretend to know the company's problems. Avoid unsolicited consulting ("Th
 
 Every letter must be unique. Before writing identify: product; team responsibilities; key expectations; main design challenges; strongest matching project.
 
-Build the letter around that connection. Never reuse the same opening or identical paragraph structure.
+Build the letter around that connection. Never reuse the same opening or identical paragraph structure. Never produce template-like text.
 
 Letter hooks: `vacancy-analysis.mdc` (e.g. trading → FTR.Dealing).
 
@@ -142,12 +162,15 @@ Do not position as UI-only / visual designer / looking for mentorship.
 
 # Final Validation
 
-- Sounds human
+Before returning the letter:
+
+- Sounds like a human wrote it
 - Doesn't repeat the CV
 - Doesn't retell the vacancy
-- No HR/AI clichés
-- Explains relevance
+- No generic HR clichés
+- No AI clichés
+- Explains why this experience is relevant
 - Facts only from CV/portfolio
 - Reads naturally aloud
 
-If any fail → rewrite.
+If any answer is no → rewrite.

@@ -99,8 +99,8 @@ Domain 80%+ только при прямом или очень близком о
 | Фильтр | Правило |
 |--------|---------|
 | ЗП | пока не смотрим |
-| Remote | **только remote** из РБ; hybrid / office → **нет** |
-| Hybrid | любой hybrid → **нет**; в письмах не писать «open to hybrid» |
+| Remote | remote из РБ ок; **«удалённо по РФ / внутри страны»** без РБ → **нет** |
+| Hybrid | **обязательный** hybrid / офис N дней / «иногда в офис» → **нет**; **«удалённо или гибрид»** как выбор → **ок** (в письме только remote) |
 | Reloc | **не предлагаем**; форма без remote-any → **нет** (`candidate-profile.mdc`) |
 | Оформление | ок: ТК РБ, ТК РФ, ГПХ; декрет → `да*` |
 | Blacklist | казино, ставки, gamedev, comm/marketing design, + полный список в `vacancy-search.mdc` → **нет** |
@@ -110,7 +110,7 @@ Domain 80%+ только при прямом или очень близком о
 Также: тестовое, «портфолио в первом сообщении», must-have стек которого нет, явный анти-fit роли.
 
 **Prefs важнее цифры Match.** Сначала фильтры → потом «да / нет / да*».  
-**Урок 2026-08:** TradingView hybrid; JetBrains/Capital preferred location без remote-any → **нет**. Только remote; не писать «open to hybrid/reloc». Вне hh.ru — в письме без portfolio/ATS URL.
+**Урок 2026-08:** TradingView **обязательный** hybrid; JetBrains/Capital preferred location без remote-any → **нет**. СберЗдоровье «удалённый внутри страны» → **нет** (РФ). DigitalLine «удалённо или гибрид» → **ок**. В письмах не писать «open to hybrid/reloc». Вне hh.ru — в письме без portfolio/ATS URL.
 ---
 
 # Checklists

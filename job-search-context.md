@@ -9,6 +9,7 @@
 - `.cursor/rules/vacancy-search.mdc` — white/black list при самостоятельном поиске
 - `.cursor/rules/cover-letter.mdc` — письма: HR на hh, интерес → опыт → польза
 - `.agents/skills/daily-job-digest/SKILL.md` — утренний дайджест → Telegram New Job + `job-search-daily/`
+- `.cursor/rules/aggregator-search.mdc` — Mechanic 1: raw-сбор 8 источников → dedupe → history → Match
 
 ### CV (EN)
 
@@ -35,13 +36,13 @@ RU: `public/cv/cv-ru-designer-burakouski.pdf`.
 - В письме: один главный крючок (KIT / PayDala / Carbon+Eldorado / **FTR.Dealing** / DS).
 - Дедуп: см. `vacancy-analysis.mdc` § Дедуп; не повторять ссылки в поиске; у пользователя — «Повтор» / «да, повтор».
 - **Вне СНГ:** костяк команды из СНГ обязателен; иначе Отклик = нет / не включать в поиск.
-- **Только remote:** hybrid (TradingView и т.п.) → нет; ATS без Remote(any) (JetBrains, Capital) → нет. Не писать «open to hybrid/reloc».
+- **Remote/hybrid (2026-08-09):** «удалённо или гибрид» (выбор) → ок; обязательный hybrid / офис иногда → нет; «удалённо по РФ / внутри страны» без РБ → нет. В письмах не писать «open to hybrid/reloc». ATS без Remote(any) → нет.
 - Вне hh.ru — письмо без ссылок на portfolio/ATS CV.
 
 ## Apply preferences
 
 - ЗП: вилку пока не фильтруем
-- Формат: **только remote**; hybrid / office → нет; в письмах не писать «open to hybrid»
+- Формат: remote из РБ; «удалённо или гибрид» ок; обязательный hybrid / «удалённо по РФ» → нет; в письмах только remote
 - **Без reloc:** ATS location без Remote(any) → нет
 - Вне hh.ru: в сопроводительном **без** portfolio/ATS URL (они в Quick copy / полях формы)
 - Оформление: ТК РБ / ТК РФ / ГПХ; декрет → да*
@@ -126,6 +127,56 @@ RU: `public/cv/cv-ru-designer-burakouski.pdf`.
 | 2026-08-07 | designer.ru batch: Rail Monsters / Thesis / Vide Infra / F Date&Eat / designhunt / Vondo / OneTwoTrip — все нет | designer.ru/u/* в чате 07.08 |
 | 2026-08-07 | Blacklist soften: crypto/adult/MLM/outstaff не блочить; agency только >50%; dating ок; РФ/ЗП не стоп · пересчёт F Date&Eat+designhunt+Vondo да* | rules + чат 07.08 |
 | 2026-08-07 | Re-score today links → да/да*: Домовёнок, Overgear, Mini App gifts NDA, designhunt, Vondo, F Date&Eat, ProductHow | чат 07.08 evening |
+| 2026-08-07 | hh batch evening: ОТП Банк да · Онкологика да* · ИдаПроджект да* · Савельев×2 gamedev · übernatural Framer/comm · iGaming Повтор · Кристальный мир iGaming · Corestaff motion lead · Яндекс Практикум performance | hh/rabota ids в чате 07.08 evening |
+| 2026-08-07 | ОТП Банк — UX/UI Premium & Private | https://hh.ru/vacancy/135850003 |
+| 2026-08-07 | Онкологика — UX/UI | https://hh.ru/vacancy/136036193 |
+| 2026-08-07 | ИдаПроджект — UI/UX PropTech | https://hh.ru/vacancy/134807413 |
+| 2026-08-07 | Савельев — PD (игровой, дубль Мск/СПб) | https://hh.ru/vacancy/135853185 · https://hh.ru/vacancy/135853184 |
+| 2026-08-07 | übernatural — Middle/Senior UX/UI Web | https://hh.ru/vacancy/135877693 |
+| 2026-08-07 | Кристальный мир трейд — UI/UX iGaming | https://rabota.by/vacancy/136030815 |
+| 2026-08-07 | Corestaff — Руководитель отдела дизайна | https://hh.ru/vacancy/135902165 |
+| 2026-08-07 | Яндекс Практикум — Перфоманс-дизайнер | https://hh.ru/vacancy/136038497 |
+| 2026-08-07 | HireHi batch: Доктор Маркетинг/NDA Tilda/Spinbetter нет · Revolut Platform нет (CIS) · Hire Feed да* | hirehi 73533·73615·73737·73741·73766 |
+| 2026-08-07 | Revolut — PD Platform / internal | https://www.revolut.com/careers/position/product-designer-platform-1182efdd-0355-4b8e-8d09-975f04aef43b/ · hirehi 73737 |
+| 2026-08-07 | Hire Feed — UX/UI AI products (contract) | https://hirehi.ru/design/ux-ui-designer-for-ai-products-73741 · оригинал не найден |
+| 2026-08-07 | Доктор Маркетинг — веб медклиники | https://hirehi.ru/design/veb-dizainer-dlia-meditsinskikh-klinik-73533 · https://www.job.uprock.ru/vacancies/doktor-marketing |
+| 2026-08-07 | Spinbetter — UX/UI iGaming | https://hirehi.ru/design/ux-ui-designer-v-igaming-73766 |
+| 2026-08-09 | IT_One — Product designer (PropTech SuperApp) | https://career.habr.com/vacancies/1000168126 |
+| 2026-08-09 | СберЗдоровье — Продуктовый дизайнер | https://career.habr.com/vacancies/1000166704 |
+| 2026-08-09 | МТС Финтех — Продуктовый дизайнер 3D | https://career.habr.com/vacancies/1000167270 |
+| 2026-08-09 | ВТБ — Коммуникационный арт-директор (оффлайн) | https://career.habr.com/vacancies/1000165297 |
+| 2026-08-09 | designer.ru batch: Pragmatica Senior да* · F Date/designhunt/Vondo Повтор · Mark Weber/Tilda/Rail/Thesis/Vide/OTT/Paradox/CISS нет | designer.ru links в чате 09.08 |
+| 2026-08-09 | Pragmatica — Senior PD | https://designer.ru/u/pragmatica-ishchet-senior-produktovogo-dizaynera/ |
+| 2026-08-09 | hh/rabota batch: Paralect да*,повтор · Kushnarev iOS да* · DigitalLine hybrid нет · Glushkova FE нет | 135467167 · 134056092 · 136046416 · 136046373 |
+| 2026-08-09 | DigitalLine — Senior PD · пересчёт да* («удалённо или гибрид» = remote ок) | https://hh.ru/vacancy/135467167 |
+| 2026-08-09 | HireHi batch: MYTENNIS+Web3+Quik Hire да* · Complexity RF-only/YouTrip CIS/Bending Spoons office/Spinbetter/Roblox/wedding нет · Kushnarev Повтор | hirehi 73872…74283 |
+| 2026-08-09 | Hirify batch: Introvert+Трумен Ева+T-Bank Biotech да* · RF-only/sales/marketing/IT_One·Scanport Повтор | hirify 733643…819691 |
+| 2026-08-10 | Mechanic 1 pass: Genesis Yesim · DigitalLine · IT_One · Roblox · Pragmatica · T-Bank · Introvert · Trumen | job-search-daily/2026-08-10.md |
+| 2026-08-10 | Genesis Group AG — Product Designer (Yesim) | https://hh.ru/vacancy/135264850 |
+| 2026-08-10 | DigitalLine — Senior PD (repost 09.08) | https://hh.ru/vacancy/135467167 |
+| 2026-08-10 | Двор Studio — UI/UX Roblox | https://hh.ru/vacancy/136048779 |
+
+## Vacancy history (fingerprint)
+
+Для Aggregator pipeline (`aggregator-search.mdc`): dedupe и REPOSTED не только по URL.
+
+```ts
+{
+  company: string
+  title: string
+  vacancy_url: string        // original apply URL
+  vacancy_fingerprint: string
+  first_seen: string         // YYYY-MM-DD
+  last_seen: string
+  publication_date: string
+  cover_letter_created: boolean
+  cover_letter_created_at?: string
+  analyzed: boolean
+  match?: number
+}
+```
+
+**REPOSTED:** новая `publication_date` + письмо >7 дней назад → да, повтор + новое письмо.
 
 ## Лог откликов
 

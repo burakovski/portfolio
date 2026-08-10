@@ -1,0 +1,243 @@
+---
+description: Aggregator Search (Mechanic 1) — сбор → dedupe → history → Match. Не смешивать с Web/Company Search.
+alwaysApply: true
+---
+
+# Vacancy Search — Aggregator Mode (Mechanic 1)
+
+Skill: `.agents/skills/daily-job-digest/SKILL.md` · Фильтры: `candidate-profile.mdc`, `vacancy-search.mdc` · Match/выдача: `vacancy-analysis.mdc`.
+
+## Два режима
+
+1. **Aggregator Search** (этот файл) — job boards и агрегаторы ниже.
+2. **Web / Company Search** (Mechanic 2, TBD) — career pages, ATS, открытый интернет. **Не смешивать** raw-массивы до merge.
+
+## Главный принцип
+
+**Coverage first → Filtering second → Ranking third**
+
+Pipeline:
+
+`сбор (raw) → нормализация → оригинал URL → dedupe → blacklist → history → full JD → Match → выдача`
+
+На этапе **сбора** не считать Match, не писать письма, **не останавливаться** после 2–5 «хороших» находок.
+
+Широкий funnel: если название/сниппет **может** быть product UX — в raw. Точный Match — после полного JD.
+
+Запрещённый паттерн: `search → analyze → search → analyze` (ранняя остановка).
+
+---
+
+## Период
+
+По умолчанию: **вчера + сегодня** (Europe/Minsk), rolling 2 календарных дня.
+
+Другой период — только если пользователь указал.
+
+`publication_date` обязателен; если неизвестна → `unknown` + проверка актуальности до финальной выдачи.
+
+---
+
+## Источники (обязательный проход каждый)
+
+Проверить **все**; если источник недоступен — `Source unavailable: <name>` в Coverage Report, поиск **неполный**.
+
+| # | Источник | Тип |
+|---|----------|-----|
+| 1 | https://rabota.by/ | открытый |
+| 2 | https://hh.ru/ | открытый (API 403 → web fetch) |
+| 3 | https://designer.ru/ | открытый |
+| 4 | https://career.habr.com/ | открытый |
+| 5 | https://getmatch.ru/ | открытый |
+| 6 | https://geekjob.ru/ | открытый |
+| 7 | https://hirehi.ru/ | полуоткрытый → оригинал |
+| 8 | https://hirify.me/ | полуоткрытый → оригинал |
+
+---
+
+## Поисковые запросы (на каждый источник — несколько)
+
+**Основные:** Product Designer · Senior Product Designer · Продуктовый дизайнер · Старший/Ведущий продуктовый дизайнер · UX/UI Designer · Senior UX/UI · UX Product Designer · Product UX/UI · Senior UX Designer · Experience Designer · Interaction Designer.
+
+**Дополнительные:** Lead Product Designer · Product Design Lead · Product Designer B2B · SaaS · FinTech · AI · CRM · Enterprise · Platform · Internal Tools.
+
+Не решать по названию: UX/UI с продуктом — ок; Product Designer с баннерами — режь по JD (Marketing Design в `vacancy-search.mdc`).
+
+---
+
+## География
+
+Следуй **`candidate-profile.mdc`** и **`vacancy-search.mdc`**, не расширяй сам:
+
+- База: **remote из Беларуси**.
+- СНГ (BY/RU/KZ/…) — без CIS-core фильтра.
+- EU/US/вне СНГ — **только** при подтверждённом CIS-core; иначе не включать / Отклик = нет.
+- Англоязычный JD ≠ западное ядро — проверяй About/Careers/LinkedIn.
+
+---
+
+## Black List
+
+**Только** список из `vacancy-search.mdc` § Black List — **не расширять**.
+
+На discovery сомнительную отрасль можно временно держать в raw; после определения компании/JD — режь по blacklist.
+
+**Не** добавлять в blacklist: crypto/web3, adult, MLM, outstaff — они скорятся по существующим правилам `vacancy-search.mdc`.
+
+---
+
+## Raw object (этап 1)
+
+```ts
+{
+  company: string
+  title: string
+  source: string
+  source_url: string
+  original_url?: string
+  publication_date?: string // YYYY-MM-DD | unknown
+  location?: string
+  remote?: boolean
+  salary?: string
+  short_description?: string
+  hirify_url?: string
+  hirehi_url?: string
+}
+```
+
+---
+
+## Приоритет URL (после поиска оригинала)
+
+1. Career page компании  
+2. ATS (Ashby, Lever, Greenhouse, Workable, SmartRecruiters, Teamtailor, Workday)  
+3. LinkedIn Jobs  
+4. hh / rabota.by / Habr Career  
+5. getmatch / geekjob / designer.ru  
+6. HireHi / Hirify  
+
+В выдаче — **original_url**; агрегатор — второй столбец или в notes.
+
+Поиск оригинала: company + title + уникальные фразы JD + продукт + локация.
+
+---
+
+## Нормализация и dedupe (этапы 2–3)
+
+- Нормализовать company/title (ООО, Ltd., Sr./Senior).
+- Дубликат: та же company + role (+ product/team) + схожий JD.
+- Один fingerprint на вакансию; не показывать HireHi + LinkedIn + Ashby тремя строками.
+
+**Fingerprint** (не только URL):
+
+`normalized_company + normalized_title + product/team + location + key_requirements`
+
+---
+
+## История и повтор (этап 4)
+
+Persistent: `job-search-context.md` → «Лог откликов», «Уже показывали», секция **Vacancy history** (fingerprint).
+
+| Поле | Назначение |
+|------|------------|
+| `cover_letter_created` | было письмо |
+| `cover_letter_created_at` | дата письма |
+| `publication_date` | дата публикации |
+| `vacancy_fingerprint` | dedupe / repost |
+
+**Повтор** = тот же fingerprint + **уже было cover letter** → Отклик **Повтор**, письмо не писать.
+
+**REPOSTED** (→ **да, повтор** / **да*, повтор** + **новое** письмо):
+
+- `new publication_date > previous publication_date`
+- предыдущее письмо **> 7 дней** назад
+
+Только «показывали» без письма — **не** Повтор; письмо можно писать.
+
+Новый URL ≠ новая вакансия (сверять fingerprint). Старый URL ≠ автоматический повтор.
+
+---
+
+## Анализ (этап 5)
+
+Только после: полный сбор → оригиналы → dedupe → history → full JD.
+
+`vacancy-analysis.mdc`: Must-have, стоп-факторы, Match, Отклик. **Prefs важнее Match.**
+
+Ранжирование (не замена Отклик):
+
+- приоритет A: Match ≥ 85%
+- основная: Match ≥ 75%
+- резерв 65–74%: отдельно в артефакте `## Reserve`, не смешивать с основной таблицей без запроса
+
+---
+
+## Coverage Report (внутренний, в артефакт)
+
+```
+rabota.by       checked | unavailable
+hh.ru           checked
+designer.ru     checked
+Habr Career     checked
+Getmatch        checked
+Geekjob         checked
+HireHi          checked
+Hirify          checked
+raw_count: N
+after_dedupe: M
+after_filters: K
+match_ge_75: L
+new: X
+reposted: Y
+```
+
+---
+
+## Выдача
+
+### Telegram (компактно)
+
+```text
+🔎 Vacancy Search — DD.MM.YYYY
+Найдено: N · dedupe: M · Match≥75%: L · NEW: X · Reposted: Y
+
+(список ≤10, только original URL — формат в SKILL.md)
+```
+
+### Чат / «покажи найденные»
+
+Полная таблица по **`vacancy-analysis.mdc`** (все строки за период после dedupe, включая нет/Повтор) → Quick copy → письма для да/да*/да, повтор.
+
+Письма: hh/rabota → `cover-letter.mdc`; EU/EN → `european-cover-letter.mdc`.
+
+---
+
+## Порядок выполнения (28 → сжатый checklist)
+
+1. Determine period  
+2–9. Search rabota.by → hh → designer.ru → Habr → getmatch → geekjob → HireHi → Hirify  
+10. Merge raw  
+11. Normalize  
+12. Find originals  
+13. Dedupe  
+14. Black list (`vacancy-search.mdc` only)  
+15. History / fingerprint  
+16. Detect REPOSTED  
+17. Fetch full descriptions  
+18. Analyze Match  
+19. Rank  
+20. Final table + letters  
+21. Update `job-search-context.md` + `job-search-daily/YYYY-MM-DD.md`
+
+---
+
+## Запрещено
+
+- Остановка после первых хороших результатов  
+- Match/письма на этапе raw-сбора  
+- Агрегатор как единственный apply-URL  
+- Одна вакансия несколько раз в таблице  
+- Пропуск обязательного источника без `unavailable`  
+- Выдуманные дата / Match  
+- Повторное письмо на ту же публикацию  
+- Расширение Black List сверх `vacancy-search.mdc`
