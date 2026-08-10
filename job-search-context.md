@@ -99,6 +99,11 @@ RU: `public/cv/cv-ru-designer-burakouski.pdf`.
 | 2026-08 | Постеры/кей-арт — Дизайнер | https://hh.ru/vacancy/135995858 |
 | 2026-08 | SocialJet — SocialLead Middle UI/UX | https://hh.ru/vacancy/135997095 |
 | 2026-08 | Сакура HRM — PD SaaS/B2B | https://hh.ru/vacancy/135679589 |
+| 2026-08-10 | СберЗдоровье — Продуктовый дизайнер | https://career.habr.com/vacancies/1000166704 |
+| 2026-08-10 | ArtWorkout — Product Designer (UI/UX + Visual) | https://hh.ru/vacancy/135702829 |
+| 2026-08-10 | Физикл — UX/UI-дизайнер (Health&Fitness) | https://hh.ru/vacancy/135364540 |
+| 2026-08-09 | Genesis Group AG (Yesim) — Product Designer | https://hh.ru/vacancy/135264850 |
+| 2026-08-09 | MYTENNIS.ONLINE — Senior Product-дизайнер (UX/UI) | https://hh.ru/vacancy/136049756 |
 
 ## Лог откликов
 
