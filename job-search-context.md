@@ -99,6 +99,8 @@ RU: `public/cv/cv-ru-designer-burakouski.pdf`.
 | 2026-08 | Постеры/кей-арт — Дизайнер | https://hh.ru/vacancy/135995858 |
 | 2026-08 | SocialJet — SocialLead Middle UI/UX | https://hh.ru/vacancy/135997095 |
 | 2026-08 | Сакура HRM — PD SaaS/B2B | https://hh.ru/vacancy/135679589 |
+| 2026-08-11 | Kids360 — Superstar Product Designer | https://hh.ru/vacancy/135540723 |
+| 2026-08-11 | Playerok — UX/UI PD | https://hh.ru/vacancy/135720676 |
 
 ## Лог откликов
 
