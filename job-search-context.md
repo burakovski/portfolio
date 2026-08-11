@@ -155,6 +155,29 @@ RU: `public/cv/cv-ru-designer-burakouski.pdf`.
 | 2026-08-10 | Genesis Group AG — Product Designer (Yesim) | https://hh.ru/vacancy/135264850 |
 | 2026-08-10 | DigitalLine — Senior PD (repost 09.08) | https://hh.ru/vacancy/135467167 |
 | 2026-08-10 | Двор Studio — UI/UX Roblox | https://hh.ru/vacancy/136048779 |
+| 2026-08-10 | Профи.ру — Старший PD | https://hh.ru/vacancy/135844985 |
+| 2026-08-10 | Sunmait — UX/UI Mobile (repost vs 134986024) | https://rabota.by/vacancy/136076999 |
+| 2026-08-10 | Фадеева — UX/UI (нет; = HireHi 74428) | https://hh.ru/vacancy/136063312 |
+| 2026-08-10 | Matcha: Bolt Staff PD · Circle Lead PD · HyperHug (все нет) | greenhouse stackblitz 4354791009 · circleso 5153629008 · HyperHug gamedev |
+| 2026-08-10 | Batch: СберЗдоровье нет · ArtWorkout нет · Физикл да,повтор · Genesis Yesim да · MYTENNIS да*,повтор | 1000166704 · 135702829 · 135364540 · 135264850 · 136049756 |
+| 2026-08-10 | Юджин/Про Хелс UX/UI · ОТП Digital UX/UI | https://rabota.by/vacancy/136080710 · https://hh.ru/vacancy/136086539 |
+| 2026-08-10 | PeopleDo — Senior PD / Design Engineer | https://getmatch.ru/vacancies/35700-senior-product-designer-design-engineer |
+| 2026-08-10 | Batch 13: T1·InfoTeCS·Domclick·Rostelecom TL·GOFOX·Optimacros · нет Watt/2GIS/ArtWorkout/iGaming/Viva · Повтор Yudgin/OTP | hh/rabota ids в чате |
+| 2026-08-10 | Tilda Senior PD · T-Bank PD · СберЗдоровье нет · OTP/InfoTeCS Повтор | getmatch 33602 · tbank career · habr 1000166704 · hirehi 74650·74687·74688 |
+| 2026-08-10 | Perfect.Live — Designer (нет: SMM/презентации/WP) | https://career.habr.com/vacancies/1000168141 |
+| 2026-08-10 | Hauswell — Senior/Арт-директор e-com (нет: карточки/баннеры) | https://hh.ru/vacancy/136098106 |
+| 2026-08-10 | Parabellum — дизайнер упаковки/брендинга AI (нет) | https://designer.ru/m/parabellum-ishchet-dizaynera-dlya-upakovki-produkta-menyayushchego-industriyu-ai/ |
+| 2026-08-11 | Batch hh: EvoAI да · Goulash/Altenar/Градиент/СберЗдоровье/iGaming/Hauswell нет|Повтор | 135745531 · 136117061 · 136120274 · 136124189 · 136128310 · 135289077 · 136098106 |
+| 2026-08-11 | EvoAI — Middle UX/UI (B2B SaaS AI agents) | https://hh.ru/vacancy/136120274 |
+| 2026-08-11 | Goulash.Tech — Digital & Product Designer AI-native | https://hh.ru/vacancy/135745531 |
+| 2026-08-11 | Altenar — Senior UI/UX продуктовых коммуникаций | https://hh.ru/vacancy/136117061 |
+| 2026-08-11 | Градиент — Дизайнер в PR | https://hh.ru/vacancy/136124189 |
+| 2026-08-11 | СберЗдоровье — PD Senior (AI preventive, РФ-only) | https://hh.ru/vacancy/136128310 |
+| 2026-08-11 | ВсеИнструменты.ру — Senior Product Designer | https://hh.ru/vacancy/136132169 |
+| 2026-08-11 | mirTurbaz / Здоровый Отдых — UI/UX part-time | https://hh.ru/vacancy/136131447 |
+| 2026-08-11 | HireHi batch: T-Bank **Повтор** (=74688/cc123a1e) · OTP/EvoAI Повтор · Revolut CIS нет · agency нет | 74650 · 74849 · 74990 · 75038 · 75077 |
+| 2026-08-11 | Т-Банк — PD банковских продуктов · Повтор (= HireHi 74688, письмо 10.08) | https://hirehi.ru/design/produktovyi-dizainer-bankovskikh-produktov-74990 · https://www.tbank.ru/career/it/vacancy/moscow/product-designer/cc123a1e-92e7-4480-9f3d-00f66c350d06/ |
+| 2026-08-11 | Revolut — PD FinTech (Cyprus HireHi) | https://hirehi.ru/design/product-designer-in-fintech-74849 · https://www.revolut.com/careers/position/product-designer-3c464d62-846f-49eb-81a3-67747a9b8cfd/ |
 
 ## Vacancy history (fingerprint)
 
