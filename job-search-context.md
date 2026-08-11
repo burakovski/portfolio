@@ -177,6 +177,8 @@ RU: `public/cv/cv-ru-designer-burakouski.pdf`.
 | 2026-08-11 | mirTurbaz / Здоровый Отдых — UI/UX part-time | https://hh.ru/vacancy/136131447 |
 | 2026-08-11 | HireHi batch: T-Bank **Повтор** (=74688/cc123a1e) · OTP/EvoAI Повтор · Revolut CIS нет · agency нет | 74650 · 74849 · 74990 · 75038 · 75077 |
 | 2026-08-11 | Т-Банк — PD банковских продуктов · Повтор (= HireHi 74688, письмо 10.08) | https://hirehi.ru/design/produktovyi-dizainer-bankovskikh-produktov-74990 · https://www.tbank.ru/career/it/vacancy/moscow/product-designer/cc123a1e-92e7-4480-9f3d-00f66c350d06/ |
+| 2026-08-11 | Kids360 — Superstar PD · Повтор (письмо ~05.08, дата 11.08 но &lt;7д) | https://hh.ru/vacancy/135540723 |
+| 2026-08-11 | Playerok — UX/UI / PD · нет (game UX must-have; не GameDev-студия) | https://hh.ru/vacancy/135720676 |
 | 2026-08-11 | Revolut — PD FinTech (Cyprus HireHi) | https://hirehi.ru/design/product-designer-in-fintech-74849 · https://www.revolut.com/careers/position/product-designer-3c464d62-846f-49eb-81a3-67747a9b8cfd/ |
 
 ## Vacancy history (fingerprint)
