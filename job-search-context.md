@@ -99,6 +99,10 @@ RU: `public/cv/cv-ru-designer-burakouski.pdf`.
 | 2026-08 | Постеры/кей-арт — Дизайнер | https://hh.ru/vacancy/135995858 |
 | 2026-08 | SocialJet — SocialLead Middle UI/UX | https://hh.ru/vacancy/135997095 |
 | 2026-08 | Сакура HRM — PD SaaS/B2B | https://hh.ru/vacancy/135679589 |
+| 2026-08-13 | Физикл — UX/UI (Health&Fitness) | https://hh.ru/vacancy/135364540 |
+| 2026-08-13 | ИП Фадеева — UX/UI-дизайнер | https://hh.ru/vacancy/136063312 |
+| 2026-08-13 | SiteMaster LTD — UX/UI (Product/DS) | https://hh.ru/vacancy/136195066 |
+| 2026-08-13 | Digital Partners Global — Head of Design | https://hh.ru/vacancy/136199208 |
 
 ## Лог откликов
 
