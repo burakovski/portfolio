@@ -23,7 +23,7 @@ npm run dev
 
 ## Материалы
 
-- CV EN (тройка): `public/cv/Siarhei_Burakouski_ATS_CV.pdf` · `…_Visual_CV.pdf` · `…_Master_Resume.pdf` (+ `.docx`)
+- CV EN: `public/cv/Siarhei_Burakouski_ATS_CV.pdf` · `…_Visual_CV.pdf` (+ `.docx`). Master — только локально, не в git.
 - CV RU: `public/cv/cv-ru-designer-burakouski.pdf`
 - Legacy EN: `public/cv/cv-en-designer-burakouski.pdf`
 - HR-доступ RU/CIS: [https://siarheiburakouski.eskviz.com/hr](https://siarheiburakouski.eskviz.com/hr) (`utm_campaign=hr`)

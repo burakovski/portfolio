@@ -46,8 +46,9 @@ next-env.d.ts
 
 .tmp/
 
-# job search — generated raw/merge artifacts (final YYYY-MM-DD.md may be committed)
-job-search-daily/*-raw.json
-job-search-daily/*-raw.md
-job-search-daily/*-merged-raw.json
-job-search-daily/*-merged-raw.md
+# Job search log / daily artifacts / Master CV — local + Git history only, not on HEAD
+job-search-context.md
+job-search-daily/
+job-search-master-resume-en.txt
+**/Siarhei_Burakouski_Master_Resume.pdf
+**/Siarhei_Burakouski_Master_Resume.docx
