@@ -1,0 +1,22 @@
+{
+  "date": "2026-08-16",
+  "mechanic": "1-agent",
+  "generated_at": "2026-08-16T18:06:10.733Z",
+  "valid_dates": [
+    "2026-08-16",
+    "2026-08-15"
+  ],
+  "coverage": {
+    "hh.ru": "checked",
+    "rabota.by": "checked",
+    "Habr Career": "checked",
+    "designer.ru": "checked (0 in window)",
+    "Getmatch": "checked",
+    "Geekjob": "checked",
+    "HireHi": "checked (originals only)",
+    "Hirify": "checked (originals only)"
+  },
+  "raw_count": 0,
+  "after_history": 0,
+  "items": []
+}

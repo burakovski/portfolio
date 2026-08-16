@@ -1,0 +1,132 @@
+# Job Search Context
+
+## Agent rules (Cursor)
+
+- `.cursor/rules/candidate-profile.mdc` — профиль (CV + портфолио + apply prefs)
+- `.cursor/rules/cv-versions.mdc` — ATS / Visual / Master и адаптация под вакансию
+- `.cursor/rules/eu-application-fields.mdc` — salary / date / LinkedIn / referral / CV для EU
+- `.cursor/rules/vacancy-analysis.mdc` — Match + режимы ответа
+- `.cursor/rules/vacancy-search.mdc` — white/black list при самостоятельном поиске
+- `.cursor/rules/cover-letter.mdc` — письма: HR на hh, интерес → опыт → польза
+- `.agents/skills/daily-job-digest/SKILL.md` — утренний дайджест → Telegram New Job + `job-search-daily/`
+
+### CV (EN)
+
+| Версия | Файл | Куда |
+|--------|------|------|
+| ATS | `public/cv/Siarhei_Burakouski_ATS_CV.pdf` | LinkedIn, Ashby, Greenhouse, Lever, сайты |
+| Visual | `public/cv/Siarhei_Burakouski_Visual_CV.pdf` | Прямо рекрутеру / HM |
+| Master | `public/cv/Siarhei_Burakouski_Master_Resume.pdf` | Только Cursor / внутренняя база — **не слать** |
+
+Дамп Master: `job-search-master-resume-en.txt`.  
+RU: `public/cv/cv-ru-designer-burakouski.pdf`.
+
+### Ответ на ссылки hh (default)
+
+Только таблица: компания/роль · ссылка · Match · отклик · комментарий → ниже письма для «да»/«да*».  
+Подробный разбор — только если пользователь пишет «подробнее».
+
+### Scoring lessons (2026-08)
+- Fit на вакансию ≠ сила профиля.
+- Domain ≠ платформа (mobile ≠ social; FinTech ≠ BNPL; CRM ≠ PropTech).
+- AI/Lead не в JD → 45–60%, не 90%+.
+- DS не 100% без знания их kit.
+- Org risks (декрет, Framer must-have) режут ⭐ отдельно от skill %.
+- В письме: один главный крючок (KIT / PayDala / Carbon+Eldorado / **FTR.Dealing** / DS).
+- Дедуп: см. `vacancy-analysis.mdc` § Дедуп; не повторять ссылки в поиске; у пользователя — «Повтор» / «да, повтор».
+- **Вне СНГ:** костяк команды из СНГ обязателен; иначе Отклик = нет / не включать в поиск.
+- **Только remote:** hybrid (TradingView и т.п.) → нет; ATS без Remote(any) (JetBrains, Capital) → нет. Не писать «open to hybrid/reloc».
+- Вне hh.ru — письмо без ссылок на portfolio/ATS CV.
+
+## Apply preferences
+
+- ЗП: вилку пока не фильтруем
+- Формат: **только remote**; hybrid / office → нет; в письмах не писать «open to hybrid»
+- **Без reloc:** ATS location без Remote(any) → нет
+- Вне hh.ru: в сопроводительном **без** portfolio/ATS URL (они в Quick copy / полях формы)
+- Оформление: ТК РБ / ТК РФ / ГПХ; декрет → да*
+- Blacklist: `vacancy-search.mdc`
+- Вне СНГ: только CIS-core team
+- Письма: ≤800 символов; не пересказывать имя компании/продукта
+- Дедуп + лог: секция ниже
+
+### Уже показывали / рекомендовали (дедуп)
+
+Не предлагать снова в агентском поиске, пока не обновилась дата публикации.
+
+| Когда | Компания / роль | URL |
+|-------|-----------------|-----|
+| 2026-08 | Remote — Senior Product Designer | https://job-boards.greenhouse.io/remotecom/jobs/7762220003 |
+| 2026-08 | Hostaway — Staff PD Design Systems EMEA | https://careers.hostaway.com/o/staff-product-designer-design-systems-100-remote-emea |
+| 2026-08 | Synthesia — PD AI-Native Senior/Staff | https://jobs.ashbyhq.com/synthesia/4721d2c3-3d94-45d3-b9f7-ea5e1f549ce2 |
+| 2026-08 | n8n — Senior/Staff Product Designer | https://jobs.ashbyhq.com/n8n/fe05c209-8069-4a88-aeba-8da23488cd30 |
+| 2026-08 | Finom — Senior Product Designer | https://jobs.eu.lever.co/pnlfin/10e200aa-7d70-48a3-8c7f-8d129b2c51db |
+| 2026-08 | Secoda — Senior Product Designer | https://jobs.ashbyhq.com/secoda/3fd72701-24db-48a3-a3df-9c889d26b86b |
+| 2026-08 | Nortal — Senior UX/UI LATAM | https://job-boards.greenhouse.io/nortal/jobs/5162001007 |
+| 2026-08 | Sonatype — Staff PD Colombia | https://jobs.lever.co/sonatype/c67941ea-231b-48d0-9ef3-4e0fe07f21dd |
+| 2026-08 | Pavago — PD UX/UI & DS LATAM | https://apply.workable.com/pavago/j/3B03240AF7/ |
+| 2026-08 | Intercom — Senior PD Dublin/London | https://job-boards.greenhouse.io/intercom/jobs/7862050 |
+| 2026-08 | SkillStaff — PD терминал (инвестиции) | https://hh.ru/vacancy/135978526 · https://hh.ru/vacancy/135978527 |
+| 2026-08 | Tilda — Старший PD | https://hh.ru/vacancy/135995861 |
+| 2026-08 | Островок — PD B2C | https://hh.ru/vacancy/135852008 |
+| 2026-08 | Capital.com — Senior Product Designer | https://jobs.lever.co/capital/cb52b0e8-2ab9-41b3-be8b-0a1b543e87b8 |
+| 2026-08 | TradingView — Senior Product Designer | https://tradingview.teamtailor.com/jobs/8125314-senior-product-designer |
+| 2026-08 | BetterMe — Product Designer | https://betterme.breezy.hr/p/f0af8f3023a2-product-designer |
+| 2026-08 | JetBrains — Senior PD (AIR) | https://job-boards.eu.greenhouse.io/jetbrains/jobs/4806218101 |
+| 2026-08 | JetBrains — Lead PD (YouTrack) | https://job-boards.eu.greenhouse.io/jetbrains/jobs/4907838101 |
+| 2026-08 | JetBrains — Lead PD (FlySto) | https://job-boards.eu.greenhouse.io/jetbrains/jobs/4790552101 |
+| 2026-08 | Flo — Senior Product Designer (London) | https://job-boards.greenhouse.io/flohealth/jobs/7758437003 |
+| 2026-08 | Flo — Senior PD Virtual Clinics | https://job-boards.greenhouse.io/flohealth/jobs/7592507003 |
+| 2026-08 | PandaDoc — Senior Design Engineer, Growth (Europe) | https://job-boards.greenhouse.io/pandadoc/jobs/8016025 |
+| 2026-08 | Flamingo — Product Designer | https://djinni.co/jobs/841037-product-designer/ |
+| 2026-08 | iFellow — PD веб fintech | https://hh.ru/vacancy/135925122 |
+| 2026-08 | OpenUrban — Веб-дизайнер | https://hh.ru/vacancy/135931793 |
+| 2026-08 | 5Reasons — Web UI/UX | https://hh.ru/vacancy/135440100 |
+| 2026-08 | ПЭБ — Дизайнер лендингов | https://hh.ru/vacancy/135969866 |
+| 2026-08 | БКС — UI/UX веб-сайт | https://hh.ru/vacancy/135966715 |
+| 2026-08 | Novo BI — BI/UX дизайнер | https://hh.ru/vacancy/135484552 |
+| 2026-08 | Humi — Product mobile | https://hh.ru/vacancy/135857513 |
+| 2026-08 | Clickise — Digital-designer | https://hh.ru/vacancy/135994966 |
+| 2026-08 | Paralect — AI Product Maker | https://rabota.by/vacancy/134056092 |
+| 2026-08 | Up pashkevich — UI/UX FinTech+AI | https://hh.ru/vacancy/135841740 |
+| 2026-08 | Даниленко — UX/UI | https://hh.ru/vacancy/135953894 |
+| 2026-08 | Vigbo — UX/UI | https://hh.ru/vacancy/135968229 |
+| 2026-08 | DigitalLine — Senior PD | https://hh.ru/vacancy/135467167 |
+| 2026-08 | Кефир — AI Video Gamedev | https://hh.ru/vacancy/135974920 |
+| 2026-08 | iGaming Senior PD | https://hh.ru/vacancy/135289077 |
+| 2026-08 | S+S — дизайнер интерьеров | https://hh.ru/vacancy/131026636 |
+| 2026-08 | Сканпорт — Lead UX/UI | https://hh.ru/vacancy/135160364 |
+| 2026-08 | Постеры/кей-арт — Дизайнер | https://hh.ru/vacancy/135995858 |
+| 2026-08 | SocialJet — SocialLead Middle UI/UX | https://hh.ru/vacancy/135997095 |
+| 2026-08 | Сакура HRM — PD SaaS/B2B | https://hh.ru/vacancy/135679589 |
+
+## Лог откликов
+
+| Дата | Вакансия | Ссылка | Match | Статус |
+|------|----------|--------|-------|--------|
+| | | | | |
+
+## Positioning
+
+Senior Product Designer · E2E · CRM/ERP, FinTech, B2B SaaS, AI/RAG, Manufacturing, LegalTech, Retail ops.
+
+## Proof points
+
+- 30+ проектов
+- OnticoGPT: MVP 6 мес, 500+ users, 1500+ запросов, retention 10,6%
+- Floks: 0→1, 2 завода, +5%; Team Lead
+- Эльдорадо: −15% подбор/выдача
+- CRM KIT: +30–40% throughput
+- Dubai Expo 2022 — 1 место
+
+## Gaps
+
+Нет SQL / Amplitude / Mixpanel / GA · нет явного A/B · English B2 · Hiring не заявлен · Framer нет
+
+## Priority targets
+
+Product / Senior Product Designer · Lead только при зрелой команде · B2B SaaS, FinTech, AI, CRM/ERP
+
+## Contact
+
+Telegram https://t.me/siarheiburakouski · LinkedIn · siarheiburakouski@eskviz.com
